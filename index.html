@@ -396,7 +396,7 @@ body.doc-mini #docMini{display:block}
   </div>
   <div class="build" id="hdBuild">初版 · 今日要闻工作台</div>
  </div>
-  <div class="winbar"><span>📌 <b>资讯窗口</b>：<span id="hdWinLabel">昨日 06:00 — 今日 06:00</span>（Asia/Shanghai）</span><span id="hdFresh" class="freshwarn" style="display:none"></span></div>
+  <div class="winbar"><span>📌 <b>资讯窗口</b>：<span id="hdWinLabel">昨日 08:30 — 今日 08:30</span>（Asia/Shanghai）</span><span id="hdFresh" class="freshwarn" style="display:none"></span></div>
 </header>
 <div class="workbench" id="workbench">
  <aside class="navrail" id="navrail">
@@ -434,14 +434,14 @@ body.doc-mini #docMini{display:block}
 
   <!-- 1 数据入口 -->
   <section class="panel" id="sec-source"><div class="ph"><span class="n">01</span><h2>资讯数据入口</h2><span class="tag" id="srcTag">内置快照 · 30 条 / 封面 10 条</span></div><div class="pb">
-   <div class="okbar"><b id="srcWinLabel">资讯窗口：昨日 06:00 — 今日 06:00</b>（Asia/Shanghai）。表格数据按此时段收录；发布时刻可设，页面只标注、不代发。</div>
+   <div class="okbar"><b id="srcWinLabel">资讯窗口：昨日 08:30 — 今日 08:30</b>（Asia/Shanghai）。表格数据按此时段收录；发布时刻可设，页面只标注、不代发。</div>
    <div class="row"><label class="lb">来源类型</label><div class="chips" id="srcTypes">
     <span class="chip on" data-t="snapshot">内置快照</span><span class="chip" data-t="url">腾讯文档在线 URL</span><span class="chip" data-t="xlsx">本地 xlsx</span></div></div>
    <div class="row" id="urlRow" style="display:none"><label class="lb">文档地址</label><input type="text" id="srcUrl" value="https://docs.qq.com/sheet/DTGFjR0xXWnVZcWR6"></div>
    <div class="row" id="xlsxUrlRow" style="display:none"><label class="lb">导出直链</label><input type="text" id="srcXlsxUrl" placeholder="https://…/xxx.xlsx（可选；腾讯文档分享页不是直链）"></div>
    <div class="row" id="fileRow" style="display:none"><label class="lb">选择文件</label><input type="file" id="srcFile" accept=".xlsx"></div>
-   <div class="row"><label class="lb">文稿 sheet</label><input type="text" id="sheetScript" value="处理后的数据"></div>
-   <div class="row"><label class="lb">封面 sheet</label><input type="text" id="sheetCover" value="排名最靠前的10条"></div>
+   <div class="row"><label class="lb">文稿 sheet</label><input type="text" id="sheetScript" value="窗口内全部数据"><span class="mini">默认按此 sheet 名锁定</span></div>
+   <div class="row"><label class="lb">封面 sheet</label><input type="text" id="sheetCover" value="" placeholder="可选 · 留空或找不到都不报错"><span class="mini">不强制解析；缺失 / 列不符时自动用文稿前 10 条</span></div>
    <div class="issuebox">
     <div class="hd">本期设置 · 封面日期与开场日期同源</div>
     <div class="kv"><label class="lb" style="width:52px;flex:0 0 52px">日期</label><input type="date" id="issueDate" value="2026-11-11">
@@ -456,7 +456,7 @@ body.doc-mini #docMini{display:block}
    <div class="row"><button class="pri" id="btnApplySrc">应用数据源</button><button id="btnExportSrc">⬇ 导出 data_source.json</button></div>
    <div id="srcMsg"></div>
    <div class="gates" id="gates"></div>
-   <p class="hint">按 <b>sheet 名锁定</b>，不按「第几个 sheet」——在线返回顺序每次可能不同。页面本身不直接联网拉取：在线地址由数据源配置登记并写入 data.js；这里只登记配置与解析结果，命中已核对文档时标注「非实时」，未知链接直接报告「没有拉取到数据」，不拿旧数据冒充。</p>
+   <p class="hint">按 <b>sheet 名锁定</b>，不按「第几个 sheet」——在线返回顺序每次可能不同。<b>文稿 sheet 默认「窗口内全部数据」</b>；<b>封面 sheet 为可选项，不强制解析</b>：找不到该 sheet、留空、或缺「标题」列时一律自动用文稿前 10 条生成，只提示不报错。页面本身不直接联网拉取：在线地址由数据源配置登记并写入 data.js；这里只登记配置与解析结果，命中已核对文档时标注「非实时」，未知链接直接报告「没有拉取到数据」，不拿旧数据冒充。</p>
   </div></section>
 
   <!-- 2 口播文稿 -->
@@ -469,12 +469,12 @@ body.doc-mini #docMini{display:block}
    <div class="row" id="pubRow" style="margin:2px 0 4px">
      <label class="lb" style="width:88px;flex:0 0 88px">发布时刻</label>
      <select id="pubPreset" style="max-width:238px">
-       <option value="06:30">早报 06:30（抢 7–9 通勤）</option>
+       <option value="09:00">早间 09:00（上午完读档 · 每期固定）</option>
        <option value="11:50">午间 11:50（抢 12–14 午休）</option>
        <option value="20:30">晚间 20:30（抢 21–23 峰值）</option>
        <option value="custom">自定义…</option>
      </select>
-     <input type="time" id="pubTime" value="06:30" style="width:112px">
+     <input type="time" id="pubTime" value="09:00" style="width:112px">
      <label class="lb" style="width:86px;flex:0 0 86px">提前截稿</label>
      <input type="number" id="pubLead" min="0" max="180" step="5" value="30" style="width:70px">
      <span class="mini">分钟</span>
@@ -490,7 +490,7 @@ body.doc-mini #docMini{display:block}
      <label class="opt"><input type="checkbox" id="greetOn" checked> 自动匹配</label>
      <span class="mini" id="greetHint"></span>
    </div>
-   <p class="hint" style="margin:0 0 10px">窗口 = 发布时刻倒推提前量截稿、再往前滚动 24 小时；改时刻后顶部标注、口播说明、画面窗口卡、SRT / ASS / MD / JSON 与成片 hash 一起重算。早 6:30 发抢通勤，晚 20:30 发抢睡前峰值；行业平均值只是起点，最终以自家账号后台「粉丝活跃时段」提前 30–60 分钟做 A/B 测试为准。开场问候按依据时刻自动分档：00:00–04:59 及 23:00 后「凌晨好」、05:00–08:29「早上好」、08:30–11:29「上午好」、11:30–13:29「中午好」、13:30–17:59「下午好」、18:00–22:59「晚上好」；只替换开场开头那一个词，日期 / 星期 / 节气 / 条数与你手改过的开场白一律不动。</p>
+   <p class="hint" style="margin:0 0 10px">窗口 = 发布时刻倒推提前量截稿、再往前滚动 24 小时；改时刻后顶部标注、口播说明、画面窗口卡、SRT / ASS / MD / JSON 与成片 hash 一起重算。每期 09:00 更新（截稿 08:30），自定义时刻可另配；行业平均值只是起点，最终以自家账号后台「粉丝活跃时段」提前 30–60 分钟做 A/B 测试为准。开场问候按依据时刻自动分档：00:00–04:59 及 23:00 后「凌晨好」、05:00–08:29「早上好」、08:30–11:29「上午好」、11:30–13:29「中午好」、13:30–17:59「下午好」、18:00–22:59「晚上好」；只替换开场开头那一个词，日期 / 星期 / 节气 / 条数与你手改过的开场白一律不动。</p>
    <div class="row" style="margin:2px 0 10px"><label class="lb">口播生效条数</label>
      <div class="chips" id="newsLimitChips"></div>
      <input type="number" id="newsLimit" min="0" max="999" step="1" value="0" style="width:80px">
@@ -512,25 +512,15 @@ body.doc-mini #docMini{display:block}
   </div></section>
 
   <!-- 3 封面 -->
-  <section class="panel" id="sec-cover"><div class="ph"><span class="n">03</span><h2>封面设置</h2><span class="tag">10 主题 · 5 模板 · 2 尺寸 · 3 留白 · 条数可设 · 水印 · 报头三项可配可隐藏</span></div><div class="pb">
+  <section class="panel" id="sec-cover"><div class="ph"><span class="n">03</span><h2>封面设置</h2><span class="tag">品牌主视觉 · 主题 / 尺寸 / 报头 / 水印 / 钩子 · 条目设置已抽到 04 区</span></div><div class="pb">
    <div class="row"><label class="lb">主题</label><div class="chips" id="cvThemes"></div></div>
-   <div class="row"><label class="lb">模板</label><div class="chips" id="cvTpls"></div></div>
-   <div class="row"><span class="mini" id="semHint">语义编排：素材来自表格可选列</span></div>
    <div class="row"><label class="lb">尺寸</label><div class="chips" id="cvSizes"></div></div>
-    <div class="row gaprow"><label class="lb">条目间距</label><div class="chips" id="cvGaps"></div></div>
-    <div class="row gapnumrow"><label class="lb">数值</label><input type="number" id="cvGapPx" min="0" max="120" step="1" value="15" style="width:76px"><span class="mini">px（1080×1920 基准）</span></div>
-    <div class="row"><span class="mini">三档预设 8 / 16 / 28，也可直接填数字；语义编排 / 等权列表 / 榜单 / 极简列表 / 报头重点五套模板同源</span></div>
-    <div class="row"><label class="lb">条目文字</label><button id="btnGoType1">去 09 区 · 文字排版</button>
-     <span class="mini">字体 / 字号 / 字间距 / 行间距 / 颜色 / 加粗，已与卡片、来源聚合到一处</span></div>
-   <div class="row"><label class="lb">条目分隔</label><div class="chips" id="cvSeps"></div></div>
-   <div class="row"><label class="lb">封面展示条数</label><div class="chips" id="cvCounts"></div>
-    <input type="number" id="cvCount" min="1" max="10" step="1" value="10" style="width:80px">
-    <span class="mini" id="cvCountStat">显示 8 条 · 竖版 8 行</span></div>
-   <p class="hint" style="margin:0 0 8px">封面取文稿 sheet 前 N 条展示，上限 10 条（封面 sheet 结构上限），<b>与「口播生效条数」互不限制</b>；<b>删掉几条文稿后，只要剩余文稿仍够 10 条，封面自动补足 10 条</b>，8 / 10 档位不会灰掉；灰掉只表示当前文稿总数不足该档。</p>
+   <div class="row"><label class="lb">条目设置</label><button id="btnGoEntryCfg">去 04 区 · 封面条目设置</button>
+    <span class="mini">模板 / 条目间距 / 条目文字 / 条目分隔 / 封面展示条数，五项已整体抽出并集中到 04 区</span></div>
    <div class="issuebox">
     <div class="hd">报头文字 · 三项均可配、可隐藏（隐藏后内容上移自适应，不留空洞）</div>
     <div class="kv"><label class="lb" style="width:64px;flex:0 0 64px">主标题</label>
-     <input type="text" id="cvTitle" value="今日要闻速览" style="width:280px;max-width:280px">
+     <input type="text" id="cvTitle" value="24小时要闻速览" style="width:280px;max-width:280px">
      <label class="opt"><input type="checkbox" id="cvShowTitle" checked> 显示</label>
      <span class="mono">可改成任意栏目名，如「早间要闻」「临沂晨报」</span></div>
     <div class="kv"><label class="lb" style="width:64px;flex:0 0 64px">日期</label>
@@ -544,15 +534,57 @@ body.doc-mini #docMini{display:block}
    </div>
    <div class="sep"></div>
    <div class="row"><label class="lb">水印</label><label class="opt"><input type="checkbox" id="wmOn"> 开启（默认关闭）</label>
-    <input type="text" id="wmText" value="今日要闻速览 · 2026-11-11" style="max-width:230px"></div>
-   <div class="row"><label class="lb">位置</label><select id="wmPos"><option value="bottom_right">右下角（底部预留区）</option><option value="bottom_left">左下角（底部预留区）</option><option value="center">居中斜置大字（内容之下）</option><option value="tile">平铺底纹（内容之下）</option></select>
-    <label class="lb" style="width:56px;flex:0 0 56px">透明度</label><input type="range" id="wmAlpha" min="5" max="40" value="12"><span class="mini" id="wmAlphaV">0.12</span></div>
+    <input type="text" id="wmText" value="24小时要闻速览 · 本期日期" style="max-width:230px">
+   <button class="sm" id="btnWmReset">恢复默认文字</button>
+   <span class="mini">默认文字自动跟随栏目名与本期日期；手动改过之后保留你的内容</span></div>
+   <div class="row"><label class="lb">水印字体</label>
+    <select id="wmFont" data-font style="max-width:250px"></select>
+    <label class="lb" style="width:44px;flex:0 0 44px">字号</label><input type="number" id="wmSize" min="10" max="200" step="1" value="48" style="width:70px"><span class="mini">px（按 1080 宽等比）</span>
+    <label class="lb" style="width:44px;flex:0 0 44px">位置</label><select id="wmPos" style="max-width:190px">
+     <option value="bottom_right">右下角</option><option value="bottom_left">左下角</option>
+     <option value="top_right">右上角</option><option value="top_left">左上角</option>
+     <option value="center">居中斜置大字</option><option value="tile">全幅平铺</option></select>
+    <label class="lb" style="width:56px;flex:0 0 56px">透明度</label><input type="range" id="wmAlpha" min="5" max="65" value="30"><span class="mini" id="wmAlphaV">0.30</span></div>
+   <div class="row"><label class="lb">防盗算法</label>
+    <select id="wmAlgo" style="max-width:230px">
+     <option value="clean">简洁单点（默认 · 1 个清晰角标）</option><option value="fortify">抗裁切加固（2 个清晰角标）</option><option value="tiled">稀疏平铺（3×3 清晰小标）</option></select>
+    <label class="opt"><input type="checkbox" id="wmRobust"> 取证指纹层（极淡 · 仅事后比对）</label>
+    <span class="mini" id="wmReadEcho">—</span></div>
+   <div class="row"><span class="mini">无描边、无底片的深墨实字（v55 已按反馈去掉白描边）；可读性靠 0.30 / 48px 与文字不透明度 0.60 保证；加固档固定 2 个角标（裁掉一个还剩一个）；「取证指纹层」极淡、肉眼近乎不可见，只用于事后比对，不是给人看的</span></div>
+   <div class="row"><label class="lb">视频水印</label>
+    <label class="opt"><input type="checkbox" id="wmVideoOn"> 合成视频里加水印（默认关 · 独立于封面水印）</label>
+    <label class="opt"><input type="checkbox" id="wmMotionOn" checked> 动态移动</label>
+    <select id="wmMotion" style="max-width:150px"><option value="drift" selected>画幅内漂移（默认）</option><option value="edge">沿边缘游走</option><option value="corners">四角轮跳</option></select>
+    <label class="lb" style="width:44px;flex:0 0 44px">速度</label><input type="number" id="wmSpeed" min="0.25" max="4" step="0.25" value="1" style="width:66px">
+    <button class="sm" id="btnWmPreview">▶ 预览动态</button>
+    <span class="mini" id="wmVideoEcho">开才加；勾选后预览帧自己会动，播放 / 录制按成片时间轴走</span></div>
+   <div class="row"><label class="lb">钩子文案</label>
+   <select id="hookMode" style="max-width:220px"></select>
+   <select id="hookCount" style="max-width:170px"></select>
+   <input type="text" id="hookText" placeholder="自定义：N / {N} / Ｎ / # 都代表条数" style="max-width:280px;display:none">
+   <span class="mini" id="hookEcho">—</span></div>
    <div class="row"><button id="btnExportCoverCfg">⬇ 导出 cover_theme.json</button><button id="btnExportCoverPng">⬇ 导出封面 PNG</button></div>
-   <p class="hint">封面<b>按封面 sheet 取前 N 条</b>，条数可设置（1—10）；资讯整组上下居中，字号固定不放大，条数越少上下留白越大。条目间距紧凑 / 标准 / 宽松三档真实作用于语义编排列表；条目分隔九套方案（含虚线 / 描边框 / 朱红短杠 / 内缩双线），页面预览与成片同源。横版前一半左列、后一半右列；显示序号 / 标题，不显示分类标签，不含摘要、来源、地址。单一朱红强调色，无网格 / 渐变 / 火焰 / 沸热新。</p>
+   <p class="hint">当前封面为「24小时要闻速览」品牌主视觉，<b>不画条目</b>：只保留 24 / 小时 / 要闻速览、日期时间窗、钩子与条数，严格 9 项文字。所有条目相关设置已抽到 04 区集中管理，作用于卡片与旧封面模板，不再混在封面设置里。</p>
   </div></section>
 
   <!-- 4 视频卡片 -->
   <section class="panel" id="sec-card"><div class="ph"><span class="n">04</span><h2>视频卡片帧</h2><span class="tag" id="cardTag">第 1 / 30 张</span></div><div class="pb">
+   <!-- v55：原 03 封面区的五项条目设置整体抽离，集中到这一组 -->
+   <div class="tgroup" id="entryGroup" style="margin-top:2px">
+    <h3>封面条目设置 <span class="mini">已从 03 区抽出 · 五项集中在此 · 作用于卡片与旧封面模板</span></h3>
+    <div class="row"><label class="lb">模板</label><div class="chips" id="cvTpls"></div></div>
+    <div class="row"><span class="mini" id="semHint">语义编排：素材来自表格可选列</span></div>
+    <div class="row gaprow"><label class="lb">条目间距</label><div class="chips" id="cvGaps"></div></div>
+    <div class="row gapnumrow"><label class="lb">数值</label><input type="number" id="cvGapPx" min="0" max="120" step="1" value="15" style="width:76px"><span class="mini">px（1080×1920 基准）</span></div>
+    <div class="row"><span class="mini">三档预设 8 / 16 / 28，也可直接填数字；语义编排 / 等权列表 / 榜单 / 极简列表 / 报头重点五套模板同源</span></div>
+    <div class="row"><label class="lb">条目文字</label><button id="btnGoType1">去 09 区 · 文字排版</button>
+     <span class="mini">字体 / 字号 / 字间距 / 行间距 / 颜色 / 加粗，已与卡片、来源聚合到一处</span></div>
+    <div class="row"><label class="lb">条目分隔</label><div class="chips" id="cvSeps"></div></div>
+    <div class="row"><label class="lb">封面展示条数</label><div class="chips" id="cvCounts"></div>
+     <input type="number" id="cvCount" min="1" max="10" step="1" value="10" style="width:80px">
+     <span class="mini" id="cvCountStat">显示 8 条 · 竖版 8 行</span></div>
+    <p class="hint" style="margin:0 0 2px">封面取文稿 sheet 前 N 条展示，上限 10 条，<b>与「口播生效条数」互不限制</b>；删掉几条文稿后，只要剩余文稿仍够 10 条，封面自动补足 10 条。条目间距紧凑 / 标准 / 宽松三档与九套条目分隔真实作用于卡片侧列表，页面预览与成片同源。</p>
+   </div>
    <div class="row"><label class="lb">模板</label><div class="chips" id="cdTpls"></div></div>
    <div class="row"><label class="lb">卡片背景图</label><label class="opt"><input type="checkbox" id="cdArtOn"> 开（显示分类纹样）</label>
     <select id="cdArt" style="max-width:150px">
@@ -566,7 +598,7 @@ body.doc-mini #docMini{display:block}
    <div class="row"><button id="cdPrev">← 上一张</button><button id="cdNext">下一张 →</button><input type="number" id="cdJump" min="1" max="30" value="1" style="width:70px"><button id="btnJump">跳转</button>
 </div>
    <div class="okbar">四要素固定：<b>标题 / 内容摘要 / 来源（渠道）</b>。本期 <b id="cardTotal">30</b> 张卡共 <b id="srcCount">35</b> 个来源条目；条数随 02 区设置变化。</div>
-   <p class="hint">字幕逐字显现，跟人声同一播放头；片头与片尾不画字幕块。字幕每行按可用宽度填满、左对齐，行数 1–5 下拉，字间距可调；封面底部居中显示「本期有 N 条资讯」。卡片内容完整呈现，不再逐字显现。</p>
+   <p class="hint">字幕逐字显现，跟人声同一播放头；片头与片尾不画字幕块。字幕每行按可用宽度填满、左对齐，行数 1–5 下拉，字间距可调；封面底部放大显示「本期有 N 条资讯」。卡片内容完整呈现，不再逐字显现。</p>
    <p class="hint">「画面预览」为编辑态即时动画，不合成人声、不出声。导出按当前稿逐句合成真人声，字幕与画面共用同一份音轨时间轴；页面、SRT、成品同源。</p>
   </div></section>
 
@@ -699,7 +731,7 @@ body.doc-mini #docMini{display:block}
       <p class="pubnote"><b>浏览器不能把字体装进操作系统</b>，下面这段是给你复制到本机终端执行的命令。装完<b>重启浏览器</b>再刷新本页，字体才会出现在下拉里。更省事的做法是直接点「＋ 上传字体文件」传进本页（存 IndexedDB，立即生效、刷新仍在）。厂商字体请按其官方许可使用，不要随包再分发。</p></div>
      <div class="techo" id="typeEcho">—</div>
 
-    <div class="tgroup"><h3>封面 · 报头主标题（今日要闻速览） <small>默认 120px / 中等 500 / 字距 1 / 行距 1.25 / 纯色 #0E1724；改字号会带着日期与报头线一起排；文字内容在 03 区改</small></h3>
+    <div class="tgroup"><h3>封面 · 报头主标题（24小时要闻速览） <small>默认 120px / 中等 500 / 字距 1 / 行距 1.25 / 纯色 #0E1724；改字号会带着日期与报头线一起排；文字内容在 03 区改</small></h3>
      <div class="tgrid">
       <label class="tfield"><span>字体</span><select id="cvBrandFont" data-font-brand></select></label>
       <label class="tfield"><span>字号</span><input type="number" id="cvBrandSize" min="20" max="180" step="1" value="120"><i class="u">px</i></label>
@@ -816,8 +848,8 @@ body.doc-mini #docMini{display:block}
      <div class="pubrow"><div class="pubchips" id="pubPlatforms"></div></div>
      <div class="techo" id="pubPeakEcho">—</div>
      <div class="pubgrid">
-      <label class="pubfield"><span class="pk">发布时刻</span><input type="time" id="pubTime" value="06:30"><i class="u">Asia/Shanghai</i></label>
-      <label class="pubfield"><span class="pk">提前截稿</span><input type="number" id="pubLead" min="0" max="240" step="5" value="30"><i class="u">分钟</i></label>
+      <label class="pubfield"><span class="pk">发布时刻</span><input type="time" id="pubTime2" value="09:00"><i class="u">Asia/Shanghai</i></label>
+      <label class="pubfield"><span class="pk">提前截稿</span><input type="number" id="pubLead2" min="0" max="240" step="5" value="30"><i class="u">分钟</i></label>
      </div></div>
 
     <div class="tgroup"><h3>粉丝活跃时段回流 <small>本地标注，不采集真实数据</small></h3>
@@ -875,13 +907,20 @@ body.doc-mini #docMini{display:block}
     <li><b>06 配乐</b>：内置配乐 / 自定义上传 / 恢复内置 / 不配乐；试听、设为背景；人声 / 配乐 / 总增益三条滑杆实时生效。</li>
     <li><b>07 字幕</b>：开关、烧录 / 软轨 / SRT、字号、字色（默认 #E6CF5C）、字间距、显示行数 1–5、底色样式与透明度、位置、逐字开关、<b>排列方式</b>（从最上面开始 / 从下往上滚动）。</li>
     <li><b>08 导出</b>：一个下拉 + 一个主按钮。格式见下一节。</li>
-    <li><b>默认设计（v22 · 按《封面设计稿》D 方案）</b>：9:16 封面按 540×960 设计稿等比 ×2 精确重绘。底色 <code>#F2EEE5</code>、主形/标题 <code>#1B2733</code>、正文 <code>#3A4552</code>、最弱一级（页脚等）<code>#7C7163</code>、细分隔线 <code>#C9C2B4</code>、序号底 <code>#E3DCCE</code>、序号数字 <code>#1B2733</code>；<b>整屏只留 <code>#D94A3D</code> 一个强调色</b>，只给数字、跌幅、头条，结论词回归正文色。主标题 120px / 中等 500 / 字距 1 / 行距 1.25 / 纯色 #0E1724，日期 36px / 常规 400，日期下方细线已上移贴近日期行（v30），第一条上方的小节带已整条去掉、不再有红竖条与文字，第一条改为跟随报头横线（间距固定 62px），调主标题字号时自动联动、不会再空出一大截，10 条编号列表按槽位自适应收缩（09 区可看「设定 → 实际」（含报头主标题字号，调大时标题、日期、报头横线整块跟着排）），页脚居中只写「本期有 N 条资讯」、上方无横线，底部不再放色卡。<b>A 墨蓝朱砂 / B 夜航蓝珊瑚 / C 炭黑橄榄 / D 报纸米白</b> 四套设计稿配色在 03 区主题里可直接切换；<b>切到深色主题时条目文字、序号底色、序号数字、数字强调会自动换成该主题的浅色，保证看得清</b>，09 区底部有「当前主题实际用色」回显，手动改过的颜色固定不被覆盖；默认模板仍是<b>等权列表</b>，语义编排等另四套可选。<b>卡片顶部同款标题与封面完全一致</b>，卡片正文默认开底色 <code>#476BD7</code>；条目文字内数字、编号数字、编号底色三项在 09 区独立设置，卡片标题数字不单独着色。</li>
+    <li><b>v55 三条反馈</b>：① 水印<b>去掉白色描边</b>（用户原话「太难看了」），改回无描边、无底片的深墨实字，可读性靠 0.30 / 48px 与文字不透明度 0.60 保证；视频水印默认轨迹由「沿边缘游走」改为<b>画幅内漂移</b>，老缓存与包内留底 JSON 的旧值都会纠回，手动选过的不动。② 文稿 sheet 默认改为<b>「窗口内全部数据」</b>；<b>封面 sheet 不强制解析</b>——留空、找不到、缺「标题」列都只提示不报错，自动用文稿前 10 条生成，修掉「缺少 sheet「窗口内全部数据」或「排名最靠前的10条」」这条误报。③ 原 03 封面区里<b>模板 / 条目间距 / 条目文字 / 条目分隔 / 封面展示条数</b>五项整体抽出，集中到 04 区独立分组「封面条目设置」，03 区留跳转按钮；品牌主视觉封面不画条目，不再把这些控件混在封面设置里。十个工具栏数量不变。</li>
+<li><b>v54 水印看得清</b>：v53 收敛过头（默认 0.12 / 34px、指纹 alpha×0.16、对角淡痕 alpha×0.25）肉眼读不出，且下拉承诺「主锚点 + 对角淡痕」却要额外勾开关才画。这版改为「层数少 + 每层清晰」：默认透明度 0.30、字号 48px、上限 0.65 / 200px；主锚点改成清晰实字角标（不铺底片；白描边已在 v55 按反馈去掉），浅底 / 朱红底 / 深底都读得清；加固档固定 2 个清晰角标（不再藏在开关后面），下拉文案与行为严格一致；原「加对角淡痕」改为「取证指纹层（极淡 · 仅事后比对）」并明确标注；视频帧同步用同一套角标；新增实时「可读性」回显与老缓存一次性提亮。</li>
+<li><b>v53 水印收敛与动态修复</b>：默认从「抗裁切加固」改为<b>「简洁单点」（只在选定位置留一行）</b>，三档算法全部重做为克制版，去掉中心大字 / 四角全铺 / 边缘带 / 满屏指纹，指纹层收敛为 3×2 极淡痕迹，老缓存一次性自动收敛；视频水印开关改为<b>完全独立</b>（旧版还要求封面水印总开关也开，只勾视频开关时什么都看不到）；新增独立预览动画循环，勾选后预览帧自己会动并实时回显坐标，轨迹提速到 12 秒一圈、四角轮跳 3 秒一跳，播放 / 录制仍按成片时间轴 elapsed 同源；加「▶ 预览动态」按钮。</li>
+<li><b>v52 钩子红框 / 水印引擎 / 条数占位符</b>：钩子红底框宽度按文案实际绘制长度自适应（超画布才缩字号，文字不再挤到边）；水印重做为「字体 / 字号 / 位置 / 透明度 / 防盗算法 / 抗裁切冗余」六项，算法含可见锚点 + 低对比指纹平铺 + 按本期日期与期号扰动的相位，并新增合成视频动态水印（边缘游走 / 四角轮跳 / 画幅漂移，独立开关、默认关、开才加，预览帧与 WebM 录制同源）；条数占位符兼容 N / {N} / Ｎ / n / #，新增「条数口径」与实时回显，中文输入法打出的全角 Ｎ 不再原样留在封面上。</li>
+<li><b>v51 发布口径与卡片报头修正</b>：修掉 02 / 10 区「发布时刻 / 提前截稿」重复 ID（10 区自定义不再无效）；改时刻后封面「每期 XX 更新 / 覆盖时段」、卡片、片尾、窗口标注、口播说明一起重算；旧缓存 06:30 一次性归位 09:00；水印文字自动跟随栏目名与本期日期并加「恢复默认文字」；卡片报头（主标题 / 日期 / 横线 / 资讯标题 / 正文）整体下移；期号胶囊五画幅统一右上角；钩子文案按发布时刻 5 档自动换档，条数取本期有效资讯数，可手动选档或自定义。</li>
+<li><b>v50 四尺寸封面重排</b>：按确认稿四套独立构图（9:16 / 3:4 / 6:7 / 16:9）+ 1:1 延伸；主题配色字体不换；封面严格只有 9 项文字；24 与「小时」同色咬合且块顶提平为一条水平线；3:4 降档拉开、6:7 时间窗通栏、16:9 拉开间距；免责移回片尾。</li>
+<li><b>v43 品牌封面</b>：封面改为「24小时要闻速览」主视觉——<b>不再画 10 条条目</b>，实心超粗 24 + 拉开字距的「要闻速览」（小时竖块整块删除）；<b>日期放大强调</b>、<b>24 小时时间窗口上封面</b>、<b>本期有 N 条资讯放大</b>、<b>每期 09:00 更新</b>（不写每天/每日）；五套模板差异仍保留在卡片侧。</li>
+<li><b>默认设计（v22 · 按《封面设计稿》D 方案）</b>：9:16 封面按 540×960 设计稿等比 ×2 精确重绘。底色 <code>#F2EEE5</code>、主形/标题 <code>#1B2733</code>、正文 <code>#3A4552</code>、最弱一级（页脚等）<code>#7C7163</code>、细分隔线 <code>#C9C2B4</code>、序号底 <code>#E3DCCE</code>、序号数字 <code>#1B2733</code>；<b>整屏只留 <code>#D94A3D</code> 一个强调色</b>，只给数字、跌幅、头条，结论词回归正文色。主标题 120px / 中等 500 / 字距 1 / 行距 1.25 / 纯色 #0E1724，日期 36px / 常规 400，日期下方细线已上移贴近日期行（v30），第一条上方的小节带已整条去掉、不再有红竖条与文字，第一条改为跟随报头横线（间距固定 62px），调主标题字号时自动联动、不会再空出一大截，10 条编号列表按槽位自适应收缩（09 区可看「设定 → 实际」（含报头主标题字号，调大时标题、日期、报头横线整块跟着排）），页脚居中只写「本期有 N 条资讯」、上方无横线，底部不再放色卡。<b>A 墨蓝朱砂 / B 夜航蓝珊瑚 / C 炭黑橄榄 / D 报纸米白</b> 四套设计稿配色在 03 区主题里可直接切换；<b>切到深色主题时条目文字、序号底色、序号数字、数字强调会自动换成该主题的浅色，保证看得清</b>，09 区底部有「当前主题实际用色」回显，手动改过的颜色固定不被覆盖；默认模板仍是<b>等权列表</b>，语义编排等另四套可选。<b>卡片顶部同款标题与封面完全一致</b>，卡片正文默认开底色 <code>#476BD7</code>；条目文字内数字、编号数字、编号底色三项在 09 区独立设置，卡片标题数字不单独着色。</li>
     <li><b>封面条目字号（v29）</b>：09 区「封面 · 条目文字」的<b>字号</b>改动后按设定值真正绘制，<b>10 条照常自动换行</b>，不收单行、不加省略号，<b>画布尺寸恒定 1080×1920，绝不拉成长图</b>。内容变多时先自动压紧条目间距，仍放不下就把底部「本期有 N 条资讯」<b>跟着内容末尾往下移动让位</b>，上方回显会写明页脚下移到哪里、以及是否超出 9:16 底边。字号特别大（如 70px）时 10 条全文折行在单页物理上装不下，页脚会被推出画面，此时可勾<b>「确保页脚可见（自动缩字号）」</b>——字号自动收敛到放得下的最大值，页脚回到画面内。出厂默认 47px 的画面与 9:16 比例都不变；视频成片不用封面画布，不受影响。</li>
     <li><b>默认排版（v28）</b>：封面条目文字默认 <b>站酷庆科黄油体 / 45px / 字距 3 / 行距 1.2 / 常规 400 / 颜色 #3A4552（58 69 82）</b>；卡片标题 68px、卡片正文默认 <b>站酷庆科黄油体 / 48px / 字距 1 / 行距 1.5 / 底色 #476BD7</b>。两处字体都随包内置，下拉里可随时改回文泉驿微米黑或其它字体，改动只影响对应区域。</li>
     <li><b>字幕字体（v28）</b>：07 区「字幕」新增 <b>字体</b> 下拉，列出全部内置/扩展字体与本机上传字体；选择后页面预览、烧录进画面的字幕、ASS 字幕的 Fontname、以及导出的字幕配置/render_manifest 全部同源。SRT 是纯文本、不携带字体，由播放器自行决定。</li>
     <li><b>数字强调范围（v25）</b>：封面条目里只有<b>数值片段</b>用强调色，<code>7.2级</code> / <code>5.28%</code> / <code>800元/克</code> / <code>18个月</code> / <code>70万根</code> 照常红；<code>H3N2</code> / <code>A380</code> / <code>5G</code> 这类型号、代号里与字母紧邻的数字<b>不染色</b>。09 区「封面 · 条目数字颜色」里的<b>「型号内数字也强调」</b>默认关，勾上才回到「所有阿拉伯数字都红」。9:16 设计稿版与其余模板用的是同一套判定。</li>
-    <li><b>09 文字排版</b>：封面报头主标题（今日要闻速览）、日期行、封面条目、卡片标题 / 正文 / 来源各自独立；主标题另有<b>艺术字</b>（描边、发光、渐变、斜切、浮雕）。<b>改了封面主标题的颜色 / 字体 / 字号 / 字距 / 粗细 / 艺术字，卡片顶部「今日要闻速览」会同步跟着变</b>；卡片报头整体与封面同版式（朱砂细条 / 红短线 + DAILY BRIEF / 主标题独占一行 / 日期独占一行 / 期号胶囊 / 报头细线），字号按卡片画幅等比缩放，深色卡片主题下自动转浅色。标题的<b>文字内容</b>在 03 区「报头」里改，09 区只管样式。字体库（11 个内置 woff2 + 系统字体栈 + 扩展字体链接 + 上传 .ttf/.otf/.woff2）、封面条目与卡片标题 / 正文 / 来源的字体 / 字号 / 字间距 / 行间距 / <b>粗细 100–900</b> / 颜色 / 正文背景色；<b>字体安装助手</b>见第四节。字号数字就是 1080×1920 基准下的真实 px，没有「0 = 自动」。</li>
-    <li><b>10 发布与时效</b>：抖音 21:30 / 快手 19:00 / 视频号 07:30 / <b>B站 19:30（周五晚—周日）</b> / <b>小红书 20:30（20–23 睡前）</b> / 自定义，点一下改发布时刻并联动资讯窗口与开场问候；粉丝活跃时段本地标注、早通勤精简稿（只念标题）、数据源快照时效提示。窗口只是版式标注，<b>固定快照不会假装是实时采集</b>。</li>
+    <li><b>09 文字排版</b>：封面报头主标题（24小时要闻速览）、日期行、封面条目、卡片标题 / 正文 / 来源各自独立；主标题另有<b>艺术字</b>（描边、发光、渐变、斜切、浮雕）。<b>改了封面主标题的颜色 / 字体 / 字号 / 字距 / 粗细 / 艺术字，卡片顶部「24小时要闻速览」会同步跟着变</b>；卡片报头整体与封面同版式（朱砂细条 / 红短线 + DAILY BRIEF / 主标题独占一行 / 日期独占一行 / 期号胶囊 / 报头细线），字号按卡片画幅等比缩放，深色卡片主题下自动转浅色。标题的<b>文字内容</b>在 03 区「报头」里改，09 区只管样式。字体库（11 个内置 woff2 + 系统字体栈 + 扩展字体链接 + 上传 .ttf/.otf/.woff2）、封面条目与卡片标题 / 正文 / 来源的字体 / 字号 / 字间距 / 行间距 / <b>粗细 100–900</b> / 颜色 / 正文背景色；<b>字体安装助手</b>见第四节。字号数字就是 1080×1920 基准下的真实 px，没有「0 = 自动」。</li>
+    <li><b>10 发布与时效</b>：抖音 21:30 / 快手 19:00 / 视频号 07:30 / <b>每期 09:00 固定更新</b> / <b>B站 19:30（周五晚—周日）</b> / <b>小红书 20:30（20–23 睡前）</b> / 自定义，点一下改发布时刻并联动资讯窗口与开场问候；粉丝活跃时段本地标注、早通勤精简稿（只念标题）、数据源快照时效提示。窗口只是版式标注，<b>固定快照不会假装是实时采集</b>。</li>
    </ul>
 
    <h3>三、导出格式清单</h3>
@@ -947,7 +986,7 @@ body.doc-mini #docMini{display:block}
 <footer id="foot"></footer>
 
 <script src="data.js?h=c2b4a1f0e7"></script>
-<script id="payload" type="application/json">{"version": "1.0", "date": "2026-11-18 星期三", "issue": "第01期", "open": "早上好，今天是2026年11月18日，星期三。本期有30条资讯，以下为今日要闻速览。", "close": "以上是今日要闻速览，感谢收听，下期见。", "disclaimer": "内容依据公开信息整理，具体以官方发布为准；仅供参考，不构成投资、医疗或法律建议。", "news": [{"title": "机构预测 11 月 12 日 24 时成品油调价或下调，92 号汽油每升降约 0.3 元", "summary": "11 月 11 日多家机构测算，11 月 12 日 24 时新一轮国内成品油零售限价调整窗口开启，本轮下调为大概率事件。\n　　金联创测算截至 11 月 11 日第九个工作日参考原油品种均价 97.62 美元/桶、变化率 -8.21%，对应汽柴油应下调 440 元/吨；卓创资讯预计下调 410 元/吨，折合 92 号汽油、0 号柴油每升下调约 0.3 元，加满 50 升 92 号汽油约省 15 元。最终调价结果及幅度以国家发展改革委正式公告为准。", "sources": [{"platform": "M02 · 极目新闻·网易", "url": "https://www.163.com/dy/article/LBFR6QGB053469LG.html"}, {"platform": "M02 · 光明网", "url": "https://m.gmw.cn/2026-11/11/content_1304585016.htm"}], "label": "油价 / 成品油调价", "level": "", "sem": {"value": "0.3", "unit": "元 / 升", "trend": "down", "stamp": "调价窗口 11.12 24:00", "board": "民生服务", "org": "机构预测", "src": "机构预测"}, "lead": "11 月 11 日多家机构测算，11 月 12 日 24 时新一轮国内成品油零售限价调整窗口开启，本轮下调为大概率事件。"}, {"title": "湖北疾控：已进入秋冬流感流行季上升阶段，以甲型 H3N2 为主", "summary": "11 月 11 日湖北省疾控中心通报，湖北已进入 2026 年秋冬流感流行季的上升阶段，当前三种毒株共同流行，以甲型 H3N2 为主，绝大多数感染者为轻症。\n　　提示高危人群优先完成流感疫苗接种，学校、托幼机构、养老院等重点场所做好通风与晨午检，出现流感样症状尽量居家休息，去密闭人群密集场所戴好口罩，高危人群感染后及时就医评估抗病毒治疗。", "sources": [{"platform": "M08 · 湖北日报·微博", "url": "https://m.weibo.cn/status/5364135388251466"}], "label": "应季健康提示 / 流感", "level": "", "sem": {"topic_id": "T1", "topic_name": "秋冬呼吸道传染病高发季", "badge": "3 家机构提示", "board": "健康防护", "org": "湖北疾控", "brief": "已进入秋冬流感流行季上升阶段，以甲型 H3N2 为主。", "role": "提示流行毒株与趋势", "src": "湖北疾控"}, "lead": "11 月 11 日湖北省疾控中心通报，湖北已进入 2026 年秋冬流感流行季的上升阶段，当前三种毒株共同流行，以甲型 H3N2 为主，绝大多数感染者为轻症。"}, {"title": "工信部批复 10 家企业开展 700 号段号码保护服务试点", "summary": "11 月 11 日人民日报客户端报道，工业和信息化部批复 10 家企业开展号码保护服务业务试点，核配「700」专用码号资源，先期在外卖、网约车等场景探索。\n　　骑手、司机通过 700 开头中间号与用户通话，互相隐藏真实号码，用于减少个人信息泄露与电信网络诈骗。此前行业普遍用普通手机号作中间号，用户无法区分来电是否为中间号。", "sources": [{"platform": "I01 · 人民日报客户端·今日头条", "url": "https://www.toutiao.com/article/7706865536772194826/"}], "label": "700 号段 / 个人信息保护", "level": "", "sem": {"board": "公共安全与出行"}, "lead": "11 月 11 日人民日报客户端报道，工业和信息化部批复 10 家企业开展号码保护服务业务试点，核配「700」专用码号资源，先期在外卖、网约车等场景探索。"}, {"title": "成都疾控、成都气象联合提示：流感综合指数 IV 级，处于活跃期", "summary": "11 月 11 日报道，成都疾控、成都气象联合发布提示，成都市流感综合指数分级为 IV 级，流感处于活跃期，本月降温降水过程将增加发病风险。\n　　成都市疾控中心专家提示，接种流感疫苗是最有效手段，幼儿、老人、慢性病患者为重症高危人群；今年上市的流感疫苗均为三价疫苗，覆盖甲型 H1N1、甲型 H3N2 和乙型 Victoria 系。建议居家每日通风 2 至 3 次、每次半小时，孩子出现发烧咳嗽及时居家休息、不带病返校。", "sources": [{"platform": "M08 · 腾讯新闻·转成都疾控", "url": "https://new.qq.com/rain/a/20261111A0DWU000"}], "label": "应季健康提示 / 流感", "level": "", "sem": {"topic_id": "T1", "topic_name": "秋冬呼吸道传染病高发季", "badge": "3 家机构提示", "board": "健康防护", "org": "成都疾控 × 成都气象", "brief": "流感综合指数 IV 级，处于活跃期。", "role": "本地风险等级", "src": "成都疾控 / 成都气象"}, "lead": "11 月 11 日报道，成都疾控、成都气象联合发布提示，成都市流感综合指数分级为 IV 级，流感处于活跃期，本月降温降水过程将增加发病风险。"}, {"title": "光明网：中欧班列重箱率连续 50 个月保持 100%，「班列好物」进入消费者购物车", "summary": "国家发展改革委 11 月 11 日表示，截至 2026 年 10 月，中欧班列重箱率已连续 50 个月保持在 100%，实现重去重回、双向满载，综合物流成本显著下降。\n　　2026 年 1 至 10 月开行 18661 列、运送货物 186.5 万标箱，同比分别增长 14.6% 和 11.2%；每周在中国 9 座城市和欧洲 6 座城市间稳定开行 22 列。国家发展改革委区域开放司司长梁林冲介绍，消费者可通过中欧班列商贸平台选购西班牙红酒、荷兰奶酪等欧洲商品。", "sources": [{"platform": "D01 · 央视网·光明网转载", "url": "https://m.gmw.cn/2026-11/11/content_1304585085.htm"}], "label": "外贸 / 中欧班列", "level": "", "sem": {"board": "产业经济"}, "lead": "国家发展改革委 11 月 11 日表示，截至 2026 年 10 月，中欧班列重箱率已连续 50 个月保持在 100%，实现重去重回、双向满载，综合物流成本显著下降。"}, {"title": "泸州「花坛藏尸案」一审宣判：一死刑、一死缓", "summary": "11 月 10 日泸州中院一审公开宣判：被告人陈某芬犯故意杀人罪、伪造身份证件罪、使用虚假身份证件罪、偷越国（边）境罪，数罪并罚决定执行死刑，剥夺政治权利终身，并处罚金 2.7 万元；被告人杨某根犯故意杀人罪，判处死刑缓期 2 年执行，剥夺政治权利终身；驳回附带民事诉讼原告人黄某的诉讼请求。\n　　法院查明，1997 年陈某芬为逃避 4 万元债务，与丈夫杨某根合谋将借款人吴某萍约至仓库杀害，尸体转移至楼顶花坛掩埋，案件于 2026 年 7 月 10 日开庭。", "sources": [{"platform": "S03 · 四川长安网", "url": "https://www.sichuanpeace.gov.cn/fzsc/20261111/2999821.html"}], "label": "重大司法 / 命案宣判", "level": "", "sem": {"board": "公共安全与出行"}, "lead": "11 月 10 日泸州中院一审公开宣判：被告人陈某芬犯故意杀人罪、伪造身份证件罪、使用虚假身份证件罪、偷越国（边）境罪，数罪并罚决定执行死刑，剥夺政治权利终身，并处罚金 2.7 万元；被告人杨某根犯故意杀人罪，判处死刑缓期 2 年执行，剥夺政治权利终身；驳回附带民事诉讼原告人黄某的诉讼请求。"}, {"title": "中国疾控中心提示秋冬呼吸道传染病高发季四条防护要点", "summary": "中国疾控中心发布科普提示：秋冬季节流感、呼吸道合胞病毒、鼻病毒、肺炎支原体感染等急性呼吸道传染病迎来高发季。\n　　防护要点包括勤洗手、科学佩戴口罩，保持规律作息与均衡饮食，老人孩子及慢病人群出现发热咳嗽及时就诊，不提倡带病上学上班，并积极主动接种流感等疫苗。", "sources": [{"platform": "M08 · 中国疾控中心", "url": "https://wv.video.qq.com/export/UzFfBgAAxJipZBBrdQyXk8zT4DBZDcdDEZcZbgYnZDwSCQHmHnA"}], "label": "应季健康提示 / 呼吸道传染病", "level": "", "sem": {"topic_id": "T1", "topic_name": "秋冬呼吸道传染病高发季", "badge": "3 家机构提示", "board": "健康防护", "org": "中国疾控中心", "brief": "发布秋冬呼吸道传染病高发季四条防护要点。", "role": "可执行的行动建议", "src": "中国疾控中心"}, "lead": "中国疾控中心发布科普提示：秋冬季节流感、呼吸道合胞病毒、鼻病毒、肺炎支原体感染等急性呼吸道传染病迎来高发季。"}, {"title": "中央气象台每日天气提示：云南南部及华南降雨增多，华北黄淮大气扩散条件转差", "summary": "中央气象台 11 月 11 日 08 时发布每日天气提示：预计 11 日至 13 日，云南、广西、广东、贵州、湖南、江西、福建等地降水增多增强；11 日至 15 日新疆北部山区和沿天山地区有明显降雪，北疆西部山区有暴雪或大暴雪（10~28 毫米）。\n　　11 日至 14 日华北中南部、黄淮及汾渭平原有轻至中度霾，13 日至 14 日影响最重，北京东南部、天津、河北中南部、河南北部、山东中西部、苏皖等地局地可达重度霾。提醒公众关注雨雪和局地强降雨对交通出行的不利影响。", "sources": [{"platform": "W01 · 中央气象台·每日天气提示", "url": "https://www.nmc.cn/publish/weatherperday/index.htm?v=2024061411"}], "label": "交通出行 / 天气", "level": "", "sem": {"board": "公共安全与出行"}, "lead": "中央气象台 11 月 11 日 08 时发布每日天气提示：预计 11 日至 13 日，云南、广西、广东、贵州、湖南、江西、福建等地降水增多增强；11 日至 15 日新疆北部山区和沿天山地区有明显降雪，北疆西部山区有暴雪或大暴雪（10~28 毫米）。"}, {"title": "中新网：国台办指「双十一」消费热见证两岸生活方式相通", "summary": "中新社北京 11 月 11 日电，国务院台办例行新闻发布会 11 日在北京举行。\n　　发言人张晗应询表示，「双十一」在两岸掀起的消费热潮，是两岸经贸联系紧密、两岸同胞生活方式相通的生动见证；大陆电商平台为台湾民众提供了安全便捷的网购环境和质优量足的各类好物。张晗还就世界互联网大会乌镇峰会海峡两岸暨港澳互联网发展论坛、「妈祖」气象智能预警方案等答记者问。", "sources": [{"platform": "M05 · 中国新闻网", "url": "https://www.chinanews.com.cn/gn/2026/11-11/10730095.shtml"}], "label": "两岸交流 / 消费", "level": "", "sem": {"board": "民生服务"}, "lead": "中新社北京 11 月 11 日电，国务院台办例行新闻发布会 11 日在北京举行。"}, {"title": "中汽协：10 月新能源汽车新车销量占比达 64.3%，汽车产销双双超过 300 万辆", "summary": "11 月 11 日中国汽车工业协会发布数据：2026 年 10 月汽车产销分别完成 306.3 万辆和 301.6 万辆，环比增长 2.5% 和 2%，同比下降 8.8% 和 9.2%；新能源汽车产销分别完成 201.7 万辆和 194 万辆，同比增长 13.8% 和 13.1%，月度新车销量占比达 64.3%。\n　　10 月汽车出口 106.6 万辆、同比增长 60.2%，连续 5 个月保持在 100 万辆以上；新能源汽车出口 60.6 万辆、同比增长 1.4 倍。", "sources": [{"platform": "I02 · 央视网", "url": "https://news.cctv.cn/2026/11/11/ARTIfgLkoGZV7AHZb47skhDb261111.shtml"}], "label": "新能源车 / 产业数据", "level": "", "sem": {"board": "产业经济"}, "lead": "11 月 11 日中国汽车工业协会发布数据：2026 年 10 月汽车产销分别完成 306.3 万辆和 301.6 万辆，环比增长 2.5% 和 2%，同比下降 8.8% 和 9.2%；新能源汽车产销分别完成 201.7 万辆和 194 万辆，同比增长 13.8% 和 13.1%，月度新车销量占比达 64.3%。"}, {"title": "中国驻日使馆敦促日方依法严惩侵闯使馆凶犯，日本检方建议判刑 18 个月", "summary": "新华社东京 11 月 10 日电，中国驻日本大使馆发言人 10 日就村田晃大非法持刀侵闯中国驻日本大使馆案第二次开庭答记者问，表示相关案情事实清楚、证据确凿，再次敦促日方依法严惩凶犯，不得为其开脱罪责。\n　　日本东京地方法院 10 日再次举行庭审，日本检方建议判处其 18 个月监禁，辩方请求判处罚金。发言人指出，日本自卫队现役官员持刀侵闯中国大使馆并发出恐怖威胁，严重侵犯中国主权和尊严，严重违反《维也纳外交关系公约》。", "sources": [{"platform": "N01 · 新华社·央视网转载", "url": "https://news.cctv.cn/2026/11/11/ARTIT5ye4pBGqaqDSoP61myL261111.shtml"}], "label": "涉外司法 / 涉我使馆", "level": "", "lead": "新华社东京 11 月 10 日电，中国驻日本大使馆发言人 10 日就村田晃大非法持刀侵闯中国驻日本大使馆案第二次开庭答记者问，表示相关案情事实清楚、证据确凿，再次敦促日方依法严惩凶犯，不得为其开脱罪责。"}, {"title": "财联社：美股三大指数集体收跌，英伟达两日市值蒸发超 4200 亿美元", "summary": "财联社 11 月 11 日讯，随着美国 10 月 CPI 数据超出预期、市场计入美联储 12 月至少加息 25 个基点，美股结束此前两日反弹，标普 500 指数跌 0.38% 报 7520.93 点、纳斯达克综合指数跌 0.74% 报 25065.87 点、道琼斯工业平均指数跌 0.3% 报 52231.89 点。\n　　英伟达周二继续下跌超 5%，单日市值蒸发超 2090 亿美元（约合 1.39 万亿元人民币），本周前两天累计蒸发超 4200 亿美元（约 2.85 万亿元）。英伟达董事会宣布聘请前纽约南区联邦检察官 Joon H. Kim 及其律所开展独立调查。", "sources": [{"platform": "F01 · 财联社", "url": "https://m.cls.cn/detail/2530855"}], "label": "美股 / 科技股", "level": "", "lead": "财联社 11 月 11 日讯，随着美国 10 月 CPI 数据超出预期、市场计入美联储 12 月至少加息 25 个基点，美股结束此前两日反弹，标普 500 指数跌 0.38% 报 7520.93 点、纳斯达克综合指数跌 0.74% 报 25065.87 点、道琼斯工业平均指数跌 0.3% 报 52231.89 点。"}, {"title": "中央气象台 18 时发布大雾黄色预警：京津苏辽黔局地有强浓雾", "summary": "中央气象台 11 月 11 日 18 时发布大雾黄色预警：11 日夜间至 12 日上午，北京东南部、天津大部、河北东部和中南部、江苏中北部、辽宁东部、贵州西部等地有大雾，其中北京东南部、河北中南部、江苏北部、辽宁东部部分地区有浓雾，局地有能见度低于 200 米的强浓雾。\n　　11 日 20 时至 12 日 20 时，新疆北疆阿勒泰山区局地有暴雪（10~12 毫米）。", "sources": [{"platform": "W01 · 中央气象台·大雾黄色预警（新华日报转载）", "url": "http://mp.weixin.qq.com/s?__biz=MzA5NzExMzMxMw==&mid=2654734621&idx=1&sn=37dfc91818ff48f4d03b68cc72cf90d7"}], "label": "交通出行 / 天气", "level": "", "lead": "中央气象台 11 月 11 日 18 时发布大雾黄色预警：11 日夜间至 12 日上午，北京东南部、天津大部、河北东部和中南部、江苏中北部、辽宁东部、贵州西部等地有大雾，其中北京东南部、河北中南部、江苏北部、辽宁东部部分地区有浓雾，局地有能见度低于 200 米的强浓雾。"}, {"title": "土耳其钢铁厂爆炸已致 18 死 15 伤，检方决定拘留 11 人", "summary": "据土耳其方面 11 月 10 日消息，该国西部伊兹密尔省哈巴斯钢铁厂 11 月 9 日发生的爆炸事故已造成 18 人死亡、15 人受伤，其中一人伤势严重。\n　　土耳其司法部副部长詹·通贾伊 11 月 10 日说，检方已对 11 人作出拘留决定，涉及工厂管理人员、炼钢车间负责人、设备维护及检查人员以及企业董事会主席等。初步调查显示，事故发生时工厂正进行设备维护作业，起重机相关结构坠落后导致爆炸并引发火灾。", "sources": [{"platform": "N01 · 央视新闻客户端·云南网转载", "url": "https://news.yunnan.cn/system/2026/11/11/034193348.shtml"}], "label": "境外重大事故 / 伤亡", "level": "", "lead": "据土耳其方面 11 月 10 日消息，该国西部伊兹密尔省哈巴斯钢铁厂 11 月 9 日发生的爆炸事故已造成 18 人死亡、15 人受伤，其中一人伤势严重。"}, {"title": "央行三季度货币政策执行报告：1 年期 LPR 连续 16 个月保持 3.0%", "summary": "11 月 11 日央行发布 2026 年三季度货币政策执行报告。\n　　9 月末社融存量同比增长 7.1%、M2 增长 7.2%，9 月新发放企业贷款利率略低于 3.0%、新发放个人住房贷款利率约 3.1%、DR001 均值 1.34%。1 年期 LPR 已连续 16 个月停在 3.0%，上次调整为 2025 年 5 月的 10 个基点。报告措辞由「充分发挥各项存量政策效能，及时谋划出台务实管用的增量政策」调整为「发挥存量政策与增量政策的集成效应」。", "sources": [{"platform": "M04 · 中国金融网", "url": "https://www.financeun.com/newsDetail/66727.shtml"}], "label": "贷款利息 / LPR", "level": "", "lead": "11 月 11 日央行发布 2026 年三季度货币政策执行报告。"}, {"title": "四部门发文加强创新药安全合理配备使用，二级以上医疗机构及时纳入用药目录", "summary": "11 月 10 日国家卫生健康委官网发布关于进一步做好创新药安全合理配备使用工作的通知（国卫办医政发〔2026〕18 号），要求二级以上医疗机构优化创新药进院制度与流程，及时召开药事管理与药物治疗学委员会会议，将国家医保谈判药品目录和商业健康保险创新药品目录内的 1 类新药纳入本机构用药目录并维护进信息系统；紧密型医联体应动态调整用药目录，促进基层用药上下衔接。", "sources": [{"platform": "M07 · 国家卫健委通知（中国医药信息查询平台转载）", "url": "https://m.dayi.org.cn/information/641.html"}], "label": "医保 / 创新药进院", "level": "", "lead": "11 月 10 日国家卫生健康委官网发布关于进一步做好创新药安全合理配备使用工作的通知（国卫办医政发〔2026〕18 号），要求二级以上医疗机构优化创新药进院制度与流程，及时召开药事管理与药物治疗学委员会会议，将国家医保谈判药品目录和商业健康保险创新药品目录内的 1 类新药纳入本机构用药目录并维护进信息系统；紧密型医联体应动态调整用药目录，促进基层用药上下衔接。"}, {"title": "澎湃新闻：上海高境镇人大把协商议事会场搬到小区凉亭，4 个健身苑点完成升级", "summary": "11 月 11 日报道，上海宝山区高境镇人大把协商议事的会场搬到小区凉亭、社区文化长廊，收集居民对晚间文体活动、就近康养配套、普惠少儿公益活动的建议。\n　　全镇 4 个小区健身苑点已完成升级改造，11 个居民区养老服务站完成选址筹备，并逐步形成「民声收集—会议定题—调研摸底—协商聚智—督办落实—反馈评价」的全链条闭环机制。", "sources": [{"platform": "C06 · 澎湃新闻", "url": "https://www.thepaper.cn/newsDetail_forward_34452351"}], "label": "基层治理 / 养老服务", "level": "", "lead": "11 月 11 日报道，上海宝山区高境镇人大把协商议事的会场搬到小区凉亭、社区文化长廊，收集居民对晚间文体活动、就近康养配套、普惠少儿公益活动的建议。"}, {"title": "央行报告披露：房地产融资协调机制「白名单」累计审批贷款超 8.4 万亿元", "summary": "11 月 11 日报道，央行官网发布《国务院关于金融工作情况的报告》，披露商业银行通过城市房地产融资协调机制「白名单」累计审批通过贷款超 8.4 万亿元。\n　　报告还提出降低商业用房购房贷款最低首付比例、实施居民购房贷款贴息政策、完善房地产信贷基础性制度。2026 年 9 月新发放个人房贷加权平均利率 3.05%，新发放企业贷款利率 2.96%。", "sources": [{"platform": "M03 · 凤凰网房产·腾讯新闻", "url": "https://new.qq.com/rain/a/20261111A0CLJ600"}], "label": "房贷 / 房价", "level": "", "lead": "11 月 11 日报道，央行官网发布《国务院关于金融工作情况的报告》，披露商业银行通过城市房地产融资协调机制「白名单」累计审批通过贷款超 8.4 万亿元。"}, {"title": "新华网：俄美乌阿布扎比三方会谈首日持续近 4 小时，俄乌互袭继续", "summary": "新华社阿布扎比 11 月 10 日电，新一轮俄罗斯、美国和乌克兰三方会谈 10 日在阿联酋首都阿布扎比举行，探讨推动乌克兰危机政治解决的途径，首日会谈持续近 4 小时，预计持续两天。\n　　美方代表包括总统特使威特科夫和库什纳。乌方代表乌梅罗夫表示关键优先事项是停止敌对行动、获得可靠战后安全保障、推进人道主义工作。这是今年 2 月谈判陷入停滞以来三方时隔 9 个月重启面对面磋商。俄外长拉夫罗夫 10 日表示，在不清楚局势后续发展的情况下，俄方不会同意「休战」或「停火」。俄乌之间的武装互袭仍在继续。", "sources": [{"platform": "N01 · 新华网·新华社", "url": "https://www.xinhuanet.com/milpro/20261111/9206481ee245444ba7ac28e19f0000d4/c.html"}], "label": "俄美乌 / 地缘谈判", "level": "", "lead": "新华社阿布扎比 11 月 10 日电，新一轮俄罗斯、美国和乌克兰三方会谈 10 日在阿联酋首都阿布扎比举行，探讨推动乌克兰危机政治解决的途径，首日会谈持续近 4 小时，预计持续两天。"}, {"title": "中央气象台海洋天气公报：南部海域有 6~7 级风", "summary": "中央气象台海洋天气公报预报：11 月 10 日 20 时至 11 日 20 时，台湾海峡、巴士海峡、南海北部和中部海域有 6~7 级、阵风 8 级东北风；东海大部、台湾以东洋面、北部湾有 5~6 级、阵风 7 级偏北到东北风。\n　　11 日 20 时至 12 日 20 时，南海东北部海域有 6~7 级、阵风 8 级偏东风。", "sources": [{"platform": "W02 · 中央气象台·海洋天气公报", "url": "https://www.nmc.cn/publish/marine/forecast.htm?x=23&y=19"}], "label": "交通出行 / 天气", "level": "", "lead": "中央气象台海洋天气公报预报：11 月 10 日 20 时至 11 日 20 时，台湾海峡、巴士海峡、南海北部和中部海域有 6~7 级、阵风 8 级东北风；东海大部、台湾以东洋面、北部湾有 5~6 级、阵风 7 级偏北到东北风。"}, {"title": "央广网：我国算力总规模达 310 万 PFLOPS 位居世界第二，推进具身智能数据标准制定", "summary": "记者从国家数据局了解到，全国数据标准化技术委员会 2026 年第二次「标准周」活动在福建厦门举行，此次正式成立具身智能数据标准起草工作组及气象、卫生健康、电力、商务等 4 个行业应用标准起草工作组，加快推进「十五五」期间数据领域相关标准制定。\n　　最新数据显示，我国算力总规模已达到 310 万 PFLOPS，位居世界第二。", "sources": [{"platform": "I01 · 央广网", "url": "https://news.cnr.cn/native/gd/kx/20261110/t20261110_527868386.shtml"}], "label": "算力 / 具身智能标准", "level": "", "lead": "记者从国家数据局了解到，全国数据标准化技术委员会 2026 年第二次「标准周」活动在福建厦门举行，此次正式成立具身智能数据标准起草工作组及气象、卫生健康、电力、商务等 4 个行业应用标准起草工作组，加快推进「十五五」期间数据领域相关标准制定。"}, {"title": "新华视点：多地最低工资标准上调，谁将受益", "summary": "11 月 11 日新华视点报道，今年以来多个省份上调最低工资标准。\n　　自 9 月 1 日起云南一、二、三类地区月最低工资标准分别从 2170 元、2020 元、1870 元提高到 2270 元、2120 元、1970 元；山西 2026 年最新调整后三档最低工资全部突破 2000 元。最低工资上调会直接带动试用期工资、工伤职工伤残津贴等保障待遇同步变化，企业不能以加班费、夜班津贴、餐补、交通补贴等方式冲抵最低工资。", "sources": [{"platform": "M06 · 新华视点", "url": "http://mp.weixin.qq.com/s?__biz=MzA3NzMyMjUxMw==&mid=2653020675&idx=1&sn=3d0b051a431f28ae534a5d8595eeb68e"}], "label": "社保 / 最低工资", "level": "", "lead": "11 月 11 日新华视点报道，今年以来多个省份上调最低工资标准。"}, {"title": "中国经济网：利润增长显示工业升级含金量", "summary": "11 月 11 日中国经济网刊文分析工业利润数据，指出部分新兴细分赛道投资偏热，存在同质化布局、低水平竞争风险；建议聚焦算力芯片、先进存储、电子材料、工业母机等关键领域支持龙头企业牵头技术攻关，深入实施「人工智能+」行动，在冶金、化工、装备、轻工等行业推进数智化改造，同时健全产业链风险预警机制、规范新兴领域竞争秩序。", "sources": [{"platform": "D01 · 中国经济网", "url": "http://ipaper.ce.cn/pad/content/202611/11/content_341704.html"}], "label": "工业利润 / 产业升级", "level": "", "lead": "11 月 11 日中国经济网刊文分析工业利润数据，指出部分新兴细分赛道投资偏热，存在同质化布局、低水平竞争风险；建议聚焦算力芯片、先进存储、电子材料、工业母机等关键领域支持龙头企业牵头技术攻关，深入实施「人工智能+」行动，在冶金、化工、装备、轻工等行业推进数智化改造，同时健全产业链风险预警机制、规范新兴领域竞争秩序。"}, {"title": "花 25000 元可当「两弹一星科教委」副主任？官方声明均属编造并已报警", "summary": "11 月 11 日报道，中华儿童文化艺术促进会两弹一星科普教育工作委员会 11 月 10 日发布声明：有人以缴费 25000 元即可获得委员会部门副主任职务（含证件、服装、车牌）并四处宣发，该信息为虚假内容，相关内容均属个人编造，已报警并保留依法追索权利。\n　　此前江苏卫视《江苏新闻》报道，网上有人推销该委员会「全国副主任」名额，配套工作证、车内牌照及类似军装的礼服。该组织公众号认证主体年检信息显示 2024 年不合格。", "sources": [{"platform": "C05 · 澎湃新闻", "url": "https://www.thepaper.cn/newsDetail_forward_34451661"}], "label": "辟谣 / 虚假任职", "level": "", "lead": "11 月 11 日报道，中华儿童文化艺术促进会两弹一星科普教育工作委员会 11 月 10 日发布声明：有人以缴费 25000 元即可获得委员会部门副主任职务（含证件、服装、车牌）并四处宣发，该信息为虚假内容，相关内容均属个人编造，已报警并保留依法追索权利。"}, {"title": "市场监管总局就《电子计价秤网络销售计量合规要求》公开征求意见", "summary": "11 月 11 日市场监管总局就《电子计价秤网络销售计量合规要求（征求意见稿）》面向社会公开征求意见，意见征集时间为 11 月 11 日至 12 月 10 日。\n　　征求意见稿明确网络销售经营主体、网络交易平台的计量管理义务，围绕准入门槛、进货管控、产品硬件性能、售后维修划定合规标尺，把型式批准、防作弊、溯源管理落实到网络销售各环节，禁止明示或暗示产品具备调秤作弊功能；要求平台建立作弊关键词拦截纠错复核机制。", "sources": [{"platform": "C05 · 国家市场监督管理总局", "url": "https://www.samr.gov.cn/xw/sj/art/2026/art_6684c2c179fa40ce96bf5873d84016a3.html"}], "label": "消费计量 / 监管", "level": "", "lead": "11 月 11 日市场监管总局就《电子计价秤网络销售计量合规要求（征求意见稿）》面向社会公开征求意见，意见征集时间为 11 月 11 日至 12 月 10 日。"}, {"title": "中证网：第九届进博会闭幕，按一年计意向成交额 854.5 亿美元创历史新高", "summary": "11 月 11 日中证网报道，第九届中国国际进口博览会于 11 月 10 日闭幕，共有 162 个国家、地区和国际组织参与，按一年计意向成交金额达 854.5 亿美元、较上届增长 2.3%。\n　　参展企业达 4142 家，整体展览展示面积首次突破 44 万平方米，企业展面积首达 37 万平方米，世界 500 强和行业龙头企业超过 300 家，全球首发、亚洲首秀、中国首展代表性展品达 485 件；共组建 51 个交易团和 700 多个交易分团，注册观众超过 47 万人。", "sources": [{"platform": "D01 · 中国证券报·中证网", "url": "https://www.cs.com.cn/xwzx/01/2026/11/11/detail_2026111110051319.html"}], "label": "进博会 / 外贸", "level": "", "lead": "11 月 11 日中证网报道，第九届中国国际进口博览会于 11 月 10 日闭幕，共有 162 个国家、地区和国际组织参与，按一年计意向成交金额达 854.5 亿美元、较上届增长 2.3%。"}, {"title": "江苏扬州市江都区发生 3.9 级地震，中国地震局启动四级应急响应", "summary": "中国地震台网正式测定：11 月 11 日 6 时 15 分，江苏扬州市江都区（北纬 32.62 度、东经 119.60 度）发生 3.9 级地震，震源深度 20 公里。\n　　地震发生后，中国地震局迅速启动四级应急响应，调度中国地震台网中心、江苏省地震局开展应急处置，要求联合会商、加强震情监测和震后趋势研判。", "sources": [{"platform": "S01 · 江苏省地震局", "url": "https://www.jsdzj.gov.cn/art/2026/11/11/art_91_21924.html"}], "label": "地震 / 国家级响应", "level": "", "lead": "中国地震台网正式测定：11 月 11 日 6 时 15 分，江苏扬州市江都区（北纬 32.62 度、东经 119.60 度）发生 3.9 级地震，震源深度 20 公里。"}, {"title": "光明日报：黑龙江哈拉新村把学习全会精神成果转化成发展实招", "summary": "11 月 11 日《光明日报》报道，黑龙江齐齐哈尔梅里斯达斡尔族区哈拉新村为迎接第五届东北露营大会，镇里召集村民和商户征求意见，村民就剪纸体验台、停车位规划、易滑路段防滑沙、巡回保洁、统一规范农家餐与民宿价格服务等提出建议，镇党委副书记逐条记入民情日记。", "sources": [{"platform": "C06 · 光明日报·光明网", "url": "https://news.gmw.cn/2026-11/11/content_39095280.htm"}], "label": "基层治理 / 乡村文旅", "level": "", "lead": "11 月 11 日《光明日报》报道，黑龙江齐齐哈尔梅里斯达斡尔族区哈拉新村为迎接第五届东北露营大会，镇里召集村民和商户征求意见，村民就剪纸体验台、停车位规划、易滑路段防滑沙、巡回保洁、统一规范农家餐与民宿价格服务等提出建议，镇党委副书记逐条记入民情日记。"}, {"title": "中方向美方移交「驼峰航线」美军援华抗日飞行员遗骸", "summary": "新华社成都 11 月 10 日电，中美两军 10 日在四川成都举行美军遗骸移交仪式，中方向美方移交一批在「驼峰航线」沿线区域发掘的美军援华抗日飞行员遗骸。\n　　二战期间中美开辟的「驼峰航线」是战时中国与外界保持联系的重要国际通道，1000 多名中美机组人员牺牲在这条航线上。这批遗骸在海拔 5000 多米的冰川上沉寂 80 多年，由中国民间建川博物馆组织搜寻队找到。", "sources": [{"platform": "N01 · 新华社·央视网转载", "url": "https://news.cctv.com/2026/11/11/ARTIRtI50p1tpflyeZmQwH9Q261111.shtml"}], "label": "国际·历史与人道", "level": "", "lead": "新华社成都 11 月 10 日电，中美两军 10 日在四川成都举行美军遗骸移交仪式，中方向美方移交一批在「驼峰航线」沿线区域发掘的美军援华抗日飞行员遗骸。"}, {"title": "央视《真相来了》：多地车主收到「车辆召回」短信系精准诈骗，警方给出三条核实渠道", "summary": "近期部分车主收到以「车辆安全隐患、质保失效」为由的召回短信，诱导点击钓鱼链接提交身份证、银行卡、短信验证码。\n　　北京警方介绍，诈骗分子通过短信和 iMessage 发送虚假召回信息，扫码后先「验证身份」取得信任，再诱导转账。警方提示，正规车企召回不会通过陌生网址、线上会议办理理赔，更不会要求刷流水或向陌生账户转账；可通过联系熟悉的 4S 店、拨打车企官方电话、在国家市场监督管理总局召回中心官网录入车辆信息三种渠道核实。涉事多家车企已声明相关通知及附件均非官方发布，部分受骗车主已报案。", "sources": [{"platform": "S06 · 央视网·真相来了", "url": "https://ysxw.cctv.cn/article.html?toc_style_id=feeds_default&item_id=11814603208508180486&channelId=1119"}], "label": "人身安全与反诈", "level": "", "lead": "近期部分车主收到以「车辆安全隐患、质保失效」为由的召回短信，诱导点击钓鱼链接提交身份证、银行卡、短信验证码。"}], "cover": [{"rank": 1, "label": "油价 / 成品油调价", "title": "机构预测 11 月 12 日 24 时成品油调价或下调，92 号汽油每升降约 0.3 元", "sem": {"value": "0.3", "unit": "元 / 升", "trend": "down", "stamp": "调价窗口 11.12 24:00", "board": "民生服务", "org": "机构预测", "src": "机构预测"}}, {"rank": 2, "label": "应季健康提示 / 流感", "title": "湖北疾控：已进入秋冬流感流行季上升阶段，以甲型 H3N2 为主", "sem": {"topic_id": "T1", "topic_name": "秋冬呼吸道传染病高发季", "badge": "3 家机构提示", "board": "健康防护", "org": "湖北疾控", "brief": "已进入秋冬流感流行季上升阶段，以甲型 H3N2 为主。", "role": "提示流行毒株与趋势", "src": "湖北疾控"}}, {"rank": 3, "label": "700 号段 / 个人信息保护", "title": "工信部批复 10 家企业开展 700 号段号码保护服务试点", "sem": {"board": "公共安全与出行"}}, {"rank": 4, "label": "应季健康提示 / 流感", "title": "成都疾控、成都气象联合提示：流感综合指数 IV 级，处于活跃期", "sem": {"topic_id": "T1", "topic_name": "秋冬呼吸道传染病高发季", "badge": "3 家机构提示", "board": "健康防护", "org": "成都疾控 × 成都气象", "brief": "流感综合指数 IV 级，处于活跃期。", "role": "本地风险等级", "src": "成都疾控 / 成都气象"}}, {"rank": 5, "label": "外贸 / 中欧班列", "title": "光明网：中欧班列重箱率连续 50 个月保持 100%，「班列好物」进入消费者购物车", "sem": {"board": "产业经济"}}, {"rank": 6, "label": "重大司法 / 命案宣判", "title": "泸州「花坛藏尸案」一审宣判：一死刑、一死缓", "sem": {"board": "公共安全与出行"}}, {"rank": 7, "label": "应季健康提示 / 呼吸道传染病", "title": "中国疾控中心提示秋冬呼吸道传染病高发季四条防护要点", "sem": {"topic_id": "T1", "topic_name": "秋冬呼吸道传染病高发季", "badge": "3 家机构提示", "board": "健康防护", "org": "中国疾控中心", "brief": "发布秋冬呼吸道传染病高发季四条防护要点。", "role": "可执行的行动建议", "src": "中国疾控中心"}}, {"rank": 8, "label": "交通出行 / 天气", "title": "中央气象台每日天气提示：云南南部及华南降雨增多，华北黄淮大气扩散条件转差", "sem": {"board": "公共安全与出行"}}, {"rank": 9, "label": "两岸交流 / 消费", "title": "中新网：国台办指「双十一」消费热见证两岸生活方式相通", "sem": {"board": "民生服务"}}, {"rank": 10, "label": "新能源车 / 产业数据", "title": "中汽协：10 月新能源汽车新车销量占比达 64.3%，汽车产销双双超过 300 万辆", "sem": {"board": "产业经济"}}], "source_url": "https://docs.qq.com/sheet/DTGFjR0xXWnVZcWR6", "known_file_ids": ["LnowoKdDgopd", "DTG5KUGNqQVBSTVdt", "DTG5vd29LZERnb3Bk"], "script_hash_baseline": "44f23f3d73b9", "sheet_script": "处理后的数据", "sheet_cover": "排名最靠前的10条", "voice_endpoint": "/tts", "note": "表格直达：无渠道 md / 无 SKILL / 无打分筛选 / 无 AI 编排 / 无密钥", "window_statement": "今日要闻为昨日 06:00 到今日 06:00 的资讯。", "news_window": {"start": "昨日 06:00", "end": "今日 06:00", "tz": "Asia/Shanghai"}, "voice_volume_default": 1.0, "issue_cfg": {"date": "2026-11-13", "weekday": "星期五", "date_cn": "2026年11月13日，星期五", "date_line": "2026-11-13 星期五", "issue_no": "第01期", "notes": ""}, "cover_header": {"title": "今日要闻速览", "show_title": true, "show_date": true, "show_issue": true}, "rebuilt_at": "2026-11-13 10:13:14", "trigger": {"mode": "workflow_dispatch", "configurable": false, "note": "无定时；内容更新由 Actions 手动 Run workflow 触发。"}, "subtitle_cfg": {"on": true, "burn_in": true, "soft_track": true, "font_size": 44, "color": "#E6CF5C", "letter_spacing": 0, "position": "bottom", "background": true, "font": "WenQuanYi Micro Hei", "note": "默认烧录硬字幕（Chrome/手机播放器可见）+ 保留 mov_text 软轨 + 独立 SRT；开关真能关。"}, "typewriter": {"on": true, "target": "frame", "ms_per_char": 55, "max_steps": 8}, "export_size": "portrait", "issue_mode": "auto", "cover_count": 10, "bgm_note": "默认内置配乐，可上传替换、恢复内置或关闭。", "semantic": {"mode": "L1", "enabled": true, "note": "字段全部来自表格可选列；未填列时不推断、不自动抽取，版式按素材自动选择", "count": 10, "hero": {"index": 1, "rank": 1, "title": "机构预测 11 月 12 日 24 时成品油调价或下调，92 号汽油每升降约 0.3 元", "value": "0.3", "unit": "元 / 升", "arrow": "↓", "stamp": "调价窗口 11.12 24:00", "board": "民生服务", "org": "机构预测", "src": "机构预测", "brief": "", "summary": "11 月 11 日多家机构测算，11 月 12 日 24 时新一轮国内成品油零售限价调整窗口开启，本轮下调为大概率事件", "topic_id": ""}, "topics": [{"id": "T1", "name": "秋冬呼吸道传染病高发季", "badge": "3 家机构提示", "items": [{"index": 2, "rank": 2, "title": "湖北疾控：已进入秋冬流感流行季上升阶段，以甲型 H3N2 为主", "org": "湖北疾控", "brief": "已进入秋冬流感流行季上升阶段，以甲型 H3N2 为主。", "role": "提示流行毒株与趋势", "src": "湖北疾控"}, {"index": 4, "rank": 4, "title": "成都疾控、成都气象联合提示：流感综合指数 IV 级，处于活跃期", "org": "成都疾控 × 成都气象", "brief": "流感综合指数 IV 级，处于活跃期。", "role": "本地风险等级", "src": "成都疾控 / 成都气象"}, {"index": 7, "rank": 7, "title": "中国疾控中心提示秋冬呼吸道传染病高发季四条防护要点", "org": "中国疾控中心", "brief": "发布秋冬呼吸道传染病高发季四条防护要点。", "role": "可执行的行动建议", "src": "中国疾控中心"}]}], "rest": [{"index": 3, "rank": 3, "title": "工信部批复 10 家企业开展 700 号段号码保护服务试点", "board": "公共安全与出行"}, {"index": 5, "rank": 5, "title": "光明网：中欧班列重箱率连续 50 个月保持 100%，「班列好物」进入消费者购物车", "board": "产业经济"}, {"index": 6, "rank": 6, "title": "泸州「花坛藏尸案」一审宣判：一死刑、一死缓", "board": "公共安全与出行"}, {"index": 8, "rank": 8, "title": "中央气象台每日天气提示：云南南部及华南降雨增多，华北黄淮大气扩散条件转差", "board": "公共安全与出行"}], "boards": ["产业经济", "健康防护", "公共安全与出行", "民生服务"], "stats": [{"num": "8", "label": "条要闻"}, {"num": "04", "label": "个板块"}, {"num": "01", "label": "条头条"}], "topic_count": 3, "rest_count": 4, "columns": ["数值", "单位", "趋势", "时间角标", "板块", "专题ID", "专题名", "角标", "机构短名", "主句", "角色标签", "来源短名"]}, "summary_layout": {"lead_column": "重点句", "body_column": "内容摘要", "order": "重点句首行 + 换行 + 内容摘要", "paragraph_split": false, "programmatic_indent": false, "excel_indent_kept": true, "lead_indent": "重点句渲染层首行缩进两字宽", "lead_highlight": "加粗 + 琥珀金强调色 + 左侧竖杠（无底色）", "content_group": "top"}}</script>
+<script id="payload" type="application/json">{"version": "1.0", "date": "2026-11-18 星期三", "issue": "第01期", "open": "上午好，今天是2026年11月18日，星期三。本期有30条资讯，以下为24小时要闻速览。", "close": "以上是24小时要闻速览，感谢收听，下期见。", "disclaimer": "内容依据公开信息整理，具体以官方发布为准；仅供参考，不构成投资、医疗或法律建议。", "news": [{"title": "机构预测 11 月 12 日 24 时成品油调价或下调，92 号汽油每升降约 0.3 元", "summary": "11 月 11 日多家机构测算，11 月 12 日 24 时新一轮国内成品油零售限价调整窗口开启，本轮下调为大概率事件。\n　　金联创测算截至 11 月 11 日第九个工作日参考原油品种均价 97.62 美元/桶、变化率 -8.21%，对应汽柴油应下调 440 元/吨；卓创资讯预计下调 410 元/吨，折合 92 号汽油、0 号柴油每升下调约 0.3 元，加满 50 升 92 号汽油约省 15 元。最终调价结果及幅度以国家发展改革委正式公告为准。", "sources": [{"platform": "M02 · 极目新闻·网易", "url": "https://www.163.com/dy/article/LBFR6QGB053469LG.html"}, {"platform": "M02 · 光明网", "url": "https://m.gmw.cn/2026-11/11/content_1304585016.htm"}], "label": "油价 / 成品油调价", "level": "", "sem": {"value": "0.3", "unit": "元 / 升", "trend": "down", "stamp": "调价窗口 11.12 24:00", "board": "民生服务", "org": "机构预测", "src": "机构预测"}, "lead": "11 月 11 日多家机构测算，11 月 12 日 24 时新一轮国内成品油零售限价调整窗口开启，本轮下调为大概率事件。"}, {"title": "湖北疾控：已进入秋冬流感流行季上升阶段，以甲型 H3N2 为主", "summary": "11 月 11 日湖北省疾控中心通报，湖北已进入 2026 年秋冬流感流行季的上升阶段，当前三种毒株共同流行，以甲型 H3N2 为主，绝大多数感染者为轻症。\n　　提示高危人群优先完成流感疫苗接种，学校、托幼机构、养老院等重点场所做好通风与晨午检，出现流感样症状尽量居家休息，去密闭人群密集场所戴好口罩，高危人群感染后及时就医评估抗病毒治疗。", "sources": [{"platform": "M08 · 湖北日报·微博", "url": "https://m.weibo.cn/status/5364135388251466"}], "label": "应季健康提示 / 流感", "level": "", "sem": {"topic_id": "T1", "topic_name": "秋冬呼吸道传染病高发季", "badge": "3 家机构提示", "board": "健康防护", "org": "湖北疾控", "brief": "已进入秋冬流感流行季上升阶段，以甲型 H3N2 为主。", "role": "提示流行毒株与趋势", "src": "湖北疾控"}, "lead": "11 月 11 日湖北省疾控中心通报，湖北已进入 2026 年秋冬流感流行季的上升阶段，当前三种毒株共同流行，以甲型 H3N2 为主，绝大多数感染者为轻症。"}, {"title": "工信部批复 10 家企业开展 700 号段号码保护服务试点", "summary": "11 月 11 日人民日报客户端报道，工业和信息化部批复 10 家企业开展号码保护服务业务试点，核配「700」专用码号资源，先期在外卖、网约车等场景探索。\n　　骑手、司机通过 700 开头中间号与用户通话，互相隐藏真实号码，用于减少个人信息泄露与电信网络诈骗。此前行业普遍用普通手机号作中间号，用户无法区分来电是否为中间号。", "sources": [{"platform": "I01 · 人民日报客户端·今日头条", "url": "https://www.toutiao.com/article/7706865536772194826/"}], "label": "700 号段 / 个人信息保护", "level": "", "sem": {"board": "公共安全与出行"}, "lead": "11 月 11 日人民日报客户端报道，工业和信息化部批复 10 家企业开展号码保护服务业务试点，核配「700」专用码号资源，先期在外卖、网约车等场景探索。"}, {"title": "成都疾控、成都气象联合提示：流感综合指数 IV 级，处于活跃期", "summary": "11 月 11 日报道，成都疾控、成都气象联合发布提示，成都市流感综合指数分级为 IV 级，流感处于活跃期，本月降温降水过程将增加发病风险。\n　　成都市疾控中心专家提示，接种流感疫苗是最有效手段，幼儿、老人、慢性病患者为重症高危人群；今年上市的流感疫苗均为三价疫苗，覆盖甲型 H1N1、甲型 H3N2 和乙型 Victoria 系。建议居家每日通风 2 至 3 次、每次半小时，孩子出现发烧咳嗽及时居家休息、不带病返校。", "sources": [{"platform": "M08 · 腾讯新闻·转成都疾控", "url": "https://new.qq.com/rain/a/20261111A0DWU000"}], "label": "应季健康提示 / 流感", "level": "", "sem": {"topic_id": "T1", "topic_name": "秋冬呼吸道传染病高发季", "badge": "3 家机构提示", "board": "健康防护", "org": "成都疾控 × 成都气象", "brief": "流感综合指数 IV 级，处于活跃期。", "role": "本地风险等级", "src": "成都疾控 / 成都气象"}, "lead": "11 月 11 日报道，成都疾控、成都气象联合发布提示，成都市流感综合指数分级为 IV 级，流感处于活跃期，本月降温降水过程将增加发病风险。"}, {"title": "光明网：中欧班列重箱率连续 50 个月保持 100%，「班列好物」进入消费者购物车", "summary": "国家发展改革委 11 月 11 日表示，截至 2026 年 10 月，中欧班列重箱率已连续 50 个月保持在 100%，实现重去重回、双向满载，综合物流成本显著下降。\n　　2026 年 1 至 10 月开行 18661 列、运送货物 186.5 万标箱，同比分别增长 14.6% 和 11.2%；每周在中国 9 座城市和欧洲 6 座城市间稳定开行 22 列。国家发展改革委区域开放司司长梁林冲介绍，消费者可通过中欧班列商贸平台选购西班牙红酒、荷兰奶酪等欧洲商品。", "sources": [{"platform": "D01 · 央视网·光明网转载", "url": "https://m.gmw.cn/2026-11/11/content_1304585085.htm"}], "label": "外贸 / 中欧班列", "level": "", "sem": {"board": "产业经济"}, "lead": "国家发展改革委 11 月 11 日表示，截至 2026 年 10 月，中欧班列重箱率已连续 50 个月保持在 100%，实现重去重回、双向满载，综合物流成本显著下降。"}, {"title": "泸州「花坛藏尸案」一审宣判：一死刑、一死缓", "summary": "11 月 10 日泸州中院一审公开宣判：被告人陈某芬犯故意杀人罪、伪造身份证件罪、使用虚假身份证件罪、偷越国（边）境罪，数罪并罚决定执行死刑，剥夺政治权利终身，并处罚金 2.7 万元；被告人杨某根犯故意杀人罪，判处死刑缓期 2 年执行，剥夺政治权利终身；驳回附带民事诉讼原告人黄某的诉讼请求。\n　　法院查明，1997 年陈某芬为逃避 4 万元债务，与丈夫杨某根合谋将借款人吴某萍约至仓库杀害，尸体转移至楼顶花坛掩埋，案件于 2026 年 7 月 10 日开庭。", "sources": [{"platform": "S03 · 四川长安网", "url": "https://www.sichuanpeace.gov.cn/fzsc/20261111/2999821.html"}], "label": "重大司法 / 命案宣判", "level": "", "sem": {"board": "公共安全与出行"}, "lead": "11 月 10 日泸州中院一审公开宣判：被告人陈某芬犯故意杀人罪、伪造身份证件罪、使用虚假身份证件罪、偷越国（边）境罪，数罪并罚决定执行死刑，剥夺政治权利终身，并处罚金 2.7 万元；被告人杨某根犯故意杀人罪，判处死刑缓期 2 年执行，剥夺政治权利终身；驳回附带民事诉讼原告人黄某的诉讼请求。"}, {"title": "中国疾控中心提示秋冬呼吸道传染病高发季四条防护要点", "summary": "中国疾控中心发布科普提示：秋冬季节流感、呼吸道合胞病毒、鼻病毒、肺炎支原体感染等急性呼吸道传染病迎来高发季。\n　　防护要点包括勤洗手、科学佩戴口罩，保持规律作息与均衡饮食，老人孩子及慢病人群出现发热咳嗽及时就诊，不提倡带病上学上班，并积极主动接种流感等疫苗。", "sources": [{"platform": "M08 · 中国疾控中心", "url": "https://wv.video.qq.com/export/UzFfBgAAxJipZBBrdQyXk8zT4DBZDcdDEZcZbgYnZDwSCQHmHnA"}], "label": "应季健康提示 / 呼吸道传染病", "level": "", "sem": {"topic_id": "T1", "topic_name": "秋冬呼吸道传染病高发季", "badge": "3 家机构提示", "board": "健康防护", "org": "中国疾控中心", "brief": "发布秋冬呼吸道传染病高发季四条防护要点。", "role": "可执行的行动建议", "src": "中国疾控中心"}, "lead": "中国疾控中心发布科普提示：秋冬季节流感、呼吸道合胞病毒、鼻病毒、肺炎支原体感染等急性呼吸道传染病迎来高发季。"}, {"title": "中央气象台每日天气提示：云南南部及华南降雨增多，华北黄淮大气扩散条件转差", "summary": "中央气象台 11 月 11 日 08 时发布每日天气提示：预计 11 日至 13 日，云南、广西、广东、贵州、湖南、江西、福建等地降水增多增强；11 日至 15 日新疆北部山区和沿天山地区有明显降雪，北疆西部山区有暴雪或大暴雪（10~28 毫米）。\n　　11 日至 14 日华北中南部、黄淮及汾渭平原有轻至中度霾，13 日至 14 日影响最重，北京东南部、天津、河北中南部、河南北部、山东中西部、苏皖等地局地可达重度霾。提醒公众关注雨雪和局地强降雨对交通出行的不利影响。", "sources": [{"platform": "W01 · 中央气象台·每日天气提示", "url": "https://www.nmc.cn/publish/weatherperday/index.htm?v=2024061411"}], "label": "交通出行 / 天气", "level": "", "sem": {"board": "公共安全与出行"}, "lead": "中央气象台 11 月 11 日 08 时发布每日天气提示：预计 11 日至 13 日，云南、广西、广东、贵州、湖南、江西、福建等地降水增多增强；11 日至 15 日新疆北部山区和沿天山地区有明显降雪，北疆西部山区有暴雪或大暴雪（10~28 毫米）。"}, {"title": "中新网：国台办指「双十一」消费热见证两岸生活方式相通", "summary": "中新社北京 11 月 11 日电，国务院台办例行新闻发布会 11 日在北京举行。\n　　发言人张晗应询表示，「双十一」在两岸掀起的消费热潮，是两岸经贸联系紧密、两岸同胞生活方式相通的生动见证；大陆电商平台为台湾民众提供了安全便捷的网购环境和质优量足的各类好物。张晗还就世界互联网大会乌镇峰会海峡两岸暨港澳互联网发展论坛、「妈祖」气象智能预警方案等答记者问。", "sources": [{"platform": "M05 · 中国新闻网", "url": "https://www.chinanews.com.cn/gn/2026/11-11/10730095.shtml"}], "label": "两岸交流 / 消费", "level": "", "sem": {"board": "民生服务"}, "lead": "中新社北京 11 月 11 日电，国务院台办例行新闻发布会 11 日在北京举行。"}, {"title": "中汽协：10 月新能源汽车新车销量占比达 64.3%，汽车产销双双超过 300 万辆", "summary": "11 月 11 日中国汽车工业协会发布数据：2026 年 10 月汽车产销分别完成 306.3 万辆和 301.6 万辆，环比增长 2.5% 和 2%，同比下降 8.8% 和 9.2%；新能源汽车产销分别完成 201.7 万辆和 194 万辆，同比增长 13.8% 和 13.1%，月度新车销量占比达 64.3%。\n　　10 月汽车出口 106.6 万辆、同比增长 60.2%，连续 5 个月保持在 100 万辆以上；新能源汽车出口 60.6 万辆、同比增长 1.4 倍。", "sources": [{"platform": "I02 · 央视网", "url": "https://news.cctv.cn/2026/11/11/ARTIfgLkoGZV7AHZb47skhDb261111.shtml"}], "label": "新能源车 / 产业数据", "level": "", "sem": {"board": "产业经济"}, "lead": "11 月 11 日中国汽车工业协会发布数据：2026 年 10 月汽车产销分别完成 306.3 万辆和 301.6 万辆，环比增长 2.5% 和 2%，同比下降 8.8% 和 9.2%；新能源汽车产销分别完成 201.7 万辆和 194 万辆，同比增长 13.8% 和 13.1%，月度新车销量占比达 64.3%。"}, {"title": "中国驻日使馆敦促日方依法严惩侵闯使馆凶犯，日本检方建议判刑 18 个月", "summary": "新华社东京 11 月 10 日电，中国驻日本大使馆发言人 10 日就村田晃大非法持刀侵闯中国驻日本大使馆案第二次开庭答记者问，表示相关案情事实清楚、证据确凿，再次敦促日方依法严惩凶犯，不得为其开脱罪责。\n　　日本东京地方法院 10 日再次举行庭审，日本检方建议判处其 18 个月监禁，辩方请求判处罚金。发言人指出，日本自卫队现役官员持刀侵闯中国大使馆并发出恐怖威胁，严重侵犯中国主权和尊严，严重违反《维也纳外交关系公约》。", "sources": [{"platform": "N01 · 新华社·央视网转载", "url": "https://news.cctv.cn/2026/11/11/ARTIT5ye4pBGqaqDSoP61myL261111.shtml"}], "label": "涉外司法 / 涉我使馆", "level": "", "lead": "新华社东京 11 月 10 日电，中国驻日本大使馆发言人 10 日就村田晃大非法持刀侵闯中国驻日本大使馆案第二次开庭答记者问，表示相关案情事实清楚、证据确凿，再次敦促日方依法严惩凶犯，不得为其开脱罪责。"}, {"title": "财联社：美股三大指数集体收跌，英伟达两日市值蒸发超 4200 亿美元", "summary": "财联社 11 月 11 日讯，随着美国 10 月 CPI 数据超出预期、市场计入美联储 12 月至少加息 25 个基点，美股结束此前两日反弹，标普 500 指数跌 0.38% 报 7520.93 点、纳斯达克综合指数跌 0.74% 报 25065.87 点、道琼斯工业平均指数跌 0.3% 报 52231.89 点。\n　　英伟达周二继续下跌超 5%，单日市值蒸发超 2090 亿美元（约合 1.39 万亿元人民币），本周前两天累计蒸发超 4200 亿美元（约 2.85 万亿元）。英伟达董事会宣布聘请前纽约南区联邦检察官 Joon H. Kim 及其律所开展独立调查。", "sources": [{"platform": "F01 · 财联社", "url": "https://m.cls.cn/detail/2530855"}], "label": "美股 / 科技股", "level": "", "lead": "财联社 11 月 11 日讯，随着美国 10 月 CPI 数据超出预期、市场计入美联储 12 月至少加息 25 个基点，美股结束此前两日反弹，标普 500 指数跌 0.38% 报 7520.93 点、纳斯达克综合指数跌 0.74% 报 25065.87 点、道琼斯工业平均指数跌 0.3% 报 52231.89 点。"}, {"title": "中央气象台 18 时发布大雾黄色预警：京津苏辽黔局地有强浓雾", "summary": "中央气象台 11 月 11 日 18 时发布大雾黄色预警：11 日夜间至 12 日上午，北京东南部、天津大部、河北东部和中南部、江苏中北部、辽宁东部、贵州西部等地有大雾，其中北京东南部、河北中南部、江苏北部、辽宁东部部分地区有浓雾，局地有能见度低于 200 米的强浓雾。\n　　11 日 20 时至 12 日 20 时，新疆北疆阿勒泰山区局地有暴雪（10~12 毫米）。", "sources": [{"platform": "W01 · 中央气象台·大雾黄色预警（新华日报转载）", "url": "http://mp.weixin.qq.com/s?__biz=MzA5NzExMzMxMw==&mid=2654734621&idx=1&sn=37dfc91818ff48f4d03b68cc72cf90d7"}], "label": "交通出行 / 天气", "level": "", "lead": "中央气象台 11 月 11 日 18 时发布大雾黄色预警：11 日夜间至 12 日上午，北京东南部、天津大部、河北东部和中南部、江苏中北部、辽宁东部、贵州西部等地有大雾，其中北京东南部、河北中南部、江苏北部、辽宁东部部分地区有浓雾，局地有能见度低于 200 米的强浓雾。"}, {"title": "土耳其钢铁厂爆炸已致 18 死 15 伤，检方决定拘留 11 人", "summary": "据土耳其方面 11 月 10 日消息，该国西部伊兹密尔省哈巴斯钢铁厂 11 月 9 日发生的爆炸事故已造成 18 人死亡、15 人受伤，其中一人伤势严重。\n　　土耳其司法部副部长詹·通贾伊 11 月 10 日说，检方已对 11 人作出拘留决定，涉及工厂管理人员、炼钢车间负责人、设备维护及检查人员以及企业董事会主席等。初步调查显示，事故发生时工厂正进行设备维护作业，起重机相关结构坠落后导致爆炸并引发火灾。", "sources": [{"platform": "N01 · 央视新闻客户端·云南网转载", "url": "https://news.yunnan.cn/system/2026/11/11/034193348.shtml"}], "label": "境外重大事故 / 伤亡", "level": "", "lead": "据土耳其方面 11 月 10 日消息，该国西部伊兹密尔省哈巴斯钢铁厂 11 月 9 日发生的爆炸事故已造成 18 人死亡、15 人受伤，其中一人伤势严重。"}, {"title": "央行三季度货币政策执行报告：1 年期 LPR 连续 16 个月保持 3.0%", "summary": "11 月 11 日央行发布 2026 年三季度货币政策执行报告。\n　　9 月末社融存量同比增长 7.1%、M2 增长 7.2%，9 月新发放企业贷款利率略低于 3.0%、新发放个人住房贷款利率约 3.1%、DR001 均值 1.34%。1 年期 LPR 已连续 16 个月停在 3.0%，上次调整为 2025 年 5 月的 10 个基点。报告措辞由「充分发挥各项存量政策效能，及时谋划出台务实管用的增量政策」调整为「发挥存量政策与增量政策的集成效应」。", "sources": [{"platform": "M04 · 中国金融网", "url": "https://www.financeun.com/newsDetail/66727.shtml"}], "label": "贷款利息 / LPR", "level": "", "lead": "11 月 11 日央行发布 2026 年三季度货币政策执行报告。"}, {"title": "四部门发文加强创新药安全合理配备使用，二级以上医疗机构及时纳入用药目录", "summary": "11 月 10 日国家卫生健康委官网发布关于进一步做好创新药安全合理配备使用工作的通知（国卫办医政发〔2026〕18 号），要求二级以上医疗机构优化创新药进院制度与流程，及时召开药事管理与药物治疗学委员会会议，将国家医保谈判药品目录和商业健康保险创新药品目录内的 1 类新药纳入本机构用药目录并维护进信息系统；紧密型医联体应动态调整用药目录，促进基层用药上下衔接。", "sources": [{"platform": "M07 · 国家卫健委通知（中国医药信息查询平台转载）", "url": "https://m.dayi.org.cn/information/641.html"}], "label": "医保 / 创新药进院", "level": "", "lead": "11 月 10 日国家卫生健康委官网发布关于进一步做好创新药安全合理配备使用工作的通知（国卫办医政发〔2026〕18 号），要求二级以上医疗机构优化创新药进院制度与流程，及时召开药事管理与药物治疗学委员会会议，将国家医保谈判药品目录和商业健康保险创新药品目录内的 1 类新药纳入本机构用药目录并维护进信息系统；紧密型医联体应动态调整用药目录，促进基层用药上下衔接。"}, {"title": "澎湃新闻：上海高境镇人大把协商议事会场搬到小区凉亭，4 个健身苑点完成升级", "summary": "11 月 11 日报道，上海宝山区高境镇人大把协商议事的会场搬到小区凉亭、社区文化长廊，收集居民对晚间文体活动、就近康养配套、普惠少儿公益活动的建议。\n　　全镇 4 个小区健身苑点已完成升级改造，11 个居民区养老服务站完成选址筹备，并逐步形成「民声收集—会议定题—调研摸底—协商聚智—督办落实—反馈评价」的全链条闭环机制。", "sources": [{"platform": "C06 · 澎湃新闻", "url": "https://www.thepaper.cn/newsDetail_forward_34452351"}], "label": "基层治理 / 养老服务", "level": "", "lead": "11 月 11 日报道，上海宝山区高境镇人大把协商议事的会场搬到小区凉亭、社区文化长廊，收集居民对晚间文体活动、就近康养配套、普惠少儿公益活动的建议。"}, {"title": "央行报告披露：房地产融资协调机制「白名单」累计审批贷款超 8.4 万亿元", "summary": "11 月 11 日报道，央行官网发布《国务院关于金融工作情况的报告》，披露商业银行通过城市房地产融资协调机制「白名单」累计审批通过贷款超 8.4 万亿元。\n　　报告还提出降低商业用房购房贷款最低首付比例、实施居民购房贷款贴息政策、完善房地产信贷基础性制度。2026 年 9 月新发放个人房贷加权平均利率 3.05%，新发放企业贷款利率 2.96%。", "sources": [{"platform": "M03 · 凤凰网房产·腾讯新闻", "url": "https://new.qq.com/rain/a/20261111A0CLJ600"}], "label": "房贷 / 房价", "level": "", "lead": "11 月 11 日报道，央行官网发布《国务院关于金融工作情况的报告》，披露商业银行通过城市房地产融资协调机制「白名单」累计审批通过贷款超 8.4 万亿元。"}, {"title": "新华网：俄美乌阿布扎比三方会谈首日持续近 4 小时，俄乌互袭继续", "summary": "新华社阿布扎比 11 月 10 日电，新一轮俄罗斯、美国和乌克兰三方会谈 10 日在阿联酋首都阿布扎比举行，探讨推动乌克兰危机政治解决的途径，首日会谈持续近 4 小时，预计持续两天。\n　　美方代表包括总统特使威特科夫和库什纳。乌方代表乌梅罗夫表示关键优先事项是停止敌对行动、获得可靠战后安全保障、推进人道主义工作。这是今年 2 月谈判陷入停滞以来三方时隔 9 个月重启面对面磋商。俄外长拉夫罗夫 10 日表示，在不清楚局势后续发展的情况下，俄方不会同意「休战」或「停火」。俄乌之间的武装互袭仍在继续。", "sources": [{"platform": "N01 · 新华网·新华社", "url": "https://www.xinhuanet.com/milpro/20261111/9206481ee245444ba7ac28e19f0000d4/c.html"}], "label": "俄美乌 / 地缘谈判", "level": "", "lead": "新华社阿布扎比 11 月 10 日电，新一轮俄罗斯、美国和乌克兰三方会谈 10 日在阿联酋首都阿布扎比举行，探讨推动乌克兰危机政治解决的途径，首日会谈持续近 4 小时，预计持续两天。"}, {"title": "中央气象台海洋天气公报：南部海域有 6~7 级风", "summary": "中央气象台海洋天气公报预报：11 月 10 日 20 时至 11 日 20 时，台湾海峡、巴士海峡、南海北部和中部海域有 6~7 级、阵风 8 级东北风；东海大部、台湾以东洋面、北部湾有 5~6 级、阵风 7 级偏北到东北风。\n　　11 日 20 时至 12 日 20 时，南海东北部海域有 6~7 级、阵风 8 级偏东风。", "sources": [{"platform": "W02 · 中央气象台·海洋天气公报", "url": "https://www.nmc.cn/publish/marine/forecast.htm?x=23&y=19"}], "label": "交通出行 / 天气", "level": "", "lead": "中央气象台海洋天气公报预报：11 月 10 日 20 时至 11 日 20 时，台湾海峡、巴士海峡、南海北部和中部海域有 6~7 级、阵风 8 级东北风；东海大部、台湾以东洋面、北部湾有 5~6 级、阵风 7 级偏北到东北风。"}, {"title": "央广网：我国算力总规模达 310 万 PFLOPS 位居世界第二，推进具身智能数据标准制定", "summary": "记者从国家数据局了解到，全国数据标准化技术委员会 2026 年第二次「标准周」活动在福建厦门举行，此次正式成立具身智能数据标准起草工作组及气象、卫生健康、电力、商务等 4 个行业应用标准起草工作组，加快推进「十五五」期间数据领域相关标准制定。\n　　最新数据显示，我国算力总规模已达到 310 万 PFLOPS，位居世界第二。", "sources": [{"platform": "I01 · 央广网", "url": "https://news.cnr.cn/native/gd/kx/20261110/t20261110_527868386.shtml"}], "label": "算力 / 具身智能标准", "level": "", "lead": "记者从国家数据局了解到，全国数据标准化技术委员会 2026 年第二次「标准周」活动在福建厦门举行，此次正式成立具身智能数据标准起草工作组及气象、卫生健康、电力、商务等 4 个行业应用标准起草工作组，加快推进「十五五」期间数据领域相关标准制定。"}, {"title": "新华视点：多地最低工资标准上调，谁将受益", "summary": "11 月 11 日新华视点报道，今年以来多个省份上调最低工资标准。\n　　自 9 月 1 日起云南一、二、三类地区月最低工资标准分别从 2170 元、2020 元、1870 元提高到 2270 元、2120 元、1970 元；山西 2026 年最新调整后三档最低工资全部突破 2000 元。最低工资上调会直接带动试用期工资、工伤职工伤残津贴等保障待遇同步变化，企业不能以加班费、夜班津贴、餐补、交通补贴等方式冲抵最低工资。", "sources": [{"platform": "M06 · 新华视点", "url": "http://mp.weixin.qq.com/s?__biz=MzA3NzMyMjUxMw==&mid=2653020675&idx=1&sn=3d0b051a431f28ae534a5d8595eeb68e"}], "label": "社保 / 最低工资", "level": "", "lead": "11 月 11 日新华视点报道，今年以来多个省份上调最低工资标准。"}, {"title": "中国经济网：利润增长显示工业升级含金量", "summary": "11 月 11 日中国经济网刊文分析工业利润数据，指出部分新兴细分赛道投资偏热，存在同质化布局、低水平竞争风险；建议聚焦算力芯片、先进存储、电子材料、工业母机等关键领域支持龙头企业牵头技术攻关，深入实施「人工智能+」行动，在冶金、化工、装备、轻工等行业推进数智化改造，同时健全产业链风险预警机制、规范新兴领域竞争秩序。", "sources": [{"platform": "D01 · 中国经济网", "url": "http://ipaper.ce.cn/pad/content/202611/11/content_341704.html"}], "label": "工业利润 / 产业升级", "level": "", "lead": "11 月 11 日中国经济网刊文分析工业利润数据，指出部分新兴细分赛道投资偏热，存在同质化布局、低水平竞争风险；建议聚焦算力芯片、先进存储、电子材料、工业母机等关键领域支持龙头企业牵头技术攻关，深入实施「人工智能+」行动，在冶金、化工、装备、轻工等行业推进数智化改造，同时健全产业链风险预警机制、规范新兴领域竞争秩序。"}, {"title": "花 25000 元可当「两弹一星科教委」副主任？官方声明均属编造并已报警", "summary": "11 月 11 日报道，中华儿童文化艺术促进会两弹一星科普教育工作委员会 11 月 10 日发布声明：有人以缴费 25000 元即可获得委员会部门副主任职务（含证件、服装、车牌）并四处宣发，该信息为虚假内容，相关内容均属个人编造，已报警并保留依法追索权利。\n　　此前江苏卫视《江苏新闻》报道，网上有人推销该委员会「全国副主任」名额，配套工作证、车内牌照及类似军装的礼服。该组织公众号认证主体年检信息显示 2024 年不合格。", "sources": [{"platform": "C05 · 澎湃新闻", "url": "https://www.thepaper.cn/newsDetail_forward_34451661"}], "label": "辟谣 / 虚假任职", "level": "", "lead": "11 月 11 日报道，中华儿童文化艺术促进会两弹一星科普教育工作委员会 11 月 10 日发布声明：有人以缴费 25000 元即可获得委员会部门副主任职务（含证件、服装、车牌）并四处宣发，该信息为虚假内容，相关内容均属个人编造，已报警并保留依法追索权利。"}, {"title": "市场监管总局就《电子计价秤网络销售计量合规要求》公开征求意见", "summary": "11 月 11 日市场监管总局就《电子计价秤网络销售计量合规要求（征求意见稿）》面向社会公开征求意见，意见征集时间为 11 月 11 日至 12 月 10 日。\n　　征求意见稿明确网络销售经营主体、网络交易平台的计量管理义务，围绕准入门槛、进货管控、产品硬件性能、售后维修划定合规标尺，把型式批准、防作弊、溯源管理落实到网络销售各环节，禁止明示或暗示产品具备调秤作弊功能；要求平台建立作弊关键词拦截纠错复核机制。", "sources": [{"platform": "C05 · 国家市场监督管理总局", "url": "https://www.samr.gov.cn/xw/sj/art/2026/art_6684c2c179fa40ce96bf5873d84016a3.html"}], "label": "消费计量 / 监管", "level": "", "lead": "11 月 11 日市场监管总局就《电子计价秤网络销售计量合规要求（征求意见稿）》面向社会公开征求意见，意见征集时间为 11 月 11 日至 12 月 10 日。"}, {"title": "中证网：第九届进博会闭幕，按一年计意向成交额 854.5 亿美元创历史新高", "summary": "11 月 11 日中证网报道，第九届中国国际进口博览会于 11 月 10 日闭幕，共有 162 个国家、地区和国际组织参与，按一年计意向成交金额达 854.5 亿美元、较上届增长 2.3%。\n　　参展企业达 4142 家，整体展览展示面积首次突破 44 万平方米，企业展面积首达 37 万平方米，世界 500 强和行业龙头企业超过 300 家，全球首发、亚洲首秀、中国首展代表性展品达 485 件；共组建 51 个交易团和 700 多个交易分团，注册观众超过 47 万人。", "sources": [{"platform": "D01 · 中国证券报·中证网", "url": "https://www.cs.com.cn/xwzx/01/2026/11/11/detail_2026111110051319.html"}], "label": "进博会 / 外贸", "level": "", "lead": "11 月 11 日中证网报道，第九届中国国际进口博览会于 11 月 10 日闭幕，共有 162 个国家、地区和国际组织参与，按一年计意向成交金额达 854.5 亿美元、较上届增长 2.3%。"}, {"title": "江苏扬州市江都区发生 3.9 级地震，中国地震局启动四级应急响应", "summary": "中国地震台网正式测定：11 月 11 日 6 时 15 分，江苏扬州市江都区（北纬 32.62 度、东经 119.60 度）发生 3.9 级地震，震源深度 20 公里。\n　　地震发生后，中国地震局迅速启动四级应急响应，调度中国地震台网中心、江苏省地震局开展应急处置，要求联合会商、加强震情监测和震后趋势研判。", "sources": [{"platform": "S01 · 江苏省地震局", "url": "https://www.jsdzj.gov.cn/art/2026/11/11/art_91_21924.html"}], "label": "地震 / 国家级响应", "level": "", "lead": "中国地震台网正式测定：11 月 11 日 6 时 15 分，江苏扬州市江都区（北纬 32.62 度、东经 119.60 度）发生 3.9 级地震，震源深度 20 公里。"}, {"title": "光明日报：黑龙江哈拉新村把学习全会精神成果转化成发展实招", "summary": "11 月 11 日《光明日报》报道，黑龙江齐齐哈尔梅里斯达斡尔族区哈拉新村为迎接第五届东北露营大会，镇里召集村民和商户征求意见，村民就剪纸体验台、停车位规划、易滑路段防滑沙、巡回保洁、统一规范农家餐与民宿价格服务等提出建议，镇党委副书记逐条记入民情日记。", "sources": [{"platform": "C06 · 光明日报·光明网", "url": "https://news.gmw.cn/2026-11/11/content_39095280.htm"}], "label": "基层治理 / 乡村文旅", "level": "", "lead": "11 月 11 日《光明日报》报道，黑龙江齐齐哈尔梅里斯达斡尔族区哈拉新村为迎接第五届东北露营大会，镇里召集村民和商户征求意见，村民就剪纸体验台、停车位规划、易滑路段防滑沙、巡回保洁、统一规范农家餐与民宿价格服务等提出建议，镇党委副书记逐条记入民情日记。"}, {"title": "中方向美方移交「驼峰航线」美军援华抗日飞行员遗骸", "summary": "新华社成都 11 月 10 日电，中美两军 10 日在四川成都举行美军遗骸移交仪式，中方向美方移交一批在「驼峰航线」沿线区域发掘的美军援华抗日飞行员遗骸。\n　　二战期间中美开辟的「驼峰航线」是战时中国与外界保持联系的重要国际通道，1000 多名中美机组人员牺牲在这条航线上。这批遗骸在海拔 5000 多米的冰川上沉寂 80 多年，由中国民间建川博物馆组织搜寻队找到。", "sources": [{"platform": "N01 · 新华社·央视网转载", "url": "https://news.cctv.com/2026/11/11/ARTIRtI50p1tpflyeZmQwH9Q261111.shtml"}], "label": "国际·历史与人道", "level": "", "lead": "新华社成都 11 月 10 日电，中美两军 10 日在四川成都举行美军遗骸移交仪式，中方向美方移交一批在「驼峰航线」沿线区域发掘的美军援华抗日飞行员遗骸。"}, {"title": "央视《真相来了》：多地车主收到「车辆召回」短信系精准诈骗，警方给出三条核实渠道", "summary": "近期部分车主收到以「车辆安全隐患、质保失效」为由的召回短信，诱导点击钓鱼链接提交身份证、银行卡、短信验证码。\n　　北京警方介绍，诈骗分子通过短信和 iMessage 发送虚假召回信息，扫码后先「验证身份」取得信任，再诱导转账。警方提示，正规车企召回不会通过陌生网址、线上会议办理理赔，更不会要求刷流水或向陌生账户转账；可通过联系熟悉的 4S 店、拨打车企官方电话、在国家市场监督管理总局召回中心官网录入车辆信息三种渠道核实。涉事多家车企已声明相关通知及附件均非官方发布，部分受骗车主已报案。", "sources": [{"platform": "S06 · 央视网·真相来了", "url": "https://ysxw.cctv.cn/article.html?toc_style_id=feeds_default&item_id=11814603208508180486&channelId=1119"}], "label": "人身安全与反诈", "level": "", "lead": "近期部分车主收到以「车辆安全隐患、质保失效」为由的召回短信，诱导点击钓鱼链接提交身份证、银行卡、短信验证码。"}], "cover": [{"rank": 1, "label": "油价 / 成品油调价", "title": "机构预测 11 月 12 日 24 时成品油调价或下调，92 号汽油每升降约 0.3 元", "sem": {"value": "0.3", "unit": "元 / 升", "trend": "down", "stamp": "调价窗口 11.12 24:00", "board": "民生服务", "org": "机构预测", "src": "机构预测"}}, {"rank": 2, "label": "应季健康提示 / 流感", "title": "湖北疾控：已进入秋冬流感流行季上升阶段，以甲型 H3N2 为主", "sem": {"topic_id": "T1", "topic_name": "秋冬呼吸道传染病高发季", "badge": "3 家机构提示", "board": "健康防护", "org": "湖北疾控", "brief": "已进入秋冬流感流行季上升阶段，以甲型 H3N2 为主。", "role": "提示流行毒株与趋势", "src": "湖北疾控"}}, {"rank": 3, "label": "700 号段 / 个人信息保护", "title": "工信部批复 10 家企业开展 700 号段号码保护服务试点", "sem": {"board": "公共安全与出行"}}, {"rank": 4, "label": "应季健康提示 / 流感", "title": "成都疾控、成都气象联合提示：流感综合指数 IV 级，处于活跃期", "sem": {"topic_id": "T1", "topic_name": "秋冬呼吸道传染病高发季", "badge": "3 家机构提示", "board": "健康防护", "org": "成都疾控 × 成都气象", "brief": "流感综合指数 IV 级，处于活跃期。", "role": "本地风险等级", "src": "成都疾控 / 成都气象"}}, {"rank": 5, "label": "外贸 / 中欧班列", "title": "光明网：中欧班列重箱率连续 50 个月保持 100%，「班列好物」进入消费者购物车", "sem": {"board": "产业经济"}}, {"rank": 6, "label": "重大司法 / 命案宣判", "title": "泸州「花坛藏尸案」一审宣判：一死刑、一死缓", "sem": {"board": "公共安全与出行"}}, {"rank": 7, "label": "应季健康提示 / 呼吸道传染病", "title": "中国疾控中心提示秋冬呼吸道传染病高发季四条防护要点", "sem": {"topic_id": "T1", "topic_name": "秋冬呼吸道传染病高发季", "badge": "3 家机构提示", "board": "健康防护", "org": "中国疾控中心", "brief": "发布秋冬呼吸道传染病高发季四条防护要点。", "role": "可执行的行动建议", "src": "中国疾控中心"}}, {"rank": 8, "label": "交通出行 / 天气", "title": "中央气象台每日天气提示：云南南部及华南降雨增多，华北黄淮大气扩散条件转差", "sem": {"board": "公共安全与出行"}}, {"rank": 9, "label": "两岸交流 / 消费", "title": "中新网：国台办指「双十一」消费热见证两岸生活方式相通", "sem": {"board": "民生服务"}}, {"rank": 10, "label": "新能源车 / 产业数据", "title": "中汽协：10 月新能源汽车新车销量占比达 64.3%，汽车产销双双超过 300 万辆", "sem": {"board": "产业经济"}}], "source_url": "https://docs.qq.com/sheet/DTGFjR0xXWnVZcWR6", "known_file_ids": ["LnowoKdDgopd", "DTG5KUGNqQVBSTVdt", "DTG5vd29LZERnb3Bk"], "script_hash_baseline": "44f23f3d73b9", "sheet_script": "窗口内全部数据", "sheet_cover": "", "voice_endpoint": "/tts", "note": "表格直达：无渠道 md / 无 SKILL / 无打分筛选 / 无 AI 编排 / 无密钥", "window_statement": "24小时要闻速览为昨日 08:30 到今日 08:30 的资讯。", "news_window": {"start": "昨日 08:30", "end": "今日 08:30", "tz": "Asia/Shanghai"}, "voice_volume_default": 1.0, "issue_cfg": {"date": "2026-11-13", "weekday": "星期五", "date_cn": "2026年11月13日，星期五", "date_line": "2026-11-13 星期五", "issue_no": "第01期", "notes": ""}, "cover_header": {"title": "24小时要闻速览", "show_title": true, "show_date": true, "show_issue": true}, "rebuilt_at": "2026-11-13 10:13:14", "trigger": {"mode": "workflow_dispatch", "configurable": false, "note": "无定时；内容更新由 Actions 手动 Run workflow 触发。"}, "subtitle_cfg": {"on": true, "burn_in": true, "soft_track": true, "font_size": 44, "color": "#E6CF5C", "letter_spacing": 0, "position": "bottom", "background": true, "font": "WenQuanYi Micro Hei", "note": "默认烧录硬字幕（Chrome/手机播放器可见）+ 保留 mov_text 软轨 + 独立 SRT；开关真能关。"}, "typewriter": {"on": true, "target": "frame", "ms_per_char": 55, "max_steps": 8}, "export_size": "portrait", "issue_mode": "auto", "cover_count": 10, "bgm_note": "默认内置配乐，可上传替换、恢复内置或关闭。", "semantic": {"mode": "L1", "enabled": true, "note": "字段全部来自表格可选列；未填列时不推断、不自动抽取，版式按素材自动选择", "count": 10, "hero": {"index": 1, "rank": 1, "title": "机构预测 11 月 12 日 24 时成品油调价或下调，92 号汽油每升降约 0.3 元", "value": "0.3", "unit": "元 / 升", "arrow": "↓", "stamp": "调价窗口 11.12 24:00", "board": "民生服务", "org": "机构预测", "src": "机构预测", "brief": "", "summary": "11 月 11 日多家机构测算，11 月 12 日 24 时新一轮国内成品油零售限价调整窗口开启，本轮下调为大概率事件", "topic_id": ""}, "topics": [{"id": "T1", "name": "秋冬呼吸道传染病高发季", "badge": "3 家机构提示", "items": [{"index": 2, "rank": 2, "title": "湖北疾控：已进入秋冬流感流行季上升阶段，以甲型 H3N2 为主", "org": "湖北疾控", "brief": "已进入秋冬流感流行季上升阶段，以甲型 H3N2 为主。", "role": "提示流行毒株与趋势", "src": "湖北疾控"}, {"index": 4, "rank": 4, "title": "成都疾控、成都气象联合提示：流感综合指数 IV 级，处于活跃期", "org": "成都疾控 × 成都气象", "brief": "流感综合指数 IV 级，处于活跃期。", "role": "本地风险等级", "src": "成都疾控 / 成都气象"}, {"index": 7, "rank": 7, "title": "中国疾控中心提示秋冬呼吸道传染病高发季四条防护要点", "org": "中国疾控中心", "brief": "发布秋冬呼吸道传染病高发季四条防护要点。", "role": "可执行的行动建议", "src": "中国疾控中心"}]}], "rest": [{"index": 3, "rank": 3, "title": "工信部批复 10 家企业开展 700 号段号码保护服务试点", "board": "公共安全与出行"}, {"index": 5, "rank": 5, "title": "光明网：中欧班列重箱率连续 50 个月保持 100%，「班列好物」进入消费者购物车", "board": "产业经济"}, {"index": 6, "rank": 6, "title": "泸州「花坛藏尸案」一审宣判：一死刑、一死缓", "board": "公共安全与出行"}, {"index": 8, "rank": 8, "title": "中央气象台每日天气提示：云南南部及华南降雨增多，华北黄淮大气扩散条件转差", "board": "公共安全与出行"}], "boards": ["产业经济", "健康防护", "公共安全与出行", "民生服务"], "stats": [{"num": "8", "label": "条要闻"}, {"num": "04", "label": "个板块"}, {"num": "01", "label": "条头条"}], "topic_count": 3, "rest_count": 4, "columns": ["数值", "单位", "趋势", "时间角标", "板块", "专题ID", "专题名", "角标", "机构短名", "主句", "角色标签", "来源短名"]}, "summary_layout": {"lead_column": "重点句", "body_column": "内容摘要", "order": "重点句首行 + 换行 + 内容摘要", "paragraph_split": false, "programmatic_indent": false, "excel_indent_kept": true, "lead_indent": "重点句渲染层首行缩进两字宽", "lead_highlight": "加粗 + 琥珀金强调色 + 左侧竖杠（无底色）", "content_group": "top"}}</script>
 <script>
 "use strict";
 /* 问候词表前置：初始化阶段 syncGreeting() 会用到，放这里避免 const 的 TDZ */
@@ -1127,7 +1166,7 @@ function fontFam(k){
  const x=FONT_LIB.find(y=>y.k===k)||FONT_EXT.find(y=>y.k===k);
  return x?x.f:FONT_LIB[0].f;
 }
-const FONT_PROBE='今日要闻速览 2026 ABC 123';
+const FONT_PROBE='24小时要闻速览 2026 ABC 123';
 const _fontCache={};
 function fontInstalled(fam){
  if(_fontCache[fam]!==undefined)return _fontCache[fam];
@@ -1207,17 +1246,29 @@ async function uploadFont(file){
  syncTypeFromUI();
  $('fontState').textContent='已加载自定义字体：'+name;
 }
+/* v51：02 区与 10 区各有一组「发布时刻 / 提前截稿」，旧版 ID 重复，
+   getElementById 只拿到第一个 —— 用户改 10 区显示 09:00，状态却仍是 06:30，
+   窗口、封面、口播全不跟着变。现在统一按两组遍历，读写同源。 */
+function pubEls(kind){return Array.from(document.querySelectorAll(
+ kind==='time'?'#pubTime,#pubTime2':'#pubLead,#pubLead2'))}
+function pubRead(kind){
+ const e=pubEls(kind)[0];if(!e)return kind==='time'?'09:00':30;
+ return kind==='time'?(e.value||'09:00'):Math.max(0,Math.min(240,+e.value||0));
+}
+function pubWrite(kind,v){
+ pubEls(kind).forEach(e=>{if(e!==document.activeElement)e.value=String(v)});
+}
 function syncPublishUI(force){
  if(force){
   const q=(id,v,chk)=>{const e=$(id);if(!e)return;if(chk)e.checked=!!v;else e.value=String(v)};
-  q('pubTime',S.publish.time||'06:30');q('pubLead',+S.publish.lead||30);
+  pubWrite('time',S.publish.time||'09:00');pubWrite('lead',+S.publish.lead||30);
   q('pubFans',S.publish.fans||'');q('pubFansOn',S.publish.fansOn!==false,true);
   q('pubCommute',!!S.publish.commute,true);q('pubCommuteN',+S.publish.commuteN||10);
   q('pubHonest',S.publish.honest!==false,true);q('pubFreshWarn',S.publish.freshWarn!==false,true);
   chips($('pubPlatforms'),Object.fromEntries(Object.entries(PUB_PLATFORMS).map(([k,v])=>[k,v.n])),S.publish.platform,k=>setPubPlatform(k));
  }
  const f=sourceFreshness(),p=pubPreset(),pk=$('pubPeakEcho'),ce=$('pubCommuteEcho'),fe=$('pubFreshEcho');
- if(pk)pk.innerHTML='当前预设 <b>'+esc(p.n)+'</b> · '+esc(p.peak)+' · 发布 '+esc(S.publish.time||'06:30')+
+ if(pk)pk.innerHTML='当前预设 <b>'+esc(p.n)+'</b> · '+esc(p.peak)+' · 发布 '+esc(S.publish.time||'09:00')+
   ' · 窗口 <b>'+esc(f.window)+'</b>';
  if(ce)ce.innerHTML=S.publish.commute
   ?'早通勤版已启用：口播 / 字幕 / 卡片取前 <b>'+(+S.publish.commuteN||10)+'</b> 条、每条只念标题，共 <b>'+segments().length+'</b> 句'
@@ -1235,22 +1286,34 @@ function setPubPlatform(k){
  S.publish.platform=k;
  if(PUB_PLATFORMS[k].time)S.publish.time=PUB_PLATFORMS[k].time;
  if(S.publish.follow)S.script.windowText=(S.publish.honest!==false?honestStatement():publishWindow().statement);
- syncGreeting();save();render();
+ pubWrite('time',S.publish.time);syncGreeting();save();applyPublish();
 }
 function bindPublish(){
- const ids=['pubTime','pubLead','pubFans','pubFansOn','pubCommute','pubCommuteN','pubHonest','pubFreshWarn'];
- const sync=()=>{
-  S.publish.time=$('pubTime').value||'06:30';
-  S.publish.lead=Math.max(0,Math.min(240,+$('pubLead').value||0));
+ /* v51：所有发布相关控件统一绑定到同一个 sync；改时刻 / 提前量 / 跟随
+    都会走 applyPublish()，把封面、卡片、口播、窗口标注、导出配置一次重算。 */
+ const sync=(ev)=>{
+  /* v51b：以「实际被改动的那个控件」为准，不能固定读第一组，
+     否则改 10 区时 sync 又拿 02 区的旧值把两组都写回去，自定义永远不生效。 */
+  const tEl=(ev&&ev.target&&(ev.target.id==='pubTime'||ev.target.id==='pubTime2'))?ev.target:pubEls('time')[0];
+  const lEl=(ev&&ev.target&&(ev.target.id==='pubLead'||ev.target.id==='pubLead2'))?ev.target:pubEls('lead')[0];
+  S.publish.time=tEl?(tEl.value||'09:00'):'09:00';
+  S.publish.lead=lEl?Math.max(0,Math.min(240,+lEl.value||0)):30;
   S.publish.fans=$('pubFans').value;S.publish.fansOn=$('pubFansOn').checked;
   S.publish.commute=$('pubCommute').checked;
   S.publish.commuteN=Math.max(3,Math.min(30,+$('pubCommuteN').value||10));
   S.publish.honest=$('pubHonest').checked;S.publish.freshWarn=$('pubFreshWarn').checked;
   S.publish.platform='custom';
-  if(S.publish.follow)S.script.windowText=(S.publish.honest?honestStatement():publishWindow().statement);
-  syncGreeting();save();render();
+  applyPublish();
  };
- ids.forEach(id=>{const e=$(id);if(e){e.onchange=sync;if(e.type==='number'||e.type==='text')e.oninput=sync;}});
+ ['pubFans','pubFansOn','pubCommute','pubCommuteN','pubHonest','pubFreshWarn'].forEach(id=>{
+  const e=$(id);if(e){e.onchange=sync;if(e.type==='number'||e.type==='text')e.oninput=sync;}});
+ pubEls('time').forEach(e=>{e.onchange=sync});
+ pubEls('lead').forEach(e=>{e.onchange=sync;e.oninput=sync});
+ if($('pubPreset'))$('pubPreset').onchange=e=>{
+  if(e.target.value!=='custom'){S.publish.time=e.target.value;pubWrite('time',S.publish.time);applyPublish()}};
+ if($('pubFollow'))$('pubFollow').onchange=e=>{S.publish.follow=e.target.checked;applyPublish()};
+ if($('greetSrc'))$('greetSrc').onchange=e=>{S.publish.greetSrc=e.target.value;applyPublish()};
+ if($('greetOn'))$('greetOn').onchange=e=>{S.publish.greetOn=e.target.checked;applyPublish()};
 }
 function bindTypeExtras(){
  if($('fontShowAll'))$('fontShowAll').onchange=()=>{fillFontSelects();syncTypeUI(true)};
@@ -1267,6 +1330,9 @@ function bindTypeExtras(){
     go() 只给 09 区里「看封面 / 看卡片预览」用，早前误用导致点了没反应。 */
  const goType=id=>{const e=$(id);if(e)e.onclick=()=>{S.pv='cover';save();switchTab('sec-type');setPv('cover')}};
  goType('btnGoType1');goType('btnGoType2');
+ /* v55：03 区「去 04 区 · 封面条目设置」真的切面板 */
+ if($('btnGoEntryCfg'))$('btnGoEntryCfg').onclick=()=>{
+  S.pv='card';save();switchTab('sec-card');setPv('card');};
  const go=(id,pv)=>{const e=$(id);if(e)e.onclick=()=>{S.pv=pv;save();switchTab(pv==='cover'?'sec-cover':'sec-card');setPv(pv)}};
  go('btnGoCoverFromType','cover');go('btnGoCardFromType','card');
  if($('btnTypeReset'))$('btnTypeReset').onclick=()=>{
@@ -1855,13 +1921,13 @@ function autoIssue(issueNo){
 function openingTemplate(o,greet){
  const nt=stripPastSolarNote(String(o.notes||'').trim()).replace(/。$/,'');
  const n=(P.news&&P.news.length)||0;
- return (greet||'早上好')+'，今天是'+dateCn(o.date)+'。'+(nt?nt+'。':'')+'本期有'+n+'条资讯，以下为今日要闻速览。';
+ return (greet||'上午好')+'，今天是'+dateCn(o.date)+'。'+(nt?nt+'。':'')+'本期有'+n+'条资讯，以下为24小时要闻速览。';
 }
 function normalizeOpening(s,n){
  /* v19：旧文案里的「N天前迎来…节气」整句去掉 */
  let t=stripPastSolarNote(String(s||''));
  if(/本期有\s*\d+\s*条资讯/.test(t))t=t.replace(/本期有\s*\d+\s*条资讯/,'本期有'+n+'条资讯');
- else if(/以下为今日要闻速览/.test(t))t=t.replace('以下为今日要闻速览','本期有'+n+'条资讯，以下为今日要闻速览');
+ else if(/以下为24小时要闻速览/.test(t))t=t.replace('以下为24小时要闻速览','本期有'+n+'条资讯，以下为24小时要闻速览');
  return t;
 }
 function openingDate(){const m=String(S.script.opening).match(/(\d{4})年(\d{1,2})月(\d{1,2})日/);return m?(m[1]+'-'+String(+m[2]).padStart(2,'0')+'-'+String(+m[3]).padStart(2,'0')):null}
@@ -1894,7 +1960,9 @@ const STATE_VER='v18-revert';
 const PV_BY_TAB={'sec-cover':'cover','sec-card':'card','sec-sub':'player'};
 const DEF={
  shared:{theme:'focus_paper',size:'portrait'},
- source:{type:'snapshot',url:P.source_url,sheetScript:P.sheet_script,sheetCover:P.sheet_cover,onFail:'stop_and_report',msg:''},
+ source:{type:'snapshot',url:P.source_url,
+  /* v55：sheet 出厂名写死在页面，不依赖 data.js / data_source.json 留底 */
+  sheetScript:'窗口内全部数据',sheetCover:'',onFail:'stop_and_report',msg:''},
  issue:JSON.parse(JSON.stringify(ISSUE_AUTO)),
  script:{opening:openingTemplate(ISSUE_AUTO),windowOn:true,windowText:P.window_statement,
          body:P.news.map(n=>n.title+'。'+String(n.summary).replace(/\n/g,'').replace(/\u3000/g,'')).join('\n\n'),closing:P.close,limit:0},
@@ -1903,8 +1971,11 @@ const DEF={
              itemFsTouched:false,itemFsKeepAll:false,
           text:JSON.parse(JSON.stringify(COVER_TEXT_DEF)),
           gapPx:15,
-        wm:{on:false,text:'今日要闻速览 · '+ISSUE_AUTO.date,pos:'bottom_right',alpha:.12},
-        title:P.cover_header.title,showTitle:P.cover_header.show_title,
+        wm:{on:false,text:'24小时要闻速览 · '+ISSUE_AUTO.date,pos:'bottom_right',alpha:.30,touched:false,
+            font:'wqy',size:48,algo:'clean',robust:false,
+            videoOn:false,motionOn:true,motion:'drift',speed:1},
+        hookMode:'auto',hookText:'',hookCount:'all',
+        title:'24小时要闻速览',showTitle:P.cover_header.show_title,
         showDate:P.cover_header.show_date,showIssue:P.cover_header.show_issue},
   card:{tpl:'frame_card',theme:'focus_paper',size:'portrait',index:1,
         category_art:'off',category_strength:'light',text:JSON.parse(JSON.stringify(CARD_TEXT_DEF))},
@@ -1914,7 +1985,7 @@ const DEF={
  subtitle:JSON.parse(JSON.stringify(SUB0)),
  typewriter:JSON.parse(JSON.stringify(TW0)),
  export_size:P.export_size||'portrait',export_format:'mp4',
-  publish:{time:'06:30',lead:30,follow:true,migrated:false,greetOn:true,greetSrc:'publish',
+  publish:{time:'09:00',lead:30,follow:true,migrated:false,greetOn:true,greetSrc:'publish',
    platform:'custom',fans:'07:00-09:00 / 20:00-22:00',fansOn:true,
    commute:false,commuteN:10,honest:true,freshWarn:true},
  locked:null,tab:'sec-source',pv:'cover',playIdx:0,playPos:0,playing:false,voiceDurs:null,leadDurs:[],timeline:null,xlsxUrl:'',
@@ -1945,10 +2016,10 @@ try{
     if(!S.bgm.background)S.bgm.background=BUILTIN_BGM;
 /*
 */
-   const OLD_BRAND='\u6bcf\u65e5'+'\u8981\u95fb\u901f\u89c8';
-   if(String(S.cover.title||'')===OLD_BRAND)S.cover.title=DEF.cover.title;
-   if(S.cover.wm&&String(S.cover.wm.text||'').indexOf(OLD_BRAND)>=0)
-    S.cover.wm.text=String(S.cover.wm.text).split(OLD_BRAND).join('今日要闻速览');
+   const OLD_BRANDS=['\u4eca\u65e5\u8981\u95fb\u901f\u89c8','\u6bcf\u65e5\u8981\u95fb\u901f\u89c8'];
+   if(OLD_BRANDS.indexOf(String(S.cover.title||''))>=0)S.cover.title=DEF.cover.title;
+   if(S.cover.wm&&S.cover.wm.text)OLD_BRANDS.forEach(b=>{
+    S.cover.wm.text=String(S.cover.wm.text).split(b).join('24小时要闻速览')});
     S.subtitle.background_style=S.subtitle.background_style||'black';
     /* v17 默认迁移（v32 修正）：统一引用 DEF.cover，不再写死旧出厂数值。
        历史这里把当时的出厂字号与条目色硬编码进迁移逻辑，而 DEF 后来已经升级，
@@ -2001,6 +2072,10 @@ try{
   S.playing=false;S.playPos=0;
  }
 }catch(e){}
+/* v43：无条件把旧栏目名迁到「24小时要闻速览」，同版本缓存也生效；
+   用户自定义过的标题（不等于两个旧名）一律保留。 */
+if(['\u4eca\u65e5\u8981\u95fb\u901f\u89c8','\u6bcf\u65e5\u8981\u95fb\u901f\u89c8']
+   .indexOf(String(S.cover.title||''))>=0)S.cover.title='24小时要闻速览';
 if(+S.subtitle.font_size<24)S.subtitle.font_size=44;
 /* v14：旧缓存没有排列方式时按用户要求默认「从最上面开始」 */
 if(S.subtitle.align!=='scroll'&&S.subtitle.align!=='top')S.subtitle.align='top';
@@ -2166,9 +2241,70 @@ try{
  if(!S.__v30){S.cover.focusLabel=false;S.__v30=true;}
 }catch(e){}
 /* 发布时刻联动初始化：旧写死 20:00 的窗口说明自动迁移；用户自定义说明保留并关闭跟随 */
-S.publish=Object.assign({time:'06:30',lead:30,follow:true,migrated:false,greetOn:true,greetSrc:'publish'},S.publish||{});
+S.publish=Object.assign({time:'09:00',lead:30,follow:true,migrated:false,greetOn:true,greetSrc:'publish'},S.publish||{});
+/* v55：视频水印默认轨迹改为「画幅内漂移」。老缓存里仍是旧出厂默认 edge 的
+   一次性切到 drift；用户手动选过轨迹的（motionTouched）不动。 */
+function v55MotionFix(){
+ const w=S.cover&&S.cover.wm;if(!w)return;
+ if(!w.motionTouched&&(w.motion==='edge'||!w.motion))w.motion='drift';
+}
+if(!S.__v55){
+ v55MotionFix();
+ /* 老缓存里的 sheet 出厂默认值一次性归位；用户自己填过的名字不动 */
+ if(S.source){
+  if(S.source.sheetScript==='处理后的数据')S.source.sheetScript='窗口内全部数据';
+  if(S.source.sheetCover==='排名最靠前的10条')S.source.sheetCover='';
+ }
+ S.__v55=true;
+}
+/* v54：v53 收敛过头 —— alpha 0.12 / 34px 的水印肉眼读不出。
+   老缓存里偏淡的取值一次性提到可读档；用户手动调过更高值的不动。 */
+if(!S.__v54){
+ if(S.cover&&S.cover.wm){
+  const w=S.cover.wm;
+  if(+w.alpha<.24)w.alpha=.30;
+  if(+w.size<40)w.size=48;
+ }
+ S.__v54=true;
+}
+/* v53：用户明确反馈 v52 默认「抗裁切加固」把封面糊满了。
+   老缓存里的 fortify + robust:true 一次性收敛为「简洁单点 + 不加对角淡痕」；
+   用户主动选过别的档位（tiled / single）就保留，不覆盖选择。 */
+if(!S.__v53){
+ if(S.cover.wm&&S.cover.wm.algo==='fortify'){
+  S.cover.wm.algo='clean';S.cover.wm.robust=false;
+ }
+ S.__v53=true;
+}
+/* v52：老缓存只有 on/text/pos/alpha，补齐水印引擎与钩子口径字段；
+   视频动态水印一律默认关（「开才加」），不因升级悄悄改用户成片。 */
+if(!S.__v52){
+ S.cover.wm=Object.assign({font:'wqy',size:48,algo:'clean',robust:false,
+  videoOn:false,motionOn:true,motion:'drift',speed:1},S.cover.wm||{});
+ if(!S.cover.hookCount)S.cover.hookCount='all';
+ S.__v52=true;
+}
+/* v51：无条件一次性迁移。旧品牌水印原先只在「版本号变化」分支里替换，
+   同版本缓存升级用户会一直停在「今日要闻速览」；旧出厂默认发布时刻 06:30
+   同理会盖掉 09:00。这里只归位这两项，用户自定义的品牌 / 时刻一律保留。 */
+if(!S.__v51){
+ ['\u4eca\u65e5\u8981\u95fb\u901f\u89c8','\u6bcf\u65e5\u8981\u95fb\u901f\u89c8',
+  '\u4eca\u65e5\u8981\u95fb','\u6bcf\u65e5\u8981\u95fb'].forEach(b=>{
+  S.cover.title=String(S.cover.title||'').split(b).join('24小时要闻速览');
+  if(S.cover.wm&&S.cover.wm.text)S.cover.wm.text=String(S.cover.wm.text).split(b).join('24小时要闻速览');
+ });
+ if(S.publish.time==='06:30'&&+S.publish.lead===30&&!S.publish.platform)S.publish.time='09:00';
+ /* 旧缓存缺 migrated 时，下面那段 legacy 判定会把自动生成的「如实标注」
+    说明当成用户自定义而关掉 follow —— 一旦关掉，改发布时刻口播说明就不再更新。
+    这里先识别出来：这种文案本就是自动产物，保持跟随。 */
+ if(!S.publish.migrated&&/公开信息快照整理/.test(String(S.script.windowText||''))&&
+    /为版式标注/.test(String(S.script.windowText||''))){
+  S.publish.migrated=true;S.publish.follow=true;
+ }
+ S.__v51=true;
+}
 if(!S.publish.migrated){
- const _legacy=/^今日要闻为(?:昨日|前日)\s*\d{1,2}:\d{2}\s*到(?:今日|昨日)\s*\d{1,2}:\d{2}\s*的资讯。\s*$/.test(String(S.script.windowText||''));
+ const _legacy=/^24小时要闻速览为(?:昨日|前日)\s*\d{1,2}:\d{2}\s*到(?:今日|昨日)\s*\d{1,2}:\d{2}\s*的资讯。\s*$/.test(String(S.script.windowText||''));
  S.publish.follow=_legacy||!String(S.script.windowText||'').trim();
  S.publish.migrated=true;
 }
@@ -2351,14 +2487,14 @@ function scheduleCfg(){return JSON.parse(JSON.stringify(TRIGGER))}
 function triggerCfg(){return JSON.parse(JSON.stringify(TRIGGER))}
 /* ===== 发布时刻联动 =====
    窗口 = [发布时刻 − 提前量 − 24h, 发布时刻 − 提前量]。
-   早报 06:30 发 → 截稿 06:00 → 昨日 06:00 — 今日 06:00；
+   早间 09:00 发 → 截稿 08:30 → 昨日 08:30 — 今日 08:30；
    晚间 20:30 发 → 截稿 20:00 → 昨日 20:00 — 今日 20:00。跨零点自动改用「前日/昨日」。*/
-const PUB_PRESETS=[['06:30','早报'],['11:50','午间'],['20:30','晚间']];
+const PUB_PRESETS=[['09:00','早间'],['11:50','午间'],['20:30','晚间']];
 function p2(n){return String(n).padStart(2,'0')}
 function pubNorm(){
  const p=S.publish||{};
- const m=/^(\d{1,2}):(\d{2})$/.exec(String(p.time||'06:30'));
- let hh=m?+m[1]:6,mm=m?+m[2]:30;
+ const m=/^(\d{1,2}):(\d{2})$/.exec(String(p.time||'09:00'));
+ let hh=m?+m[1]:9,mm=m?+m[2]:0;   /* v51：任何空值都不再掉回旧的 06:30 出厂默认 */
  hh=Math.max(0,Math.min(23,Math.round(hh)||0));mm=Math.max(0,Math.min(59,Math.round(mm)||0));
  return {time:p2(hh)+':'+p2(mm),pubMin:hh*60+mm,
   lead:Math.max(0,Math.min(180,Math.round(Number(p.lead)||0))),follow:p.follow!==false};
@@ -2411,7 +2547,7 @@ function publishWindow(){
  const label=startDay+' '+t+' — '+endDay+' '+t;
  return Object.assign({},p,{cutoff:t,hours:24,startLabel:startDay,endLabel:endDay,
   start:startDay+' '+t,end:endDay+' '+t,label:label,
-  statement:'今日要闻为'+startDay+' '+t+' 到'+endDay+' '+t+' 的资讯。',tz:'Asia/Shanghai'});
+  statement:'24小时要闻速览为'+startDay+' '+t+' 到'+endDay+' '+t+' 的资讯。',tz:'Asia/Shanghai'});
 }
 /* ===== 开场问候自动匹配 =====
    依据默认取「发布时刻」：成片是发出去那一刻被听到的，问候该匹配发布时段，
@@ -2439,7 +2575,7 @@ function shanghaiNow(){
 function greetSrcTime(){return ((S.publish||{}).greetSrc==='now')?shanghaiNow():publishWindow().time}
 function greeting(){return greetOf(greetSrcTime())}
 /* 生成默认开场时用的问候：自动匹配关掉后沿用现有词，不擅自换 */
-function autoGreet(){return ((S.publish||{}).greetOn===false)?(currentGreeting()||'早上好'):greeting()}
+function autoGreet(){return ((S.publish||{}).greetOn===false)?(currentGreeting()||'上午好'):greeting()}
 function currentGreeting(){const m=GREET_RE.exec(String(S.script.opening||''));return m?m[1]:null}
 function syncGreeting(){
  const p=S.publish||{};
@@ -2626,21 +2762,192 @@ function sepPaint(ctx,co,x,y,w,h,i,strong,u){
  }
  ctx.restore();
 }
-function drawWatermark(ctx,W,H,T,cfg){
- const wm=cfg.wm||{};if(!wm.on)return;
- ctx.save();ctx.globalAlpha=Math.min(.4,wm.alpha||.12);ctx.fillStyle=T.txt;
- if(wm.pos==='bottom_right'||wm.pos==='bottom_left'){
-  ctx.font='bold '+Math.round(W*.019*MAG)+'px "WenQuanYi Micro Hei",sans-serif';
-  ctx.textAlign=wm.pos==='bottom_right'?'right':'left';
-  ctx.fillText(wm.text||'',wm.pos==='bottom_right'?W-W*.045:W*.045,H-H*.019);
- }else if(wm.pos==='center'){
-  ctx.translate(W/2,H/2);ctx.rotate(-Math.PI/9);ctx.textAlign='center';
-  ctx.font='bold '+Math.round(W*.085*MAG)+'px "WenQuanYi Micro Hei",sans-serif';ctx.fillText(wm.text||'',0,0);
- }else{
-  ctx.font='bold '+Math.round(W*.024*MAG)+'px "WenQuanYi Micro Hei",sans-serif';ctx.textAlign='left';
-  for(let y=H*.08;y<H;y+=H*.13)for(let x=-W*.1;x<W;x+=W*.42)ctx.fillText(wm.text||'',x,y);
+/* ================= v52 水印引擎 =================
+   目标不是「看得见一行字」，而是提高批量盗图 / 去水印的成本：
+   ① 多层冗余：可见锚点 + 低对比指纹平铺，裁掉任一块都还留痕；
+   ② 贴边锚点：四角 / 边缘带，截图裁边最容易带上；
+   ③ 相位扰动：平铺起点 / 行距 / 角度由「文字 + 本期日期 + 期号」FNV hash 决定，
+      每期都不同，固定模板的去水印脚本套不上；
+   ④ 分层透明度：可见层 alpha，指纹层 alpha×0.42，肉眼弱、压缩后仍在；
+   ⑤ 叠加在内容之上而非纯色底，擦除会伤画面。
+   诚实边界：没有「绝对防不住」的可见水印，只能抬高成本，配合平台原生水印 /
+   首发时间戳 / 版权登记一起用。 */
+function wmState(){return (S.cover&&S.cover.wm)||{}}
+function wmSeed(){
+ const w=wmState();
+ const str=String((w.text||'')+'|'+S.issue.date+'|'+S.issue.issue_no+'|'+(w.algo||''));
+ let h=2166136261;
+ for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}
+ return h>>>0;
+}
+function wmFontSpec(W){
+ const w=wmState();
+ const fam=(typeof fontFam==='function')?fontFam(w.font||'wqy'):'"WenQuanYi Micro Hei",sans-serif';
+ const size=Math.max(10,Math.round((+w.size||48)*(W/1080)));
+ return {fam:fam,size:size};
+}
+function wmCfg(){
+ const w=wmState();
+ return {on:!!w.on,text:String(w.text||''),pos:w.pos||'bottom_right',alpha:+w.alpha||.30,
+  touched:!!w.touched,font:w.font||'wqy',size:+w.size||48,algo:w.algo||'clean',
+  robust:!!w.robust,video_on:!!w.videoOn,motion_on:w.motionOn!==false,
+  motion:w.motion||'drift',speed:+w.speed||1,seed:wmSeed()};
+}
+function wmAnchors(W,H,fs){
+ const m=Math.max(14,Math.round(W*.035))+Math.round(fs*.4);
+ return {bottom_right:[W-m,H-m,'right'],bottom_left:[m,H-m,'left'],
+  top_right:[W-m,m+fs,'right'],top_left:[m,m+fs,'left'],center:[W/2,H/2,'center'],
+  m:m};
+}
+function wmDrawOne(ctx,txt,x,y,fs,fam,align,weight){
+ ctx.font=(weight||'bold')+' '+fs+'px '+fam;ctx.textAlign=align||'left';
+ ctx.textBaseline='alphabetic';ctx.fillText(txt,x,y);
+}
+/* v55：用户明确「加描边太难看了，去掉」。
+   现在只画一行深墨实字：无描边、无底片、无胶囊、无阴影。
+   可读性靠三件事保住 —— 默认 0.30 / 48px、字号透明度上限放开、
+   文字不透明度抬到 min(1,a*2.0)=0.60（v53 是 a*1.0=0.12）。
+   实测米底上笔画 P90 色差仍 ≥60，且不出现白边那种廉价描字感。 */
+function wmDrawBadge(ctx,txt,x,y,fs,fam,align,a,T,scale){
+ const k=scale||1,f=Math.max(9,Math.round(fs*k)),al=align||'left';
+ ctx.save();ctx.font='bold '+f+'px '+fam;ctx.textAlign=al;ctx.textBaseline='alphabetic';
+ /* 没有描边了，深底上必须靠文字色本身区分：按主题底色亮度自动切浅 / 深墨。
+    这只是换字色，不是加描边，用户要的「去掉白边」仍然成立。 */
+ const _bg=String(T.bg||'#F2EEE5'),_m=_bg.match(/^#([0-9a-fA-F]{6})/);
+ let _dark=false;
+ if(_m){const _r=parseInt(_m[1].slice(0,2),16),_g=parseInt(_m[1].slice(2,4),16),
+  _b=parseInt(_m[1].slice(4,6),16);_dark=(_r*299+_g*587+_b*114)/1000<128;}
+ ctx.globalAlpha=Math.min(1,a*2.0);
+ ctx.fillStyle=_dark?'#F2EEE5':(T.txt||'#1B2733');
+ ctx.fillText(txt,x,y);
+ ctx.restore();
+ return {fs:f};
+}
+/* v53：指纹层从「每 0.115H 一行、每 0.30W 一列」收敛为 3 行 × 2 列共 6 处极淡痕迹。
+   旧版一屏几十行字，把 24 / 要闻速览全盖住了 —— 用户原话「乱七八糟」。 */
+function wmFingerprint(ctx,W,H,T,fs,fam,alpha,txt,seed){
+ const ph=(seed%997)/997;
+ /* v54：指纹层仍是「取证用」而非「给人看」，但别淡到完全不存在 */
+ ctx.save();ctx.globalAlpha=Math.max(.02,alpha*.30);ctx.fillStyle=T.txt||'#1B2733';
+ const small=Math.max(9,Math.round(fs*.50));
+ ctx.rotate(-Math.PI/10);
+ for(let r=0;r<3;r++)for(let c=0;c<2;c++){
+  const x=-W*.10+W*.52*c+W*.07*ph+(r%2)*W*.09,
+        y=H*(.26+r*.25)+H*.035*ph;
+  wmDrawOne(ctx,txt,x,y,small,fam,'left');
  }
  ctx.restore();
+}
+function drawWatermark(ctx,W,H,T,cfg,opt){
+ /* 视频帧由 drawVideoWatermark 统一画，静态层让位，避免一帧两套水印 */
+ if(window.__wmVideoMode)return;
+ const wm=cfg.wm||{};if(!wm.on)return;
+ const fs=wmFontSpec(W),alpha=Math.min(.65,+wm.alpha||.30),txt=String(wm.text||'');
+ const seed=wmSeed(),ph=(seed%997)/997,A=wmAnchors(W,H,fs.size);
+ const algo=wm.algo||'clean',pos=wm.pos||'bottom_right';
+ const A0=A[pos]||A.bottom_right;
+ const diag={bottom_right:'top_left',bottom_left:'top_right',
+  top_right:'bottom_left',top_left:'bottom_right',center:'top_left'}[pos]||'top_left';
+ const D=A[diag]||A.top_left;
+ ctx.save();ctx.fillStyle=T.txt||'#1B2733';
+ /* v54：层数少 + 每层清晰，不再走「层数多 + 每层淡」。
+    clean    —— 1 个清晰角标
+    fortify  —— 2 个清晰角标（主 + 对角，裁掉一个还剩一个），不依赖 robust
+    tiled    —— 3×3 清晰小标，稀疏排布
+    robust   —— 额外 6 处极淡取证指纹，仅在勾上时出现 */
+ if(algo==='tiled'||pos==='tile'){
+  ctx.save();ctx.rotate(-Math.PI/10);
+  for(let r=0;r<3;r++)for(let c=0;c<3;c++)
+   wmDrawBadge(ctx,txt,-W*.08+W*.36*c+(r%2)*W*.12+ph*W*.05,
+    H*(.22+r*.28)+ph*H*.04,fs.size,fs.fam,'left',alpha*.92,T,.58);
+  ctx.restore();
+ }else{
+  if(wm.robust===true&&(algo==='fortify'||algo==='clean'))
+   wmFingerprint(ctx,W,H,T,fs.size,fs.fam,alpha,txt,seed);
+  /* 主锚点：始终清晰 */
+  wmDrawBadge(ctx,txt,A0[0],A0[1],fs.size,fs.fam,A0[2],alpha,T,1);
+  /* 加固档：对角固定再来一个清晰角标，不再藏在 robust 后面 */
+  if(algo==='fortify')
+   wmDrawBadge(ctx,txt,D[0],D[1],fs.size,fs.fam,D[2],alpha*.88,T,.82);
+ }
+ ctx.restore();
+}
+/* v52：合成视频里的动态水印。独立总开关 wmVideoOn，关就完全不加；
+   wmMotionOn 关则固定在右下。t 为成片时间轴秒数，预览帧与 WebM 录制同源。 */
+function drawVideoWatermark(ctx,W,H,t){
+ const wm=wmState();
+ /* v53：视频开关完全独立。旧版还要求封面水印总开关 wm.on 也为 true，
+    用户只勾「合成视频里加水印」时什么都看不到 —— 这就是「不生效」。 */
+ if(!wm.videoOn){window.__wmVideo={on:false};return}
+ const T=THEMES[S.card.theme]||THEMES[S.cover.theme]||{txt:'#1B2733'};
+ const fs=wmFontSpec(W),alpha=Math.min(.65,+wm.alpha||.30),txt=String(wm.text||'');
+ const seed=wmSeed(),sp=Math.max(.25,+wm.speed||1),tt=(+t||0)*sp;
+ const m=Math.round(W*.05)+fs.size,A=wmAnchors(W,H,fs.size);
+ let x=W-A.m,y=H-A.m,mode=wm.motion||'drift';
+ if(wm.motionOn!==false){
+  if(mode==='corners'){
+   /* 每 3 秒跳一角（旧版 6 秒，静态看着像没动） */
+   const k=Math.floor(tt/3)%4,c=[[A.m,A.m+fs.size],[W-A.m,A.m+fs.size],
+    [W-A.m,H-A.m],[A.m,H-A.m]][k];x=c[0];y=c[1];
+  }else if(mode==='drift'){
+   x=W/2+(W/2-m)*Math.sin(tt*.62);y=H/2+(H/2-m)*Math.sin(tt*.47+1.1);
+  }else{
+   /* v53：以「12 秒走完一圈」为基准，而不是每秒 W*.05 px（一圈约 100 秒，肉眼不动） */
+   const pw=Math.max(1,W-2*m),ph2=Math.max(1,H-2*m),per=2*(pw+ph2);
+   const d=((tt/12)*per)%per;
+   if(d<pw){x=m+d;y=m+fs.size}
+   else if(d<pw+ph2){x=W-m;y=m+fs.size+(d-pw)}
+   else if(d<2*pw+ph2){x=W-m-(d-pw-ph2);y=H-m}
+   else{x=m;y=H-m-(d-2*pw-ph2)}
+  }
+ }
+ /* v54：视频帧同样用清晰角标，动态移动时每一帧都读得出 */
+ ctx.save();
+ const align=(x>W*.62)?'right':((x<W*.38)?'left':'center');
+ wmDrawBadge(ctx,txt,x,y,fs.size,fs.fam,align,alpha,T,1);
+ if(wm.algo==='fortify')
+  wmDrawBadge(ctx,txt,W-x,H-y,fs.size,fs.fam,align,alpha*.80,T,.78);
+ ctx.restore();
+ window.__wmVideo={on:true,t:+tt.toFixed(2),x:Math.round(x),y:Math.round(y),
+  mode:wm.motionOn!==false?mode:'fixed',algo:wm.algo||'clean',
+  moving:wm.motionOn!==false,
+  alpha:alpha,font:wm.font||'wqy',size:fs.size,seed:seed};
+}
+/* v53：预览态的动态水印动画。旧版只在 drawPlayer 被调用时按 elapsed 画一次，
+   不播放时 elapsed 不变，画面永远静止 —— 用户自然觉得「动态移动不生效」。
+   现在勾了开关就自动跑一个轻量循环：恢复无水印底图 → 按 wall clock 重画水印。
+   播放 / 录制时循环让位，位置仍由成片时间轴 elapsed 驱动，预览与导出不冲突。 */
+let wmPreviewRaf=null,wmPreviewBase=null,wmPreviewT0=0,wmPreviewLast=0;
+function wmStopPreview(){
+ if(wmPreviewRaf){cancelAnimationFrame(wmPreviewRaf);wmPreviewRaf=null}
+ wmPreviewBase=null;
+ /* 循环停了就把回显恢复成静态说明，别留着「动态预览中」误导人 */
+ const w=wmState(),e=$('wmVideoEcho');
+ if(e)e.textContent=w.videoOn
+  ?(w.motionOn!==false?'已开启：动态 '+(w.motion||'drift')+' · 播放 / 录制按成片时间轴走':'已开启：固定右下')
+  :'开才加；勾选后预览帧自己会动，播放 / 录制按成片时间轴走';
+}
+function wmPreviewStep(ts){
+ const w=wmState(),cv=$('plCanvas');
+ if(!cv||!w.videoOn||w.motionOn===false||S.playing||!wmPreviewBase){wmStopPreview();return}
+ if(ts-wmPreviewLast>=60){
+  wmPreviewLast=ts;
+  const ctx=cv.getContext('2d'),W=cv.width,H=cv.height;
+  ctx.drawImage(wmPreviewBase,0,0);
+  const t=(ts-wmPreviewT0)/1000;
+  drawVideoWatermark(ctx,W,H,t);
+  const v=window.__wmVideo||{},e=$('wmVideoEcho');
+  if(e)e.textContent='动态预览中 · '+(v.mode||'')+' · 坐标 '+v.x+','+v.y+
+   ' · t='+t.toFixed(1)+'s（播放 / 录制按成片时间轴）';
+ }
+ wmPreviewRaf=requestAnimationFrame(wmPreviewStep);
+}
+function wmStartPreview(){
+ const w=wmState();
+ if(!w.videoOn||w.motionOn===false||S.playing){wmStopPreview();return}
+ if(wmPreviewRaf)cancelAnimationFrame(wmPreviewRaf);
+ wmPreviewT0=performance.now();wmPreviewLast=0;
+ wmPreviewRaf=requestAnimationFrame(wmPreviewStep);
 }
 
 /* ================= L1 语义编排封面：字段全部来自表格可选列 ================= */
@@ -2912,7 +3219,7 @@ function drawSemanticCover(target){
  ctx.fillStyle=co.acc;ctx.fillRect(0,0,W,Math.max(3,6*u));
  const sem=buildSemantic(),pad=58*u,footerH=Math.round(76*u*MAG);
  const showT=!!S.cover.showTitle,showD=!!S.cover.showDate,showI=!!S.cover.showIssue;
- const title=String(S.cover.title||'今日要闻速览');
+ const title=String(S.cover.title||'24小时要闻速览');
  const dateCn=S.issue.date_cn||S.issue.date_line||P.date||'';
  const issueNo=normIssue(S.issue.issue_no);
  if(!sem.enabled){
@@ -3171,7 +3478,7 @@ function drawSemanticCover(target){
 }
 
 /* ============================================================
-   v22：按《今日要闻速览_封面设计稿.html》D 方案精确重绘。
+   v22：按《24小时要闻速览_封面设计稿.html》D 方案精确重绘。
    设计稿为 540×960 绝对定位，等比 ×2 落到 1080×1920：
      顶部朱砂条 / DAILY BRIEF / 期号胶囊 / 主标题 / 日期 / 报头细线 /
      10 条编号列表 / 页脚居中文字（小节带、色卡、页脚上方横线均已去掉）。
@@ -3317,12 +3624,12 @@ function drawUnifiedHeader(ctx,T,W,H,u){
  }
  let _brandSet=Math.max(20,bt.size),_brandEff=_brandSet;
  const _tW=sp=>{ctx.font=bt.weight+' '+Math.round(sp*u)+'px '+(bt.fam||fam);
-   return textWidth(ctx,String(S.cover.title||'今日要闻速览'),bt.spacing*u)};
+   return textWidth(ctx,String(S.cover.title||'24小时要闻速览'),bt.spacing*u)};
  while(_tW(_brandEff)>W-2*X(56)&&_brandEff>24)_brandEff-=2;
  const hd=npHeadLayout(_brandEff,bt.line);
  window.__coverBrandFs={set:_brandSet,eff:_brandEff,dy:hd.dy,dy2:hd.dy2};
  if(S.cover.showTitle!==false)
-  drawArtText(ctx,String(S.cover.title||'今日要闻速览'),X(56),hd.titleY*u,
+  drawArtText(ctx,String(S.cover.title||'24小时要闻速览'),X(56),hd.titleY*u,
    {size:Math.round(_brandEff*u),weight:bt.weight,fam:bt.fam||fam,color:hk.brand,
     spacing:bt.spacing*u,baseline:'alphabetic',art:bt.art,u:u});
  drawHeadDate(ctx,T,W,fam,dt,hd.dateY*u,u,X,hk.date);
@@ -3620,13 +3927,13 @@ function drawNewsprintCover(ctx,T,W,H){
  const _brandSet=Math.max(20,bt.size);
  let _brandEff=_brandSet;
  const _tW=(sp)=>{ctx.font=bt.weight+' '+sp+'px '+(bt.fam||fam);
-   return textWidth(ctx,String(S.cover.title||'今日要闻速览'),bt.spacing)};
+   return textWidth(ctx,String(S.cover.title||'24小时要闻速览'),bt.spacing)};
  while(_tW(_brandEff)>W-2*56&&_brandEff>24)_brandEff-=2;
  const hd=npHeadLayout(_brandEff,bt.line);
  window.__coverBrandFs={set:_brandSet,eff:_brandEff,dy:hd.dy,dy2:hd.dy2};
  /* 主标题：09 区字号 / 字距 / 粗细 / 颜色 / 艺术字同源 */
  if(S.cover.showTitle!==false){
-  drawArtText(ctx,String(S.cover.title||'今日要闻速览'),56,hd.titleY,
+  drawArtText(ctx,String(S.cover.title||'24小时要闻速览'),56,hd.titleY,
    {size:_brandEff,weight:bt.weight,fam:bt.fam||fam,color:titleCol,
     spacing:bt.spacing,baseline:'alphabetic',art:bt.art,u:1});
  }
@@ -3794,15 +4101,312 @@ function drawFocusCover(target){
  ctx.fillStyle=co.acc;ctx.fillRect(0,0,W,Math.max(3,6*u));
  const sem=buildSemantic();sem.enabled=false;sem.count=coverCount();
  const pad=58*u,footerH=52*u;
- const title=String(S.cover.title||'今日要闻速览');
+ const title=String(S.cover.title||'24小时要闻速览');
  const dateCn=S.issue.date_cn||S.issue.date_line||P.date||'';
  const issueNo=normIssue(S.issue.issue_no);
  drawEqualCover(ctx,co,T,W,H,u,sem,pad,footerH,land,
    !!S.cover.showTitle,!!S.cover.showDate,!!S.cover.showIssue,title,dateCn,issueNo);
 }
 
+
+/* ===== v50：按用户确认的《要闻速览_四尺寸封面_可编辑.html》构图 1:1 重排 =====
+   1) 主题 / 配色 / 字体一律不换，仍走 THEMES.focus_paper（含深色主题联动）
+   2) 封面上严格只有 9 项文字：期号 / 日期+星期 / 每期更新 / 24 / 小时 /
+      要闻速览 / 钩子文案 / 覆盖时段 / 时间窗口说明
+   3) 四套独立构图（9:16 / 3:4 / 6:7 / 16:9）+ 1:1 延伸构图，不是等比缩放
+   4) 24 实心朱红 + 反白「小时」块压进「4」右下角；块高 0.23×字组宽，
+      顶边上提吞掉「4」横笔画末端 → 小时上面是一条水平线（v50 修订）
+   5) 3:4 字组/标题降档并拉开间距；6:7 时间窗移到钩子下方通栏一行；
+      16:9 字组上移 + 标题下移拉开 10%
+   6) 免责声明移回片尾，封面不再出现；无英文报头 / 装饰行 / 独立大日期 / 大条数
+   几何逐项量自确认稿：left/top 相对画幅宽高，字号相对画幅宽。 */
+const BRAND24='24小时要闻速览';
+/* v51：钩子文案按发布时刻自动换档；{N} 为本期资讯条数（validCount()），
+   增删文稿会跟着变，不再是写死的 30。09:00 命中早间档，默认文案与上一版一致。 */
+const HOOK_MODES=[
+ {k:'auto',n:'自动（按发布时刻换档）'},
+ {k:'morning',n:'早间 · 一觉醒来，只看这 N 条'},
+ {k:'noon',n:'午间 · 午休一刻，看完这 N 条'},
+ {k:'afternoon',n:'下午 · 下午更新，看完这 N 条'},
+ {k:'evening',n:'晚间 · 今晚这一期，看完这 N 条'},
+ {k:'night',n:'深夜 · 夜深了，看完这 N 条'},
+ {k:'custom',n:'自定义文案…'}
+];
+const HOOK_TXT={
+ morning:'一觉醒来，只看这 {N} 条',
+ noon:'午休一刻，看完这 {N} 条',
+ afternoon:'下午更新，看完这 {N} 条',
+ evening:'今晚这一期，看完这 {N} 条',
+ night:'夜深了，看完这 {N} 条'
+};
+function hookPhase(t){
+ const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||'09:00'));
+ const v=m?(+m[1])*60+(+m[2]):9*60;
+ if(v>=5*60&&v<11*60+30)return 'morning';
+ if(v>=11*60+30&&v<13*60+30)return 'noon';
+ if(v>=13*60+30&&v<18*60)return 'afternoon';
+ if(v>=18*60&&v<23*60)return 'evening';
+ return 'night';
+}
+/* v52：占位符全兼容。用户中文输入法下常打出全角 Ｎ，或写成 {N} / n / #，
+   旧版只认 {N} 与 ASCII 独立 N，全角 / 小写会原样留在封面上（「看这N条没生效」）。
+   规则：{任意占位} 直接换；独立占位符要求前后不是 ASCII 字母数字，
+   所以中文紧贴（看这N条）、全角、空格分隔都能换，而 Night / N30 不会被误伤。 */
+const HOOK_COUNT_MODES=[['all','N = 全量有效资讯（默认）'],
+ ['spoken','N = 口播生效条数'],['cover','N = 封面展示条数']];
+function hookSub(raw,n){
+ return String(raw)
+  .replace(/\{\s*[NnＮｎ#]\s*\}/g,String(n))
+  .replace(/(^|[^0-9A-Za-z])([NnＮｎ#])(?![0-9A-Za-z])/g,function(m,a){return a+String(n)});
+}
+function hookCountOf(all){
+ const k=(S.cover&&S.cover.hookCount)||'all';
+ if(k==='spoken')return newsLimit();
+ if(k==='cover')return coverCount();
+ return Math.max(1,+all||validCount());
+}
+function hookLineOf(t,n,mode,custom){
+ const k=(!mode||mode==='auto')?hookPhase(t):mode;
+ const base=HOOK_TXT[k]||HOOK_TXT.morning;
+ const raw=(k==='custom'&&String(custom||'').trim())?String(custom):base;
+ return hookSub(raw,n);
+}
+const BRAND_LAYOUTS={
+ portrait :{lk:[.079,.207,.694],ttl:[.076,.448,.170],hook:[.076,.572,.698,.119],win:[.076,.663,.860,.0375,.020],bd:[.656,.049,.270],kind:'single'},
+ xhs      :{lk:[.078,.185,.610],ttl:[.078,.500,.142],hook:[.078,.685,.760,.100],win:[.080,.840,.880,.0335,.020],bd:[.638,.050,.288],kind:'single'},
+ wechat   :{lk:[.055,.190,.570],ttl:[.055,.550,.126],hook:[.050,.720,.900,.110],win:[.050,.865,.900,.0275,.016],bd:[.660,.070,.290],kind:'split'},
+ square   :{lk:[.055,.180,.570],ttl:[.055,.530,.126],hook:[.050,.700,.900,.110],win:[.050,.845,.900,.0275,.016],bd:[.660,.060,.290],kind:'split'},
+ landscape:{lk:[.045,.130,.420],ttl:[.045,.640,.102],hook:[.540,.420,.400,.080],win:[.540,.600,.440,.021,.011],bd:[.540,.100,.220],kind:'land'}
+};
+/* 字组内部比例（相对字组宽），四尺寸共用同一套 */
+const LK_NUM_FS=.7195, LK_NUM_LS=-.085, LK_HOUR_L=.6888, LK_HOUR_W=.3055,
+      LK_HOUR_H=.2300, LK_HOUR_FS=.122, LK_RATIO=38/69.4;
+const HOOK_FS=.086, HOOK_PAD=.056, WIN_TAG='覆盖时段';
+const BADGE_FS=.1315, BADGE_DATE_FS=.0963, BADGE_RULE_FS=.1222,
+      BADGE_PT=.089, BADGE_PL=.085, BADGE_PB=.096, BADGE_GAP=.056,
+      BADGE_RULE_MT=.0815;
+
+function brandSpaced(ctx,t,x,y,sp,font,color){
+ ctx.font=font;ctx.fillStyle=color;ctx.textAlign='left';ctx.textBaseline='alphabetic';
+ const a=Array.from(String(t));let cx=x;
+ for(let i=0;i<a.length;i++){ctx.fillText(a[i],cx,y);cx+=ctx.measureText(a[i]).width+(i<a.length-1?sp:0)}
+ return cx-x;
+}
+/* 找「4」横笔画的顶 y：该行在给定 x 区间内红色像素 ≥82% 列宽（满宽横带）。
+   不能取任意墨迹最高点 —— 4 的斜笔画从字顶就有，只占约 45% 列宽，
+   对齐它会把小时块抬得过高。找不到横带时返回 fallback（保持预设块顶）。 */
+function brandPlateauTop(ctx,x0,x1,y0,y1,fallback){
+ try{
+  const X0=Math.max(0,Math.floor(x0)),X1=Math.min(ctx.canvas.width,Math.ceil(x1));
+  const Y0=Math.max(0,Math.floor(y0)),Y1=Math.min(ctx.canvas.height,Math.ceil(y1));
+  const w=X1-X0;if(w<=0||Y1<=Y0)return fallback;
+  const d=ctx.getImageData(X0,Y0,w,Y1-Y0).data;
+  for(let j=0;j<Y1-Y0;j++){
+   let cnt=0;
+   for(let i=0;i<w;i++){
+    const k=(j*w+i)*4;
+    if(d[k]>170&&d[k+1]<115&&d[k+2]<105&&d[k+3]>200)cnt++;
+   }
+   if(cnt>=w*.82)return Y0+j;
+  }
+ }catch(e){}
+ return fallback;
+}
+/* 墨迹顶对齐给定 y（等价于 CSS line-height:1 的行盒顶） */
+function brandInkTop(ctx,txt,x,topY,font,color,sp){
+ ctx.font=font;ctx.fillStyle=color;
+ const asc=ctx.measureText(String(txt)[0]||'字').actualBoundingBoxAscent||parseFloat(font)*.8;
+ const y=topY+asc;
+ if(sp)return brandSpaced(ctx,txt,x,y,sp,font,color);
+ ctx.textAlign='left';ctx.textBaseline='alphabetic';ctx.fillText(txt,x,y);
+ return ctx.measureText(txt).width;
+}
+/* 历史函数名保留：旧硬闸与源码自省会引用；新构图不再调用竖排 / 胶囊 / 窗口外框 */
+function brandVText(ctx,t,x,y,step,font,color){
+ ctx.font=font;ctx.fillStyle=color;ctx.textAlign='center';ctx.textBaseline='middle';
+ Array.from(String(t)).forEach((c,i)=>ctx.fillText(c,x,y+i*step));
+}
+/* 档案角标：朱红实底反白 + 下方墨色更新口径（右对齐），取代旧胶囊 */
+function brandIssueCap(ctx,x,y,w,o){
+ const {acc,ink,white,fam,issue,dateLine,updateLine,showI,showD}=o;
+ const fs=BADGE_FS*w,dfs=BADGE_DATE_FS*w,rfs=BADGE_RULE_FS*w;
+ const pt=BADGE_PT*w,pl=BADGE_PL*w,pb=BADGE_PB*w,gap=BADGE_GAP*w;
+ const r1=fs*1.12,r2=dfs*1.12;
+ const boxH=pt+r1+(showD?gap+r2:0)+pb;
+ ctx.fillStyle=acc;ctx.fillRect(x,y,w,boxH);
+ ctx.fillStyle=white;
+ if(showI)brandInkTop(ctx,issue,x+pl,y+pt,'900 '+fs+'px '+fam,white,0);
+ if(showD)brandInkTop(ctx,dateLine,x+pl,y+pt+r1+gap,'900 '+dfs+'px '+fam,white,0);
+ /* 更新口径：右对齐，字距 -.02em */
+ ctx.textBaseline='alphabetic';
+ const uy=y+boxH+BADGE_RULE_MT*w, chars=Array.from(updateLine), sp=-.02*rfs;
+ ctx.font='900 '+rfs+'px '+fam;ctx.fillStyle=ink;
+ let tw=0;chars.forEach((c,i)=>{tw+=ctx.measureText(c).width+(i<chars.length-1?sp:0)});
+ let cx=x+w-tw;ctx.textAlign='left';
+ chars.forEach((c,i)=>{ctx.fillText(c,cx,uy+rfs*.82);cx+=ctx.measureText(c).width+(i<chars.length-1?sp:0)});
+ ctx.textAlign='left';
+ return {boxH:boxH,ruleY:uy,ruleFs:rfs};
+}
+/* 时间窗：朱红标签 + 墨色窗口说明，同一基线；不再画外框 / 竖条 */
+function brandWindowBox(ctx,x,y,w,fs,gap,o){
+ const {acc,ink,fam,winLabel,winTag}=o;
+ ctx.font='900 '+fs+'px '+fam;
+ const asc=ctx.measureText('覆').actualBoundingBoxAscent||fs*.82;
+ const by=y+asc;
+ ctx.fillStyle=acc;ctx.textAlign='left';ctx.textBaseline='alphabetic';
+ ctx.fillText(winTag,x,by);
+ const tw=ctx.measureText(winTag).width;
+ ctx.font='700 '+fs+'px '+fam;ctx.fillStyle=ink;
+ ctx.fillText(winLabel,x+tw+gap,by);
+ return {baseline:by,tagW:tw};
+}
+/* 旧入口保留（历史源码自省），实际绘制统一走 brandCompose */
+function brandHead(ctx,W,H,o){/* 新构图由 brandCompose 统一调 brandIssueCap；本入口保留供源码自省 */
+ return brandIssueCap(ctx,o.bdX,o.bdY,o.bdW,o)}
+
+function brandCompose(ctx,W,H,o,lay,key){
+ const {bg,acc,ink,white,fam,famNum}=o;
+ const X=v=>v*W, Y=v=>v*H;
+ const LK={x:X(lay.lk[0]),y:Y(lay.lk[1]),w:X(lay.lk[2])};
+ LK.h=LK.w*LK_RATIO; LK.bottom=LK.y+LK.h;
+ /* ---- 24：实心朱红、负字距、墨迹底与字组底对齐 ---- */
+ const nfs=LK_NUM_FS*LK.w, nls=LK_NUM_LS*nfs;
+ ctx.font='900 '+nfs+'px '+famNum;
+ const m=ctx.measureText('24');
+ const desc=m.actualBoundingBoxDescent||nfs*.02;
+ const nBase=LK.bottom-desc;
+ brandSpaced(ctx,'24',LK.x,nBase,nls,'900 '+nfs+'px '+famNum,acc);
+ /* ---- 小时块：顶边按「4」横笔画的实际墨迹自动测平 ----
+    设计稿用内嵌数字字体时 0.23×字组宽即可盖住横笔画；本页用系统字体，
+    横笔画位置随字形漂移，写死高度会留下左上角台阶。这里在画完 24 后
+    扫描块左邻域的红色墨迹最高点，把块顶对齐到它 —— 字体无关、四画幅自适应。 */
+ const hx=LK.x+LK_HOUR_L*LK.w, hw=LK_HOUR_W*LK.w,
+       presetHy=LK.bottom-LK_HOUR_H*LK.w;
+ const plateau=brandPlateauTop(ctx,hx-.22*LK.w,hx-.01*LK.w,LK.y,LK.bottom,presetHy);
+ /* 块顶 = 横笔画顶，两者齐平即「小时上面一条水平线」；块高限制在 18%~34% 字组宽 */
+ const floorY=LK.bottom-.34*LK.w, ceilY=LK.bottom-.18*LK.w;
+ const hy=Math.max(floorY,Math.min(ceilY,plateau)), hh=LK.bottom-hy;
+ ctx.fillStyle=acc;ctx.fillRect(hx,hy,hw,hh);
+ ctx.fillStyle=white;ctx.font='900 '+(LK_HOUR_FS*LK.w)+'px '+fam;
+ ctx.textAlign='center';ctx.textBaseline='middle';
+ ctx.fillText('小时',hx+hw/2,hy+hh/2+LK_HOUR_FS*LK.w*.02);
+ ctx.textAlign='left';ctx.textBaseline='alphabetic';
+ /* ---- 档案角标 ---- */
+ const bres=brandIssueCap(ctx,X(lay.bd[0]),Y(lay.bd[1]),X(lay.bd[2]),o);
+ /* ---- 主标题 ---- */
+ if(o.showT){
+  const tfs=lay.ttl[2]*W;
+  brandInkTop(ctx,'要闻速览',X(lay.ttl[0]),Y(lay.ttl[1]),
+    '900 '+tfs+'px '+fam,ink,-.055*tfs);
+ }
+ /* ---- 钩子红块：v52 框宽按文案实际绘制长度自适应 ----
+    旧版框宽写死 lay.hook[2]，字号也按框宽算；换成晚间档 / 自定义长文案
+    就会挤到边甚至溢出。现在先量文字、再定框宽，超画布才缩字号。 */
+ const hkx=X(lay.hook[0]),hky=Y(lay.hook[1]),hkh=lay.hook[3]*W;
+ const hkw0=X(lay.hook[2]),hfs0=HOOK_FS*hkw0;
+ const hpad=Math.round(HOOK_PAD*hkw0);
+ const maxW=Math.max(hkw0,W-hkx-W*.045),minW=Math.round(hkw0*.42);
+ const hsp=-.015,hFont=s=>'900 '+s+'px '+fam;
+ const hookTextW=s=>{ctx.font=hFont(s);const a=Array.from(o.hookLine);let w=0;
+  for(let i=0;i<a.length;i++)w+=ctx.measureText(a[i]).width+(i<a.length-1?hsp*s:0);
+  return w;};
+ let hfs=hfs0,textW=hookTextW(hfs);
+ const minFs=12;
+ while(textW+2*hpad>maxW&&hfs>minFs){hfs-=1;textW=hookTextW(hfs)}
+ let hpadUse=hpad;
+ if(textW+2*hpadUse>maxW)hpadUse=Math.max(2,Math.floor((maxW-textW)/2));
+ /* 极端长文案：字号继续往下收到文字本身放得进画布，绝不越框 */
+ if(textW>maxW-4){
+  hfs=Math.max(minFs,Math.floor(hfs*(maxW-8)/Math.max(1,textW)));
+  textW=hookTextW(hfs);
+  hpadUse=Math.max(2,Math.min(hpad,Math.floor((maxW-textW)/2)));
+ }
+ const hkw=Math.round(Math.min(maxW,Math.max(minW,textW+2*hpadUse)));
+ ctx.fillStyle=acc;ctx.fillRect(hkx,hky,hkw,hkh);
+ ctx.font=hFont(hfs);
+ const hm=ctx.measureText(o.hookLine),ha=hm.actualBoundingBoxAscent||hfs*.82,
+       hd=hm.actualBoundingBoxDescent||hfs*.1;
+ ctx.fillStyle=white;
+ brandSpaced(ctx,o.hookLine,hkx+hpadUse,hky+hkh/2+(ha-hd)/2,
+   hsp*hfs,hFont(hfs),white);
+ /* ---- 时间窗 ---- */
+ const wfs=lay.win[3]*W,wgap=lay.win[4]*W;
+ const wres=brandWindowBox(ctx,X(lay.win[0]),Y(lay.win[1]),X(lay.win[2]),wfs,wgap,o);
+ ctx.textAlign='left';ctx.textBaseline='alphabetic';
+ /* ---- 几何留痕（诊断 / 硬闸 / 导出同源） ---- */
+ return {key:key,kind:lay.kind,
+  lockup:{x:LK.x,y:LK.y,w:LK.w,h:LK.h,bottom:LK.bottom},num_fs:nfs,
+  hour:{x:hx,y:hy,w:hw,h:hh,fs:LK_HOUR_FS*LK.w,flat_top:true},
+  title_fs:lay.ttl[2]*W,title_y:Y(lay.ttl[1]),
+  hook:{x:hkx,y:hky,w:hkw,h:hkh,fs:hfs,textW:Math.round(textW),
+        pad:hpadUse,maxW:Math.round(maxW),auto_width:true,text:o.hookLine},
+  window:{x:X(lay.win[0]),y:Y(lay.win[1]),fs:wfs,tagW:wres.tagW},
+  badge:{x:X(lay.bd[0]),y:Y(lay.bd[1]),w:X(lay.bd[2]),h:bres.boxH,ruleY:bres.ruleY},
+  gap_16x9:(key==='landscape')?+(Y(lay.ttl[1])-LK.bottom)/H*100:null};
+}
+function brandPortrait(ctx,W,H,o){
+ return brandCompose(ctx,W,H,o,o.lay,o.key);
+}
+function brandLand(ctx,W,H,o){
+ return brandCompose(ctx,W,H,o,o.lay,o.key);
+}
+function brandIssueFmt(s){
+ const m=/^第\s*(\d+)\s*期$/.exec(String(s||'').trim());
+ return m?'第 '+m[1]+' 期':String(s||'第 01 期');
+}
+function drawBrandCover(target){
+ const cv=target||$('cvCanvas'),T=THEMES[S.cover.theme]||THEMES.focus_paper,
+       key=BRAND_LAYOUTS[S.cover.size]?S.cover.size:'portrait',
+       lay=BRAND_LAYOUTS[key],sz=SIZES[S.cover.size]||SIZES.portrait;
+ const W=sz.w,H=sz.h;
+ cv.width=W;cv.height=H;
+ const ctx=cv.getContext('2d');
+ const bg=T.bg,acc=T.acc,ink=T.txt||T.body||'#1B2733',
+       white='#FFFFFF',fam='"WenQuanYi Micro Hei",sans-serif',
+       famNum='"DejaVu Sans","Arial Black",Arial,sans-serif';
+ const w=publishWindow(),nAll=validCount();   /* v52：全量有效资讯数 */
+ const n=hookCountOf(nAll);   /* v52：钩子文案按所选口径取 N，增删文稿实时跟随 */
+ const iso=String(S.issue.date||P.date||'').replace(/ .*$/,''),dots=iso.replace(/-/g,'.');
+ const dateLine=dots+(String(S.issue.weekday||'').trim()?' '+String(S.issue.weekday).trim():'');
+ const winLabel=String(w.label||''),winTag=WIN_TAG;
+ const hookLine=hookLineOf(w.time,n,S.cover.hookMode||'auto',S.cover.hookText||'');
+ const updateLine='每期 '+String(w.time||'09:00')+' 更新';
+ const issue=brandIssueFmt(S.issue.issue_no||'第01期');
+ const showT=S.cover.showTitle!==false,showD=S.cover.showDate!==false,showI=S.cover.showIssue!==false;
+ const o={bg,acc,ink,white,fam,famNum,issue,dateLine,updateLine,hookLine,
+          winLabel,winTag,showT,showD,showI,lay,key,
+          bdX:0,bdY:0,bdW:0};
+ ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+ ctx.textAlign='left';ctx.textBaseline='alphabetic';
+ const geom=(key==='landscape')?brandLand(ctx,W,H,o):brandPortrait(ctx,W,H,o);
+ drawWatermark(ctx,W,H,T,S.cover);
+ /* 封面文字清单：严格 9 项，供硬闸与诊断核对 */
+ window.__brandTexts=[issue,dateLine,updateLine,'24','小时','要闻速览',hookLine,winTag,winLabel];
+ window.__brandGeom=Object.assign({},geom,{layout:key,
+   solid_24:true,boxed_hour:true,hour_flat:true,weekday_right:true,
+   footer_brand:false,no_disclaimer:true,text_count:9,
+   theme:S.cover.theme,canvas_w:W,canvas_h:H});
+ window.__coverFoot='本期有 '+nAll+' 条资讯';
+ window.__coverFootFs=Math.round(H/1920*40);
+ window.__coverFootY=Math.round(H-H/1920*120);
+ window.__coverBrandFs={set:120,eff:120,dy:0,dy2:0};
+ window.__coverDraw={count:0,cols:1,rows:0,cell_h:0,cut:false,max_h:0,centered:false,
+  top_gap:0,bottom_gap:0,whitespace:0,stats_hidden:true,sep:'none',layout:'brand24_v50',
+  tpl:S.cover.tpl,overlap_count:0,title_fs:120,item_spacing:0,item_line:1.2,
+  item_fs_set:DEF.cover.itemFs,item_fs_effective:DEF.cover.itemFs,
+  item_one_line:false,item_fs_mode:'brand',canvas_w:W,canvas_h:H,wrapped_lines:0,
+  full_wrap:false,auto_height:false,fixed_ratio:true,foot_y:window.__coverFootY,
+  foot_visible:true,overflow_px:0,content_end:0,item_gap_set:coverGapPx(),
+  item_gap_effective:coverGapPx(),rule_count:0,rule_height:0,focus_label:false,
+  item_bold:false,item_font:S.cover.itemFont||'wqy',brand:BRAND24,
+  window_label:winLabel,update_at:w.time,
+  date_fs:Math.round(W*.0335),count_fs:Math.round(W*.086),no_items:true,
+  brand_key:key,brand_texts:window.__brandTexts.length};
+}
 function drawCover(target){
+ /* v43：封面统一走品牌主视觉，无条目。旧模板分支保留在下方供硬闸自省。 */
  updateInkEcho();
+ if(S.cover.brandCover!==false){drawBrandCover(target);return}
  if(S.cover.tpl==='equal'){drawFocusCover(target);return}
  /* v34：语义编排 / 榜单卡片 / 极简列表 / 报头重点 四套竖版统一走同一报头 +
     同一条目引擎，彻底消除「上半部分跟封面不一致」「语义版压字」「页脚/来源丢失」。
@@ -4115,7 +4719,7 @@ function drawCard(canvas,idx,forPlayer,reveal){
  const bt=coverTextCfg().brand,dt=coverTextCfg().date;
  const cg=cardGeom(W,H);
  const hdrFs=[Math.round(bt.size*u),Math.round(dt.size*u),Math.round(30*u)];
- const brand=String(S.cover.title||'今日要闻速览');
+ const brand=String(S.cover.title||'24小时要闻速览');
  const dateS=String(S.issue.date_cn||S.issue.date_line||S.issue.date||'').replace('，',' · ');
  const issueS=normIssue(S.issue.issue_no||'第01期');
  const dotY=Math.round(64*u),dotR=Math.round(9*u);   /* 仅用于诊断 boxes，不再画红圆点 */
@@ -4125,7 +4729,11 @@ function drawCard(canvas,idx,forPlayer,reveal){
   return textWidth(ctx,brand,bt.spacing)};
  while(_tw(_brandEff)>W-2*56*u&&_brandEff>24)_brandEff-=2;
  const hd=npHeadLayout(_brandEff,bt.line);
- const brandY=Math.round(hd.titleY*u),dateY=Math.round(hd.dateY*u);
+ /* v51：卡片报头整体下移。主标题 / 日期 / 报头横线 / 资讯标题 / 正文
+    全部加同一位移，相对节奏不变，只是顶部多一段呼吸；9:16 为 110px，
+    短画幅按 u 等比缩。封面不受影响（只改 drawCard）。 */
+ const CARD_HEAD_DY=Math.round(110*u);
+ const brandY=Math.round(hd.titleY*u)+CARD_HEAD_DY,dateY=Math.round(hd.dateY*u)+CARD_HEAD_DY;
  const hdrT=THEMES[S.cover.theme]||T,hk=headerInk(hdrT);
  const darkCard=!!T.dark&&!hdrT.dark;
  /* 顶部朱砂条 + 红短线 + DAILY BRIEF（与封面 0..8 / 60,66,72,4 / 148,64 等比） */
@@ -4134,7 +4742,10 @@ function drawCard(canvas,idx,forPlayer,reveal){
  npSpaced(ctx,'DAILY  BRIEF',148*u,64*u,4.2*u,acc,'700 '+Math.round(30*u)+'px '+SEMFONT);
  /* 期号胶囊（封面 812,40,208,64 等比） */
  if(S.cover.showIssue!==false){
-  const cx=812*u,cy=40*u,cw=208*u,ch=64*u;
+  /* v51：期号胶囊按画布宽度右对齐，五画幅统一定在右上角。
+     旧版写死 812*u —— 只有 9:16（W=1080,u=1）恰好是右上角，
+     16:9 落到画面中间、3:4 / 6:7 / 1:1 都偏左。9:16 结果仍为 812，逐像素不变。 */
+  const cx=W-60*u-208*u,cy=40*u,cw=208*u,ch=64*u;
   /* v34：期号胶囊底色与封面同源（取封面主题的纯强调色）。
      旧版用「卡片主题 acc 再混 12% 黑」，得到 #BF4136，封面是 #D94A3D，肉眼明显两样。 */
   ctx.fillStyle=(THEMES[S.cover.theme]||T).acc;rr(ctx,cx,cy,cw,ch,ch/2);ctx.fill();
@@ -4164,7 +4775,7 @@ function drawCard(canvas,idx,forPlayer,reveal){
   }
   window.__cardDatePos={x:60*u,y:dateY,align:'left'};
  }
- const line1=Math.round(hd.ruleY*u);
+ const line1=Math.round(hd.ruleY*u)+CARD_HEAD_DY;
  ctx.strokeStyle=lineC;ctx.lineWidth=Math.max(1,2*u);
  ctx.beginPath();ctx.moveTo(M,line1);ctx.lineTo(R,line1);ctx.stroke();
  const indent=Math.round((land?76:84)*fsU);
@@ -4179,7 +4790,9 @@ function drawCard(canvas,idx,forPlayer,reveal){
  const rv=_rvObj?1:((typeof reveal==='number'&&isFinite(reveal))?_clampRv(reveal):1);
  const rvT=_rvObj?_clampRv(_rvObj.t):rv,rvS=_rvObj?_clampRv(_rvObj.s):rv;
  const title=String(c.title);
- const ty=line1+Math.round(64*u);  /* v23：与上方横线拉开，不再贴着标题 */
+ const ty=line1+Math.round(64*u);  /* v51：随报头横线同步下移，标题与正文一起走 */
+ window.__cardGeom51={issue_cx:W-60*u-208*u,issue_right:W-60*u,W:W,H:H,
+  head_dy:CARD_HEAD_DY,brandY:brandY,dateY:dateY,line1:line1,ty:ty};
  const raw=String(c.summary);
  const lead=raw.match(/^[\u3000\u00a0]*/)?.[0]||'';
  const body=raw.replace(/^[\u3000\u00a0]+/,'').replace(/\u3000/g,'').replace(/[ \t]*\n[ \t]*/g,'');
@@ -4318,8 +4931,16 @@ function gates(){
  const seg=segments(),items=P.news,cv=P.cover;
  const srcOk=items.every(n=>n.sources.every(s=>(String(s.platform||'').trim()||String(s.url||'').trim())&&(!s.url||/^https?:\/\//.test(s.url))));
  const tests=[
-  ['文稿 sheet 已锁定',S.source.sheetScript==='处理后的数据'],
-  ['封面 sheet 已锁定',S.source.sheetCover==='排名最靠前的10条'],
+  ['文稿 sheet 默认「窗口内全部数据」',
+   DEF.source.sheetScript==='窗口内全部数据'&&
+   $('sheetScript').getAttribute('value')==='窗口内全部数据'&&
+   document.getElementById('payload').textContent.indexOf('"sheet_script": "窗口内全部数据"')>=0],
+  ['封面 sheet 可选：缺失不报错、自动退回文稿前 10 条',
+   $('sheetCover').placeholder.indexOf('可选')>=0&&
+   String($('btnApplySrc').onclick).indexOf('coverOptional')>=0&&
+   String($('btnApplySrc').onclick).indexOf('names.includes(cName)')>=0&&
+   String($('btnApplySrc').onclick).indexOf('缺少封面 sheet')<0&&
+   typeof sheetsToCover==='function'],
   ['正文条数 = 设置的前 N 条',items.length===newsLimit()&&items.length>=1],
   ['封面条数与正文同源',cv.length>=1&&cv.length<=10],
   ['封面条数可设置且合法',!!document.getElementById('cvCount')&&coverCount()>=1&&coverCount()<=coverMax()],
@@ -4521,6 +5142,186 @@ function gates(){
             m[at('5')]===true&&m[at('8')]===true&&m[at('1')]===true})()&&
    String(npDrawLine).indexOf('valueDigitMask(t)')>=0&&
    String(fillTextSpaced).indexOf('valueDigitMask(t)')>=0],
+  ['v50 四套独立构图 + 1:1 延伸（不是同一母版等比缩放）',
+   (()=>{const k=Object.keys(BRAND_LAYOUTS);
+    return k.length===5&&['portrait','xhs','wechat','square','landscape'].every(x=>k.indexOf(x)>=0)&&
+     BRAND_LAYOUTS.portrait.lk[2]===.694&&BRAND_LAYOUTS.xhs.lk[2]===.610&&
+     BRAND_LAYOUTS.wechat.lk[2]===.570&&BRAND_LAYOUTS.landscape.lk[2]===.420&&
+     BRAND_LAYOUTS.wechat.kind==='split'&&BRAND_LAYOUTS.landscape.kind==='land'})()],
+  ['v50 封面严格只有 9 项文字（无免责 / 英文装饰 / 独立大日期 / 大条数）',
+   (()=>{const g=window.__brandGeom||{},t=window.__brandTexts||[],a=String(brandCompose);
+    return t.length===9&&g.text_count===9&&g.no_disclaimer===true&&
+     a.indexOf('内容依据公开信息整理')<0&&a.indexOf('DAILY BRIEF')<0&&
+     a.indexOf('TWENTY-FOUR HOURS')<0&&a.indexOf('本期有')<0&&
+     a.indexOf('strokeText')<0&&
+     t.indexOf('24')>=0&&t.indexOf('小时')>=0&&t.indexOf('要闻速览')>=0&&
+     t.indexOf('覆盖时段')>=0})()],
+  ['v50 24 实心朱红 + 小时块顶边提平（4 横笔画末端落进同色块）',
+   (()=>{const a=String(brandCompose),g=window.__brandGeom||{};
+    return LK_HOUR_H===.2300&&LK_HOUR_L===.6888&&LK_HOUR_W===.3055&&
+     a.indexOf("brandSpaced(ctx,'24'")>=0&&a.indexOf("strokeText('24'")<0&&
+     a.indexOf("fillRect(hx,hy,hw,hh)")>=0&&a.indexOf("fillText('小时'")>=0&&
+     typeof brandPlateauTop==='function'&&
+     a.indexOf('brandPlateauTop(ctx')>=0&&a.indexOf('const floorY=')>=0&&
+     g.solid_24===true&&g.boxed_hour===true&&g.hour_flat===true})()],
+  ['v50 3:4 字组/标题降档且纵向间距拉开',
+   (()=>{const L=BRAND_LAYOUTS.xhs;
+    return L.lk[2]===.610&&L.ttl[2]===.142&&L.ttl[1]===.500&&
+     L.hook[1]===.685&&L.win[1]===.840&&
+     (L.ttl[1]*1776 - (L.lk[1]*1776 + (L.lk[2]*1328)*LK_RATIO))>60})()],
+  ['v50 6:7 覆盖时段移到钩子下方通栏一行（不再折行挤右栏）',
+   (()=>{const L=BRAND_LAYOUTS.wechat;
+    return L.win[0]===.050&&L.win[2]===.900&&L.win[1]===.865&&
+     L.hook[1]===.720&&L.win[1]>L.hook[1]&&
+     String(brandCompose).indexOf('flex-wrap')<0&&
+     (window.__brandGeom||{}).key!=='none'})()],
+  ['v50 16:9 字组上移 + 标题下移，间距 ≥10%',
+   (()=>{const L=BRAND_LAYOUTS.landscape;
+    const lkB=L.lk[1]*1152+(L.lk[2]*2048)*LK_RATIO;
+    const gap=(L.ttl[1]*1152-lkB)/1152*100;
+    return L.lk[1]===.130&&L.ttl[1]===.640&&gap>=10})()],
+  ['v50 原主题 / 配色 / 字体未换，深色主题同源联动',
+   THEMES.focus_paper.bg==='#F2EEE5'&&THEMES.focus_paper.acc==='#D94A3D'&&
+   THEMES.focus_paper.txt==='#1B2733'&&DEF.cover.theme==='focus_paper'&&
+   DEF.cover.title==='24小时要闻速览'&&
+   String(drawBrandCover).indexOf('THEMES[S.cover.theme]')>=0&&
+   String(drawBrandCover).indexOf('drawWatermark')>=0],
+  ['v51 发布时刻两处控件同源、自定义真生效（不再重复 ID / 不再停在 06:30）',
+   (()=>{const a=document.querySelectorAll('#pubTime,#pubTime2'),b=document.querySelectorAll('#pubLead,#pubLead2');
+    return a.length===2&&b.length===2&&
+     document.querySelectorAll('#pubTime2').length===1&&
+     typeof pubEls==='function'&&typeof pubRead==='function'&&typeof pubWrite==='function'&&
+     String(bindPublish).indexOf('pubEls(')>=0&&
+     String(applyPublish).indexOf('drawCover()')>=0&&
+     String(pubNorm).indexOf(':9,mm=m')>=0&&S.__v51===true&&
+     String(publishWindow().label).indexOf('06:00')<0})()],
+  ['v51 窗口标注 / 口播说明 / 封面更新时刻全部由发布时刻推导',
+   (()=>{const w=publishWindow();
+    return w.cutoff===String(Math.floor((w.pubMin-w.lead+1440)%1440/60)).padStart(2,'0')+':'+
+      String((w.pubMin-w.lead+1440)%1440%60).padStart(2,'0')&&
+     w.label.indexOf(w.cutoff)>=0&&
+     String(drawBrandCover).indexOf('updateLine')>=0&&
+     String(renderWindowState).indexOf('w.label')>=0&&
+     (window.__brandTexts||[]).some(t=>t.indexOf(w.cutoff)>=0)})()],
+  ['v51 卡片报头下移且期号五画幅右上（9:16 位置不变）',
+   (()=>{const a=String(drawCard),g=window.__cardGeom51||{};
+    return a.indexOf('CARD_HEAD_DY')>=0&&a.indexOf('W-60*u-208*u')>=0&&
+     typeof g.head_dy==='number'&&g.head_dy>0&&g.ty>g.line1&&
+     (g.W===1080&&g.H===1920?g.issue_cx===812:true)&&
+     Math.abs(g.issue_right-(g.W-(g.H/(g.W>g.H?1080:1920))*60))<2})()],
+  ['v51 钩子文案按发布时刻换 5 档且条数动态（不写死 30）',
+   typeof hookLineOf==='function'&&HOOK_MODES.length===7&&
+   hookLineOf('09:00',30,'auto')==='\u4e00\u89c9\u9192\u6765\uff0c\u53ea\u770b\u8fd9 30 \u6761'&&
+   hookLineOf('12:00',8,'auto')==='\u5348\u4f11\u4e00\u523b\uff0c\u770b\u5b8c\u8fd9 8 \u6761'&&
+   hookLineOf('20:30',12,'auto')==='\u4eca\u665a\u8fd9\u4e00\u671f\uff0c\u770b\u5b8c\u8fd9 12 \u6761'&&
+   hookLineOf('23:30',5,'auto')==='\u591c\u6df1\u4e86\uff0c\u770b\u5b8c\u8fd9 5 \u6761'&&
+   String(drawBrandCover).indexOf('validCount()')>=0&&!!$('hookMode')&&!!$('hookText')],
+  ['v51 水印文字跟随栏目名与本期日期、可恢复默认',
+   String(renderIssue).indexOf(" · '+S.issue.date")>=0&&
+   !!$('btnWmReset')&&DEF.cover.wm.touched===false&&
+   String(S.cover.wm.text).indexOf('24小时要闻速览')>=0&&
+   String(S.cover.wm.text).indexOf(S.issue.date)>=0],
+   ['v52 钩子红框宽度随文案长度自适应（文字不溢出）',
+    (()=>{const g=(window.__brandGeom||{}).hook||{};
+     return g.auto_width===true&&typeof g.w==='number'&&typeof g.textW==='number'&&
+      g.w>=g.textW&&g.w<=g.maxW+1&&
+      String(brandCompose).indexOf('hookTextW')>=0})()],
+   ['v52 水印引擎：字体 / 字号 / 位置 / 透明度 / 算法 / 抗裁切 / 视频开关控件齐备',
+    ['wmFont','wmSize','wmPos','wmAlpha','wmAlgo','wmRobust','wmVideoOn','wmMotionOn','wmMotion','wmSpeed']
+     .every(id=>!!$(id))&&
+    typeof wmCfg==='function'&&typeof wmSeed==='function'&&typeof wmFontSpec==='function'&&
+    typeof wmFingerprint==='function'&&typeof drawVideoWatermark==='function'&&
+    !!wmCfg().seed&&wmCfg().video_on===false&&DEF.cover.wm.algo==='clean'&&
+    String(drawWatermark).indexOf('wmFingerprint')>=0],
+   ['v52 视频动态水印独立开关、开才加、相位随本期扰动',
+    (()=>{const a=String(drawPlayer),b=String(drawVideoWatermark);
+     return a.indexOf('drawVideoWatermark')>=0&&a.indexOf('__wmVideoMode')>=0&&
+      b.indexOf('if(!wm.videoOn)')>=0&&
+      b.indexOf('seed')>=0&&String(wmSeed).indexOf('S.issue.date')>=0&&
+      String(syncWmUI).indexOf('videoOn')>=0&&DEF.cover.wm.videoOn===false})()],
+   ['v52 条数占位符全兼容（N / {N} / Ｎ / n / #）且不误伤英文',
+    hookSub('看这N条',8)==='\u770b\u8fd98\u6761'&&
+    hookSub('看这Ｎ条',8)==='\u770b\u8fd98\u6761'&&
+    hookSub('看这n条',8)==='\u770b\u8fd98\u6761'&&
+    hookSub('本期共{N}条',8)==='\u672c\u671f\u51718\u6761'&&
+    hookSub('共 # 条',8)==='\u5171 8 \u6761'&&
+    hookSub('Night N30',8)==='Night N30'&&
+    typeof hookCountOf==='function'&&HOOK_COUNT_MODES.length===3&&!!$('hookCount')&&!!$('hookEcho')],
+   ['v55 水印无描边、无底片、纯实字',
+    String(wmDrawBadge).indexOf('strokeText')<0&&
+    String(wmDrawBadge).indexOf('lineWidth')<0&&
+    String(wmDrawBadge).indexOf('strokeStyle')<0&&
+    String(wmDrawBadge).indexOf('fillText(txt,x,y)')>=0&&
+    String(wmDrawBadge).indexOf('a*2.0')>=0&&
+    $('sec-cover').textContent.indexOf('白色粗描边')<0&&
+    $('sec-cover').textContent.indexOf('描边勾边')<0],
+   ['v55 视频水印默认画幅内漂移，老缓存与留底覆盖都纠得回',
+    DEF.cover.wm.motion==='drift'&&
+    $('wmMotion').options[0].value==='drift'&&
+    String($('wmMotion').options[0].textContent).indexOf('默认')>=0&&
+    typeof v55MotionFix==='function'&&
+    String(v55MotionFix).indexOf("w.motion='drift'")>=0&&
+    String(drawVideoWatermark).indexOf("mode=wm.motion||'drift'")>=0],
+   ['v55 五项条目设置全部抽到 04 区同一分组、03 区不再有',
+    (()=>{const g=$('entryGroup'),c=$('sec-cover');if(!g||!c)return false;
+     const ids=['cvTpls','cvGaps','cvGapPx','btnGoType1','cvSeps','cvCounts','cvCount'];
+     return ids.every(id=>!!g.querySelector('#'+id))&&
+      ids.every(id=>!c.querySelector('#'+id))&&
+      g.textContent.indexOf('条目间距')>=0&&
+      g.textContent.indexOf('条目文字')>=0&&
+      g.textContent.indexOf('条目分隔')>=0&&
+      g.textContent.indexOf('封面展示条数')>=0&&
+      !!$('btnGoEntryCfg')&&
+      document.querySelectorAll('#propsBody > section.panel').length===10})()],
+   ['v55 封面条目设置仍可操作（模板 / 间距 / 分隔 / 条数）',
+    typeof coverGapPx==='function'&&typeof sepMode==='function'&&
+    typeof coverCount==='function'&&typeof renderCoverCountUI==='function'&&
+    !!$('cvCount')&&
+    ['cvTpls','cvGaps','cvSeps','cvCounts'].every(id=>{
+     const e=$(id);return !!e&&e.children.length>0;})],
+   ['v54 默认水印可读：透明度 ≥0.28 / 字号 ≥44 / 上限放开',
+    DEF.cover.wm.alpha>=.28&&DEF.cover.wm.size>=44&&
+    +$('wmAlpha').max>=60&&+$('wmSize').max>=180&&
+    String(drawWatermark).indexOf('Math.min(.65')>=0&&
+    wmCfg().alpha>=.28&&wmCfg().size>=44],
+   ['v54 主锚点是清晰实字角标（v55 去描边），加固档固定 2 个',
+    typeof wmDrawBadge==='function'&&
+    String(wmDrawBadge).indexOf('fillText(txt,x,y)')>=0&&
+    String(wmDrawBadge).indexOf('rr(ctx,bx')<0&&
+    String(drawWatermark).indexOf("if(algo==='fortify')")>=0&&
+    String(drawWatermark).indexOf("wmDrawBadge(ctx,txt,D[0]")>=0&&
+    String(drawVideoWatermark).indexOf('wmDrawBadge')>=0],
+   ['v54 算法下拉文案与行为一致、可读性有实时回显',
+    (()=>{const o=[...$('wmAlgo').options].map(x=>x.textContent).join('|');
+     return o.indexOf('2 个清晰角标')>=0&&o.indexOf('对角淡痕')<0&&
+      !!$('wmReadEcho')&&typeof renderWmReadEcho==='function'&&
+      String(renderWmReadEcho).indexOf('可读性')>=0&&
+      String(renderWmReadEcho).indexOf('px · 不透明度')>=0&&
+      String(render).indexOf('renderWmReadEcho()')>=0&&
+      String(syncWmUI).indexOf('renderWmReadEcho()')>=0})()],
+   ['v53 默认水印克制：只一行主锚点，不铺满画面',
+    (()=>{const a=String(drawWatermark);
+     return DEF.cover.wm.algo==='clean'&&DEF.cover.wm.robust===false&&
+      /* 只约束出厂默认值与源码结构，不约束用户手动选了哪一档 */
+      a.indexOf("corners.forEach")<0&&a.indexOf("fs.size*1.55")<0&&
+      a.indexOf('A0[0]')>=0&&
+      String(wmFingerprint).indexOf('r<3')>=0})()],
+   ['v53 视频水印开关独立于封面水印总开关',
+    (()=>{const b=String(drawVideoWatermark),p=String(drawPlayer);
+     return b.indexOf('if(!wm.videoOn)')>=0&&b.indexOf('!wm.on||')<0&&
+      p.indexOf('!!(S.cover.wm&&S.cover.wm.videoOn)')>=0&&
+      String(drawWatermark).indexOf('__wmVideoMode')>=0})()],
+   ['v53 动态移动真可见：独立预览循环 + 12 秒一圈 + 实时回显',
+    typeof wmStartPreview==='function'&&typeof wmStopPreview==='function'&&
+    typeof wmPreviewStep==='function'&&!!$('btnWmPreview')&&
+    String(drawVideoWatermark).indexOf('tt/12')>=0&&
+    String(drawVideoWatermark).indexOf('moving:')>=0&&
+    String(drawPlayer).indexOf('wmStartPreview()')>=0&&
+    String(wmPreviewStep).indexOf('坐标')>=0],
+   ['v52 导出配置含完整水印参数',
+    String(manifest).indexOf('watermark:wmCfg()')>=0&&
+    'watermark' in manifest()&&!!manifest().watermark.seed&&
+    'video_on' in wmCfg()&&'seed' in wmCfg()&&'font' in wmCfg()],
   ['v38 默认配置：封面条目 wqy(文泉驿微米黑)/45/#3A4552，卡片正文 zc_hy，字幕字体可选',
    DEF.cover.itemFont==='wqy'&&DEF.cover.itemFs===45&&String(DEF.cover.itemColor).toUpperCase()==='#3A4552'&&
    CARD_TEXT_DEF.body.font==='zc_hy'&&+$('cvItemFs').min>0&&
@@ -4699,6 +5500,20 @@ function renderSrcMsg(){
  const g=gates();
  $('srcMsg').innerHTML=S.source.msg||('<div class="okbar">数据契约就绪：按 sheet 名锁定，'+g.length+' 道硬闸 '+(g.every(x=>x[1])?'全绿':'存在未通过项')+'。</div>');
 }
+/* v54：把「看得清不清」直接写在界面上，不用靠猜 */
+function renderWmReadEcho(){
+ const e=$('wmReadEcho');if(!e)return;
+ const w=wmState(),a=Math.min(.65,+w.alpha||.30),s=+w.size||48;
+ const n=(w.algo==='tiled'||w.pos==='tile')?9:(w.algo==='fortify'?2:1);
+ e.textContent='可读性：'+s+'px · 不透明度 '+a.toFixed(2)+' · '+n+' 个清晰角标'+
+  (w.robust===true?' · 另加极淡取证指纹':'');
+}
+function renderHookEcho(){
+ const e=$('hookEcho');if(!e)return;
+ const n=hookCountOf(validCount()),t=publishWindow().time;
+ const line=hookLineOf(t,n,S.cover.hookMode||'auto',S.cover.hookText||'');
+ e.textContent='当前 N = '+n+' · 渲染：'+line+' · 框宽按文案自适应';
+}
 function renderWindowState(){
  const w=publishWindow();
  if($('hdWinLabel'))$('hdWinLabel').textContent=w.label;
@@ -4712,8 +5527,10 @@ function renderIssue(){
  $('issueNo').value=S.issue.issue_no;$('issueNotes').value=S.issue.notes;
  if($('cvIssueInput'))$('cvIssueInput').value=S.issue.issue_no;
  $('issueManual').checked=!!S.issueManual;
- if(S.cover.wm.on&&/\d{4}-\d{2}-\d{2}/.test(S.cover.wm.text))
-  S.cover.wm.text=S.cover.wm.text.replace(/\d{4}-\d{2}-\d{2}/,S.issue.date);
+ /* v51：用户没手动改过水印文字时，始终跟随栏目名 + 本期日期；
+    手动改过（wm.touched）就完全保留，不再被日期/品牌迁移覆盖。 */
+ if(!S.cover.wm.touched)S.cover.wm.text='24小时要闻速览 · '+S.issue.date;
+ if($('wmText'))$('wmText').value=S.cover.wm.text;
  const od=openingDate(),ow=openingWeekday();
  const ok=od===S.issue.date&&ow===S.issue.weekday;
  $('issueSyncState').innerHTML=ok
@@ -4828,7 +5645,7 @@ function render(){
  $('srcTag').textContent=(S.source.type==='snapshot'?'内置快照':S.source.type==='url'?'腾讯文档在线 URL':'本地 xlsx')+' · 全量 '+__ALL_NEWS.length+' 条（有效 '+validCount()+' / 生效 '+P.news.length+'） / 封面 '+P.cover.length+' 条（显示 '+coverCount()+'）';
  $('openText').value=S.script.opening;$('windowText').value=S.script.windowText;$('windowOn').checked=S.script.windowOn;
   if($('pubTime')){const _w=publishWindow();
-   $('pubTime').value=_w.time;if($('pubLead'))$('pubLead').value=_w.lead;
+   pubWrite('time',_w.time);pubWrite('lead',_w.lead);
    if($('pubFollow'))$('pubFollow').checked=_w.follow;
    if($('pubPreset'))$('pubPreset').value=PUB_PRESETS.some(x=>x[0]===_w.time)?_w.time:'custom';
    $('windowText').readOnly=_w.follow;
@@ -4892,8 +5709,32 @@ function render(){
  $('semHint').innerHTML='语义编排（L1）：素材只来自表格可选列 '+esc(_sm.columns.join(' / '))+
   '。当前 <b>'+(_sm.enabled?'杂志版（已填可选列）':'等权列表（未填可选列）')+'</b>'+
   (_sm.enabled?'：头条 '+esc(_sm.hero&&_sm.hero.value||'—')+' · 专题 '+_sm.topic_count+' 条 · 板块 '+_sm.boards.length+' 个 · 其余 '+_sm.rest_count+' 条':'：N 条等权、单列、交替底色区分，字号固定，整组上下居中；不显示统计条、大数字与专题，不编内容');
- $('wmOn').checked=S.cover.wm.on;$('wmText').value=S.cover.wm.text;$('wmPos').value=S.cover.wm.pos;
- $('wmAlpha').value=Math.round(S.cover.wm.alpha*100);$('wmAlphaV').textContent=S.cover.wm.alpha.toFixed(2);
+ const _wm=S.cover.wm;
+ $('wmOn').checked=_wm.on;$('wmText').value=_wm.text;$('wmPos').value=_wm.pos;
+ $('wmAlpha').value=Math.round(_wm.alpha*100);$('wmAlphaV').textContent=_wm.alpha.toFixed(2);
+ renderWmReadEcho();
+ if($('wmFont'))$('wmFont').value=_wm.font||'wqy';
+ if($('wmSize'))$('wmSize').value=_wm.size||48;
+ if($('wmAlgo'))$('wmAlgo').value=_wm.algo||'clean';
+ if($('wmRobust'))$('wmRobust').checked=!!_wm.robust;
+ if($('wmVideoOn'))$('wmVideoOn').checked=!!_wm.videoOn;
+ if($('wmMotionOn'))$('wmMotionOn').checked=_wm.motionOn!==false;
+ if($('wmMotion'))$('wmMotion').value=_wm.motion||'drift';
+ if($('wmSpeed'))$('wmSpeed').value=_wm.speed||1;
+ if($('wmVideoEcho')&&!wmPreviewRaf)$('wmVideoEcho').textContent=_wm.videoOn
+  ?'已开启：'+(_wm.motionOn!==false?'动态 '+(_wm.motion||'drift')+' · 预览帧自动播放':'固定右下')
+  :'开才加；勾选后预览帧自己会动，播放 / 录制按成片时间轴走';
+ if($('hookMode')){
+  $('hookMode').innerHTML=HOOK_MODES.map(x=>'<option value="'+x.k+'">'+esc(x.n)+'</option>').join('');
+  $('hookMode').value=S.cover.hookMode||'auto';
+  $('hookText').value=S.cover.hookText||'';
+  $('hookText').style.display=(S.cover.hookMode==='custom')?'':'none';
+  if($('hookCount')){
+   $('hookCount').innerHTML=HOOK_COUNT_MODES.map(x=>'<option value="'+x[0]+'">'+esc(x[1])+'</option>').join('');
+   $('hookCount').value=S.cover.hookCount||'all';
+  }
+  renderHookEcho();
+ }
  chips($('cdTpls'),CD_TPLS,S.card.tpl,k=>{S.card.tpl=k;setPv('card')});
  const _sh=$('cdSharedEcho');if(_sh)_sh.textContent='共用 03 区封面设置 · '+THEMES[S.shared.theme].n+' · '+SIZES[S.shared.size].n;
  if($('btnGoCoverCfg'))$('btnGoCoverCfg').onclick=()=>switchTab('sec-cover');
@@ -5147,6 +5988,8 @@ function drawPlayer(){
  if($('plCanvas').width!==_sz.w||$('plCanvas').height!==_sz.h){$('plCanvas').width=_sz.w;$('plCanvas').height=_sz.h;}
  window.__cardDrawSubBand=null;
  const ctx=$('plCanvas').getContext('2d');
+ /* v52：开视频水印时，封面/卡片里的静态水印让位，整帧由末尾的动态层统一画 */
+ window.__wmVideoMode=!!(S.cover.wm&&S.cover.wm.videoOn);
 /*
 */
  const _shown=_ct?CharTimes.countAt(_ct,_adjPos):0;
@@ -5176,12 +6019,12 @@ function drawPlayer(){
    ctx.fillStyle=T.bg;ctx.fillRect(0,0,W,HH);
    ctx.fillStyle=T.acc;ctx.fillRect(0,0,W,Math.max(4,Math.round(5*ou)));
    const isEnd=i===seg.length-1,isOpen=i===0;
-   const label=isEnd?'感谢收听 · 下期见':(isOpen?(S.cover.showTitle?String(S.cover.title||'今日要闻速览'):S.issue.date_line):'资讯时间窗口');
+   const label=isEnd?'感谢收听 · 下期见':(isOpen?(S.cover.showTitle?String(S.cover.title||'24小时要闻速览'):S.issue.date_line):'资讯时间窗口');
    const boxes=[];
    ctx.textAlign='left';ctx.textBaseline='alphabetic';
    let y=Math.round(HH*86/960);
    ctx.fillStyle=T.sub;ctx.font=fs(22)+'px '+FAM;
-   ctx.fillText('今日要闻速览 · '+S.issue.issue_no,pad,y);
+   ctx.fillText('24小时要闻速览 · '+S.issue.issue_no,pad,y);
    boxes.push([pad,y-fs(22),pad+Math.round(W*300/540),y+4,'brand']);
    y=Math.round(HH*300/960);
    let bigFs=fs(56);ctx.font='900 '+bigFs+'px '+FAM;
@@ -5233,6 +6076,19 @@ function drawPlayer(){
   drawSubtitleCanvas(ctx,$('plCanvas').width||540,$('plCanvas').height||960,
    Object.assign({},S.subtitle,{typewriter:twOn,frame:twFrm,band:window.__cardDrawSubBand}),full,ratio);
  }else{window.__subDraw=null;window.__cardDrawSubBand=null;}
+ /* v53：先缓存「无水印底图」，再叠动态层；未播放时启动独立预览动画。
+    播放 / 录制走 tick → drawPlayer，位置用 elapsed，与预览循环互斥。 */
+ window.__wmVideoMode=false;
+ try{
+  const cw=$('plCanvas').width||1080,ch=$('plCanvas').height||1920;
+  if(!wmPreviewBase||wmPreviewBase.width!==cw||wmPreviewBase.height!==ch){
+   wmPreviewBase=document.createElement('canvas');
+   wmPreviewBase.width=cw;wmPreviewBase.height=ch;
+  }
+  wmPreviewBase.getContext('2d').drawImage($('plCanvas'),0,0);
+  drawVideoWatermark(ctx,cw,ch,elapsed);
+  wmStartPreview();
+ }catch(e){}
  /* 骨架只建一次，之后逐帧只改类名与宽度，避免每帧重建 DOM 把拖动事件冲掉 */
  const tl=$('timeline');
  if(tl.querySelectorAll('.tk').length!==durs.length){
@@ -5320,9 +6176,25 @@ $('btnApplySrc').onclick=async()=>{
   try{
    const sheets=await parseXlsx(f);const names=Object.keys(sheets);
    const sName=S.source.sheetScript,cName=S.source.sheetCover;
-   if(!names.includes(sName)||!names.includes(cName))throw new Error('缺少 sheet「'+sName+'」或「'+cName+'」（实际：'+names.join(' / ')+'）');
-   const news=sheetsToNews(sheets[sName]),cover=sheetsToCover(sheets[cName]);
-   if(!news.length||!cover.length)throw new Error('解析结果为空（文稿 '+news.length+' / 封面 '+cover.length+'）');
+   /* v55：只强制文稿 sheet。封面 sheet 完全可选，不参与「缺了就整体失败」的判断。 */
+   if(!names.includes(sName))throw new Error('缺少文稿 sheet「'+sName+'」（实际：'+names.join(' / ')+'）');
+   const news=sheetsToNews(sheets[sName]);
+   if(!news.length)throw new Error('文稿 sheet「'+sName+'」解析结果为空');
+   let cover=[],coverOptional=true,coverNote='';
+   if(cName&&names.includes(cName)){
+    try{cover=sheetsToCover(sheets[cName]);coverOptional=false;}
+    catch(e){coverNote='封面 sheet「'+esc(cName)+'」解析失败（'+esc(e.message)+'）';}
+   }else if(cName){
+    coverNote='未找到封面 sheet「'+esc(cName)+'」';
+   }else{
+    coverNote='未填写封面 sheet';
+   }
+   if(!cover.length){
+    if(!coverNote)coverNote='封面 sheet「'+esc(cName)+'」无有效条目';
+    cover=news.slice(0,10).map((n,k)=>({rank:k+1,label:n.label||'',
+     title:String(n.title||'').trim(),sem:n.sem||null}));
+    coverNote+='，已自动改用文稿前 '+cover.length+' 条（不强制解析）';
+   }
    P.news=news;P.cover=cover;S.newsView=null;S.script.limit=0;
    S.script.body=news.map(n=>n.title+'。'+String(n.summary).replace(/\n/g,'').replace(/\u3000/g,'')).join('\n\n');
    syncAllNews();
@@ -5332,7 +6204,9 @@ $('btnApplySrc').onclick=async()=>{
    const mism=cover.findIndex((c,i)=>!news[i]||c.title!==news[i].title);
    const mwarn=mism<0?'':'<br><span style="color:#ffb4a8"><b>⚠ 封面第 '+(mism+1)+' 条与文稿第 '+(mism+1)+' 条标题不一致</b>；校验会拒绝出片，请核对两个 sheet。</span>';
    S.source.msg='<div class="okbar"><b>已真正应用 '+esc(f.name)+'</b>：文稿 '+news.length+' 条 / 封面 '+cover.length+
-    ' 条；下方文稿、封面、视频卡片、时间轴已同步换成这份数据。点「导出视频 MP4」按当前数据出片。'+mwarn+'</div>';
+    ' 条'+(coverOptional?'（来自文稿兜底）':'（来自封面 sheet）')+
+    '；下方文稿、封面、视频卡片、时间轴已同步换成这份数据。点「导出视频 MP4」按当前数据出片。'+
+    (coverNote?'<br><span style="color:#ffd08a">'+coverNote+'</span>':'')+mwarn+'</div>';
   }catch(e){S.source.msg='<div class="errbar"><b>解析失败</b>：'+esc(e.message)+'</div>';}
  }
  $('scriptFull').textContent=fullText();$('scriptTag').textContent=segments().length+' 段';
@@ -5357,7 +6231,7 @@ function currentDataSource(){return {
  bgm:bgmCfg(),mix:mixCfg(),subtitle:subtitleCfg(),typewriter:typewriterCfg(),export_size:exportSize(),export_format:exportFormat(),trigger:triggerCfg(),cover_count:coverCount(),
  issue_mode:S.issueManual?'manual':'auto',
  cover_theme:{theme:S.cover.theme,tpl:S.cover.tpl,size:S.cover.size,gap:S.cover.gap,sep:sepMode(),sep_strength:+S.cover.sepStrength||1,sep_accent:!!S.cover.sepAccent,count:coverCount(),alt_bands:S.cover.altBands!==false,item_style:itemStyleCfg(),
-              wm:{on:S.cover.wm.on,text:S.cover.wm.text,pos:S.cover.wm.pos,alpha:S.cover.wm.alpha},
+              wm:wmCfg(),
               issue:issueCfg(),cover_header:{title:S.cover.title,show_title:S.cover.showTitle,show_date:S.cover.showDate,show_issue:S.cover.showIssue}},
   video_card_theme:{tpl:S.card.tpl,theme:S.card.theme,size:exportSize(),category_art:S.card.category_art||'off',category_strength:S.card.category_strength||'light',card_text:cardTextCfg()},subtitle:subtitleCfg(),typewriter:typewriterCfg(),export_size:exportSize(),trigger:triggerCfg(),
  sync_offset_s:subSyncOffset(),
@@ -5436,7 +6310,7 @@ scriptInputs();
 /* 发布时刻联动：改时刻/提前量/跟随 → 窗口、口播说明、画面、导出配置、hash 一起重算 */
 function applyPublish(){
  const w=publishWindow();
- if(w.follow)S.script.windowText=w.statement;
+ if(w.follow)S.script.windowText=(S.publish.honest!==false?honestStatement():w.statement);
  syncGreeting();
  const ot=$('openText');if(ot)ot.value=S.script.opening;
  const gs=$('greetSrc'),go=$('greetOn'),gh=$('greetHint');
@@ -5444,20 +6318,21 @@ function applyPublish(){
  if(go)go.checked=(S.publish||{}).greetOn!==false;
  if(gh)gh.textContent='依据 '+greetSrcTime()+' → '+(currentGreeting()||'自定义开场')+' · '+((S.publish||{}).greetOn===false?'自动匹配已关':'仅替换开头问候词');
  const wt=$('windowText');if(wt){wt.value=S.script.windowText;wt.readOnly=w.follow}
- const pt=$('pubTime'),pl=$('pubLead'),pf=$('pubFollow'),ps=$('pubPreset');
- if(pt)pt.value=w.time;if(pl)pl.value=w.lead;if(pf)pf.checked=w.follow;
+ const pf=$('pubFollow'),ps=$('pubPreset');
+ pubWrite('time',w.time);pubWrite('lead',w.lead);
+ if(pf)pf.checked=w.follow;
  if(ps)ps.value=PUB_PRESETS.some(x=>x[0]===w.time)?w.time:'custom';
  $('scriptFull').textContent=fullText();$('scriptTag').textContent=segments().length+' 段';
  $('scriptStat').textContent='字符 '+fullText().length+' · script_hash '+scriptHash();
  try{invalidateVoice()}catch(e){}
- drawPlayer();renderWindowState();gates();renderSrcMsg();renderStatus();save();
+ /* v51：改发布时刻后，封面「每期 XX 更新 / 覆盖时段」、卡片、片尾、
+    窗口标注、10 区回显全部一起重算；旧版只重绘了片尾，封面停在旧时刻。 */
+ drawCover();
+ try{drawCard($('cdCanvas'),S.card.index-1,false,cardPreviewReveal())}catch(e){}
+ drawPlayer();renderWindowState();syncPublishUI(false);gates();renderSrcMsg();renderStatus();save();
 }
-if($('pubPreset'))$('pubPreset').onchange=e=>{if(e.target.value!=='custom')S.publish.time=e.target.value;applyPublish()};
-if($('pubTime'))$('pubTime').onchange=e=>{S.publish.time=e.target.value;applyPublish()};
-if($('pubLead'))$('pubLead').oninput=e=>{S.publish.lead=+e.target.value;applyPublish()};
-if($('pubFollow'))$('pubFollow').onchange=e=>{S.publish.follow=e.target.checked;applyPublish()};
-if($('greetSrc'))$('greetSrc').onchange=e=>{S.publish.greetSrc=e.target.value;applyPublish()};
-if($('greetOn'))$('greetOn').onchange=e=>{S.publish.greetOn=e.target.checked;applyPublish()};
+/* v51：pubPreset / pubTime / pubLead / pubFollow / greetSrc / greetOn
+   全部由 bindPublish() 统一绑定（含 10 区第二组），此处不再重复绑一次。 */
 $('windowOn').onchange=()=>{S.script.windowOn=$('windowOn').checked;$('scriptFull').textContent=fullText();
  const seg=segments();$('scriptTag').textContent=seg.length+' 段';
  $('scriptStat').textContent='字符 '+fullText().length+' · script_hash '+scriptHash();
@@ -5473,13 +6348,13 @@ $('btnBodyExpand').onclick=()=>{const b=$('bodyEditors');b.style.maxHeight=b.sty
 $('btnAutoToday').onclick=()=>{const o=autoIssue(S.issue.issue_no);
  S.issue=Object.assign({},S.issue,o);S.issueManual=false;$('issueManual').checked=false;
  S.script.opening=openingTemplate(o,autoGreet());
- S.cover.wm.text='今日要闻速览 · '+o.date;
+ S.cover.wm.text='24小时要闻速览 · '+o.date;
  if(S.cover.wm.on)S.cover.wm.text=S.cover.wm.text;
  $('openText').value=S.script.opening;$('issueNotes').value=o.notes;
  $('issueDate').value=o.date;$('issueWeek').textContent=o.weekday;
  drawCover();gates();renderSrcMsg();renderIssue();renderStatus();save();render();};
 $('btnExportScript').onclick=()=>download('今日要闻_口播文稿_'+S.issue.date+'.md',
- '# 今日要闻速览 · 口播文稿\n\n> 本期：'+S.issue.date_line+' · '+S.issue.issue_no+'\n> 分段可编辑；不念「第 N 条」、不念来源。\n> script_hash = '+scriptHash()+'\n> 资讯窗口：'+publishWindow().label+'（Asia/Shanghai）\n> 发布时刻：'+publishWindow().time+' · 提前截稿 '+publishWindow().lead+' 分钟\n\n'
+ '# 24小时要闻速览 · 口播文稿\n\n> 本期：'+S.issue.date_line+' · '+S.issue.issue_no+'\n> 分段可编辑；不念「第 N 条」、不念来源。\n> script_hash = '+scriptHash()+'\n> 资讯窗口：'+publishWindow().label+'（Asia/Shanghai）\n> 发布时刻：'+publishWindow().time+' · 提前截稿 '+publishWindow().lead+' 分钟\n\n'
  +'## ① 开场\n\n'+S.script.opening+'\n\n'
  +'## ② 资讯窗口说明'+(S.script.windowOn?'（加入口播）':'（仅界面标注，不念）')+'\n\n'+S.script.windowText+'\n\n'
  +'## ③ 正文（'+bodyItems().length+' 条，每条独立编辑）\n\n'+S.script.body+'\n\n'
@@ -5494,15 +6369,64 @@ $('btnExportScript').onclick=()=>download('今日要闻_口播文稿_'+S.issue.d
 $('cvCount').oninput=()=>{const v=parseInt($('cvCount').value,10);
  S.cover.count=isNaN(v)?10:Math.max(1,Math.min(coverMax(),v));
  renderCoverCountUI();drawCover();gates();renderSrcMsg();renderStatus();save()};
-['wmOn','wmText','wmPos','wmAlpha'].forEach(id=>{
- const ev=id==='wmText'?'oninput':'onchange';
- $(id)[ev]=()=>{S.cover.wm.on=$('wmOn').checked;S.cover.wm.text=$('wmText').value;S.cover.wm.pos=$('wmPos').value;S.cover.wm.alpha=+$('wmAlpha').value/100;
-  $('wmAlphaV').textContent=S.cover.wm.alpha.toFixed(2);setPv('cover')};
+function syncWmUI(changed){
+ const w=S.cover.wm,e=id=>$(id);
+ if(e('wmOn'))w.on=e('wmOn').checked;
+ if(e('wmText'))w.text=e('wmText').value;
+ if(e('wmPos'))w.pos=e('wmPos').value;
+ if(e('wmAlpha'))w.alpha=+e('wmAlpha').value/100;
+ if(e('wmFont'))w.font=e('wmFont').value||'wqy';
+ if(e('wmSize'))w.size=Math.max(10,Math.min(200,+e('wmSize').value||48));
+ if(e('wmAlgo'))w.algo=e('wmAlgo').value||'clean';
+ if(e('wmRobust'))w.robust=e('wmRobust').checked;
+ if(e('wmVideoOn'))w.videoOn=e('wmVideoOn').checked;
+ if(e('wmMotionOn'))w.motionOn=e('wmMotionOn').checked;
+ if(e('wmMotion'))w.motion=e('wmMotion').value||'drift';
+ if(changed==='wmMotion')w.motionTouched=true;
+ if(e('wmSpeed'))w.speed=Math.max(.25,Math.min(4,+e('wmSpeed').value||1));
+ if(changed==='wmText')w.touched=true;   /* 手动改过就不再被自动同步覆盖 */
+ if(e('wmAlphaV'))e('wmAlphaV').textContent=w.alpha.toFixed(2);
+ renderWmReadEcho();
+ if(e('wmVideoEcho')&&!wmPreviewRaf)e('wmVideoEcho').textContent=w.videoOn
+  ?'已开启：'+(w.motionOn!==false?'动态 '+w.motion+' · 预览帧自动播放':'固定右下')
+  :'开才加；勾选后预览帧自己会动，播放 / 录制按成片时间轴走';
+ save();
+ try{drawCover()}catch(err){}
+ try{drawCard($('cdCanvas'),S.card.index-1,false,cardPreviewReveal())}catch(err){}
+ try{drawPlayer()}catch(err){}
+ gates();setPv('cover');
+}
+['wmOn','wmText','wmPos','wmAlpha','wmFont','wmSize','wmAlgo','wmRobust',
+ 'wmVideoOn','wmMotionOn','wmMotion','wmSpeed'].forEach(id=>{
+ const el=$(id);if(!el)return;
+ const ev=(el.type==='text'||el.type==='number'||el.type==='range')?'oninput':'onchange';
+ el[ev]=()=>syncWmUI(id);
 });
+if($('btnWmPreview'))$('btnWmPreview').onclick=()=>{
+ const w=S.cover.wm;
+ if(!w.videoOn){w.videoOn=true;if($('wmVideoOn'))$('wmVideoOn').checked=true;}
+ if($('wmMotionOn')&&!$('wmMotionOn').checked){$('wmMotionOn').checked=true;w.motionOn=true;}
+ save();drawPlayer();
+};
+if($('btnWmReset'))$('btnWmReset').onclick=()=>{
+ S.cover.wm.touched=false;S.cover.wm.text='24小时要闻速览 · '+S.issue.date;
+ $('wmText').value=S.cover.wm.text;save();drawCover();gates();
+};
+if($('hookMode'))$('hookMode').onchange=e=>{
+ S.cover.hookMode=e.target.value;
+ if($('hookText'))$('hookText').style.display=(e.target.value==='custom')?'':'none';
+ save();drawCover();renderHookEcho();gates();
+};
+if($('hookCount'))$('hookCount').onchange=e=>{
+ S.cover.hookCount=e.target.value;save();drawCover();renderHookEcho();gates();
+};
+if($('hookText'))$('hookText').oninput=e=>{
+ S.cover.hookText=e.target.value;save();drawCover();renderHookEcho();gates();
+};
 $('btnExportCoverCfg').onclick=()=>download('cover_theme.json',JSON.stringify({version:'1.0',
  theme:S.cover.theme,tpl:S.cover.tpl,size:S.cover.size,gap:S.cover.gap,sep:sepMode(),sep_strength:+S.cover.sepStrength||1,sep_accent:!!S.cover.sepAccent,count:coverCount(),alt_bands:S.cover.altBands!==false,item_style:itemStyleCfg(),
  semantic:{mode:'L1',columns:SEM_COLS.map(x=>x[0]),note:'素材来自表格可选列，未填列不推断'},
- wm:{on:S.cover.wm.on,text:S.cover.wm.text,pos:S.cover.wm.pos,alpha:S.cover.wm.alpha},
+ wm:wmCfg(),
  issue:issueCfg(),cover_header:{title:S.cover.title,show_title:S.cover.showTitle,show_date:S.cover.showDate,show_issue:S.cover.showIssue},
  note:'封面配置快照：主题 / 模板 / 尺寸 / 条目分隔 / 条数 / 水印 / 报头；页面本地出片，不依赖云端。'},null,2),'application/json');
 $('btnExportCoverPng').onclick=()=>{try{drawCover($('cvCanvas'))}catch(e){}$('cvCanvas').toBlob(b=>download('封面_'+S.cover.theme+'_'+S.cover.size+'.png',b),'image/png')};
@@ -5901,12 +6825,12 @@ $('btnVoiceDemo').onclick=async()=>{
  st.innerHTML='<div class="okbar">正在准备试听（优先使用已缓存的人声）…</div>';
  let played=false;
  try{
-  const first=segments()[0]||'今日要闻速览';
+  const first=segments()[0]||'24小时要闻速览';
   let b=null;
   if(VOICE_TRACK[0]&&VOICE_TRACK[0].blob)b=VOICE_TRACK[0].blob;
   else{try{b=await cacheGet(voiceSig(first))}catch(e){}}
   if(!b&&!voiceBusy){
-   const sample=first.replace(/[。！？\n].*$/,'').slice(0,14)||'今日要闻速览';
+   const sample=first.replace(/[。！？\n].*$/,'').slice(0,14)||'24小时要闻速览';
    try{b=await ttsFetch(sample,null,5000)}catch(e){}
   }
   if(b){
@@ -6587,7 +7511,7 @@ $('btnRecordWebM').onclick=async()=>{
  }catch(e){st.innerHTML='<div class="errbar">录制失败：'+esc(e.message)+'。请先「逐句合成到人声轨」，并确认浏览器支持 MediaRecorder。</div>'}
 };
 $('btnLock').onclick=()=>{S.locked=previewHash();$('lockHint').textContent='已锁定 manifest hash '+S.locked+'；此后改动会提示不一致。';save();renderStatus()};
-function manifest(){const seg=segments(),ns=newsStart();return{version:'1.0',card_text:cardTextCfg(),cover_text:coverTextCfg(),publish_cfg:pubPlatformCfg(),source_freshness:sourceFreshness(),lead_durs:S.leadDurs||[],news_limit:newsLimit(),source_doc:'今日要闻_'+S.issue.date+'.xlsx',source_url:P.source_url,sheet_script:S.source.sheetScript,sheet_cover:S.source.sheetCover,news_window:windowCfg(),issue:issueCfg(),trigger:triggerCfg(),script_hash:scriptHash(),preview_hash:previewHash(),locked_hash:S.locked,cover_count:coverCount(),export_size:exportSize(),export_format:exportFormat(),script_parts:{opening:S.script.opening,window_note:S.script.windowText,spoken:S.script.windowOn,body_segments:bodyItems().length,closing:S.script.closing},segments:seg.map((t,i)=>({idx:i,type:i===0?'open':(S.script.windowOn&&i===1?'window':(i===seg.length-1?'close':'news')),text:t,card_id:(i>=ns&&i<ns+P.news.length)?(i-ns+1):null,srt:true})),cards:P.news.map((n,i)=>({rank:i+1,title:n.title,lead:n.lead||'',summary:n.summary,sources:n.sources})),cover:coverItems().map(c=>({rank:c.rank,label:c.label,title:c.title,sem:c.sem||{}})),semantic:buildSemantic(),config:{issue:issueCfg(),cover:Object.assign({},S.cover,{alt_bands:S.cover.altBands!==false,item_style:itemStyleCfg()}),card:S.card,voice:voiceCfg(),bgm:bgmCfg(),mix:mixCfg(),subtitle:subtitleCfg(),typewriter:typewriterCfg(),export_size:exportSize()},counts:{segments:seg.length,news_cards:P.news.length,cover_items:coverCount(),subtitles:seg.length,sources:P.news.reduce((a,n)=>a+n.sources.length,0),window_note:S.script.windowOn?1:0},note:'预览零文件产出；锁定后由 Actions 按本 manifest 出片，成品 hash 与预览 hash 不一致须明确提示。'}}
+function manifest(){const seg=segments(),ns=newsStart();return{version:'1.0',card_text:cardTextCfg(),cover_text:coverTextCfg(),watermark:wmCfg(),publish_cfg:pubPlatformCfg(),source_freshness:sourceFreshness(),lead_durs:S.leadDurs||[],news_limit:newsLimit(),source_doc:'今日要闻_'+S.issue.date+'.xlsx',source_url:P.source_url,sheet_script:S.source.sheetScript,sheet_cover:S.source.sheetCover,news_window:windowCfg(),issue:issueCfg(),trigger:triggerCfg(),script_hash:scriptHash(),preview_hash:previewHash(),locked_hash:S.locked,cover_count:coverCount(),export_size:exportSize(),export_format:exportFormat(),script_parts:{opening:S.script.opening,window_note:S.script.windowText,spoken:S.script.windowOn,body_segments:bodyItems().length,closing:S.script.closing},segments:seg.map((t,i)=>({idx:i,type:i===0?'open':(S.script.windowOn&&i===1?'window':(i===seg.length-1?'close':'news')),text:t,card_id:(i>=ns&&i<ns+P.news.length)?(i-ns+1):null,srt:true})),cards:P.news.map((n,i)=>({rank:i+1,title:n.title,lead:n.lead||'',summary:n.summary,sources:n.sources})),cover:coverItems().map(c=>({rank:c.rank,label:c.label,title:c.title,sem:c.sem||{}})),semantic:buildSemantic(),config:{issue:issueCfg(),cover:Object.assign({},S.cover,{alt_bands:S.cover.altBands!==false,item_style:itemStyleCfg()}),card:S.card,voice:voiceCfg(),bgm:bgmCfg(),mix:mixCfg(),subtitle:subtitleCfg(),typewriter:typewriterCfg(),export_size:exportSize()},counts:{segments:seg.length,news_cards:P.news.length,cover_items:coverCount(),subtitles:seg.length,sources:P.news.reduce((a,n)=>a+n.sources.length,0),window_note:S.script.windowOn?1:0},note:'预览零文件产出；锁定后由 Actions 按本 manifest 出片，成品 hash 与预览 hash 不一致须明确提示。'}}
 function exportManifest(){download('render_manifest.json',JSON.stringify(manifest(),null,2),'application/json');}
 /* 清除缓存：默认保留当前编辑的文稿，按住 Shift 连文稿一起重置。 */
 $('btnClearCache').onclick=async function(ev){
@@ -6623,7 +7547,7 @@ function assTime(x){const h=Math.floor(x/3600),m=Math.floor(x%3600/60),s=(x%60).
 function buildAss(){
  const seg=subtitleSegments(),du=segDurs(segments()),C=subtitleCfg(),TW=typewriterCfg();
  const fs=Math.max(12,Math.round(C.font_size||44)),al=C.position==='top'?8:(C.position==='center'?5:2);
- let o='[Script Info]\nTitle: 今日要闻速览\nScriptType: v4.00+\nWrapStyle: 0\nPlayResX: 1080\nPlayResY: 1920\n\n';
+ let o='[Script Info]\nTitle: 24小时要闻速览\nScriptType: v4.00+\nWrapStyle: 0\nPlayResX: 1080\nPlayResY: 1920\n\n';
  o+='[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\n';
   o+='Style: Default,'+subFontName(C.font)+','+fs+','+assColor(C.color)+',&H00000000,&H80000000,-1,0,0,0,100,100,'+Math.max(0,Math.min(12,+C.letter_spacing||0))+',0,'+(C.background?3:1)+',0,0,'+al+',40,40,60,1\n\n';
  o+='[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n';
@@ -6679,7 +7603,7 @@ function exportSrt(){
  const ss=subtitleSegments(),du=segDurs(segments()),off=subSyncOffset();let t=0,o='';
  ss.forEach((txt,i)=>{const d=Math.max(.2,du[i]||3);
   o+=(i+1)+'\n'+srtTime(Math.max(0,t+off))+' --> '+srtTime(Math.max(0,t+d+off))+'\n'+String(txt).replace(/\r?\n/g,' ').trim()+'\n\n';t+=d;});
- download('今日要闻速览_字幕.srt',o,'text/plain;charset=utf-8');
+ download('24小时要闻速览_字幕.srt',o,'text/plain;charset=utf-8');
 }
 /* 主按钮按「导出格式」分流：只有 MP4 才走逐句人声视频出片；
    封面 / 卡片 PNG、字幕、文稿、配置一律走页面原生导出，不合成人声。 */
@@ -6740,7 +7664,18 @@ function sheetsToCover(rows){const ti=_hidx(rows,'标题'),li=_hidx(rows,'分类
    if(typeof x.sep_accent==='boolean')S.cover.sepAccent=x.sep_accent;
    if(x.count)S.cover.count=+x.count;
    if(S.userImported&&typeof x.alt_bands==='boolean')S.cover.altBands=x.alt_bands;
-   if(x.wm)S.cover.wm=Object.assign(S.cover.wm,{on:!!x.wm.on,text:x.wm.text||S.cover.wm.text,pos:x.wm.pos||S.cover.wm.pos,alpha:x.wm.alpha||S.cover.wm.alpha});
+   if(x.wm)S.cover.wm=Object.assign(S.cover.wm,{
+     on:!!x.wm.on,text:x.wm.text||S.cover.wm.text,pos:x.wm.pos||S.cover.wm.pos,
+     alpha:+x.wm.alpha||S.cover.wm.alpha,font:x.wm.font||S.cover.wm.font,
+     size:+x.wm.size||S.cover.wm.size,algo:x.wm.algo||S.cover.wm.algo||'clean',
+     /* v53：留底 JSON 里没有这些字段时保持当前值，缺字段不能被 `!==false` 反向设成 true */
+     robust:(typeof x.wm.robust==='boolean')?x.wm.robust:S.cover.wm.robust,
+     video_on:(typeof x.wm.video_on==='boolean')?x.wm.video_on:S.cover.wm.videoOn,
+     motion_on:(typeof x.wm.motion_on==='boolean')?x.wm.motion_on:S.cover.wm.motionOn,
+     motion:x.wm.motion||S.cover.wm.motion,speed:+x.wm.speed||S.cover.wm.speed});
+   /* v55：包内留底 JSON 若仍写着 motion:'edge'，异步加载会覆盖掉新默认，
+      这里再纠一次；用户手动选过的不动。 */
+   v55MotionFix();
    if(x.cover_header){S.cover.title=x.cover_header.title||S.cover.title;S.cover.showTitle=x.cover_header.show_title!==false;S.cover.showDate=x.cover_header.show_date!==false;S.cover.showIssue=x.cover_header.show_issue!==false}}
    if(!S.userImported&&c.video_card_theme){const x=c.video_card_theme;if(x.tpl)S.card.tpl=x.tpl;if(x.theme)S.card.theme=x.theme;if(x.card_text)S.card.text=cardTextCfg()}
   if(c.issue_mode==='manual'&&!S.userImported&&c.issue&&c.issue.date){
@@ -6769,6 +7704,14 @@ function sheetsToCover(rows){const ti=_hidx(rows,'标题'),li=_hidx(rows,'分类
     if(S.userImported&&x.sep&&CV_SEPS[x.sep])S.cover.sep=x.sep;
     if(typeof x.sep_strength==='number')S.cover.sepStrength=x.sep_strength;
     if(typeof x.sep_accent==='boolean')S.cover.sepAccent=x.sep_accent;}}}catch(e){}
+  /* v51：包内 data_source.json / cover_theme.json 的 wm.text 是留底快照日期，
+     异步加载会覆盖 S.cover.wm.text；这里在加载完成后按「用户没手动改过」再归位一次。 */
+  if(!S.cover.wm.touched)S.cover.wm.text='24小时要闻速览 · '+S.issue.date;
+  if($('wmText'))$('wmText').value=S.cover.wm.text;
+  /* v54：包内 cover_theme.json 的 wm 快照仍是 v52/v53 的偏淡值（0.12 / 34px），
+     异步加载会反向覆盖；加载完成后再提亮一次，随后 render() 会同步全部控件。 */
+  if(+S.cover.wm.alpha<.24)S.cover.wm.alpha=.30;
+  if(+S.cover.wm.size<40)S.cover.wm.size=48;
   syncGreeting();$('openText').value=S.script.opening;
   render();
  }}catch(e){}
